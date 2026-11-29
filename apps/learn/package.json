@@ -18,8 +18,8 @@
   },
   "dependencies": {
     "body-muscles": "^1.0.0",
-    "firebase": "^13.3.0",
-    "lucide-react": "^1.73.0",
+    "firebase": "^13.4.0",
+    "lucide-react": "^1.77.0",
     "react": ">=18",
     "react-body-highlighter": "^2.0.5",
     "react-dom": ">=18",
@@ -28,7 +28,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
     "@vitejs/plugin-react": "6.3.0",
-    "autoprefixer": "^10.4.20",
+    "autoprefixer": "^10.7.0",
     "postcss": "^8.5.33",
     "tailwindcss": "^4.3.3",
     "vite": "8.3.8",
