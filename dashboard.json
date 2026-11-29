@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-28T13:36:27+00:00",
+  "generated_at": "2026-11-29T13:46:18+00:00",
   "repo": "nimmsel23/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/nimmsel23/fitness-dev",
-   "pushed_at": "2026-11-28T10:48:20Z",
+   "pushed_at": "2026-11-28T17:53:40Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://nimmsel23.github.io/fitness-dev/"
@@ -21,14 +21,20 @@
    "dev_behind": 0,
    "dev_ahead": 0,
    "oldest_unpromoted": null,
-   "dev_head": "181b165e 2026-11-28T08:26:08+01:00",
-   "master_head": "181b165e 2026-11-28T08:26:08+01:00"
+   "dev_head": "a3fd3560 2026-11-28T18:51:54+01:00",
+   "master_head": "a3fd3560 2026-11-28T18:51:54+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "181b165eb3916af49d36167f1e6aeec512ef07bd"
+   "sha": "a3fd356004c8d3058a87571b211d214b6d03ad54"
   },
   "commits": [
+   {
+    "sha": "a3fd3560",
+    "date": "2026-11-28T18:51:54+01:00",
+    "author": "Alpha",
+    "subject": "docs(logbook): describe restored session management and pending acceptance"
+   },
    {
     "sha": "181b165e",
     "date": "2026-11-28T08:26:08+01:00",
@@ -142,22 +148,12 @@
     "date": "2026-11-23T22:11:12+01:00",
     "author": "Alpha",
     "subject": "fix(session): Coach-Pläne über published-Snapshot laden"
-   },
-   {
-    "sha": "d92d8894",
-    "date": "2026-11-23T19:43:56+01:00",
-    "author": "nimmsel23",
-    "subject": "docs(grok): Fitness Dev Dashboard als Canvas-Kopie nach docs/grok/"
    }
   ],
   "activity": [
    {
-    "day": "2026-11-08",
-    "n": 2
-   },
-   {
     "day": "2026-11-09",
-    "n": 52
+    "n": 33
    },
    {
     "day": "2026-11-10",
@@ -233,29 +229,63 @@
    },
    {
     "day": "2026-11-28",
-    "n": 3
+    "n": 4
+   },
+   {
+    "day": "2026-11-29",
+    "n": 0
    }
   ],
   "workflows": [
+   {
+    "name": "Auto-Promote dev -> master (Check (Fitness))",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T12:08:11Z",
+    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46260684404",
+    "sha": "a3fd356"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T11:59:44Z",
+    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46259944911",
+    "sha": "a3fd356"
+   },
    {
     "name": "Merge-Agent",
     "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-28T12:05:29Z",
-    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46142944067",
-    "sha": "181b165"
+    "created_at": "2026-11-29T08:41:42Z",
+    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46243814396",
+    "sha": "a3fd356"
    },
    {
-    "name": "Gemini CI Agent",
+    "name": "PR-AutoMerge (Dependabot -> dev)",
     "branch": "master",
-    "event": "workflow_run",
+    "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-28T10:48:34Z",
-    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46136906551",
-    "sha": "181b165"
+    "created_at": "2026-11-29T08:30:12Z",
+    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46242900679",
+    "sha": "a3fd356"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T07:09:38Z",
+    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46236702751",
+    "sha": "a3fd356"
    },
    {
     "name": "Live Deploy (Fitness master)",
@@ -263,29 +293,29 @@
     "event": "workflow_dispatch",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-28T10:48:22Z",
-    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46136891387",
-    "sha": "181b165"
+    "created_at": "2026-11-28T17:53:41Z",
+    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46172896537",
+    "sha": "a3fd356"
    },
    {
-    "name": "PR-AutoMerge (Dependabot -> dev)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-11-28T10:48:12Z",
-    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46136879750",
-    "sha": "c45f846"
-   },
-   {
-    "name": "Auto-Promote dev -> master (Check (Fitness))",
+    "name": "Gemini CI Agent",
     "branch": "master",
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-28T10:48:12Z",
-    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46136879734",
-    "sha": "c45f846"
+    "created_at": "2026-11-28T17:53:27Z",
+    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46172876096",
+    "sha": "181b165"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "dev",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-28T17:52:29Z",
+    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46172794043",
+    "sha": "a3fd356"
    },
    {
     "name": "Preview (Fitness dev)",
@@ -296,36 +326,6 @@
     "created_at": "2026-11-28T10:47:09Z",
     "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46136798397",
     "sha": "181b165"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "dev",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T10:47:09Z",
-    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46136798395",
-    "sha": "181b165"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T10:13:43Z",
-    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46134163313",
-    "sha": "c45f846"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T05:00:03Z",
-    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46110063313",
-    "sha": "c45f846"
    }
   ],
   "issues": [
