@@ -1,15 +1,15 @@
 {
  "evidence": {
-  "generated_at": "2026-11-29T13:46:18+00:00",
-  "repo": "nimmsel23/fitness-dev",
+  "generated_at": "2026-11-30T02:16:31+00:00",
+  "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
-   "html_url": "https://github.com/nimmsel23/fitness-dev",
-   "pushed_at": "2026-11-28T17:53:40Z",
+   "html_url": "https://github.com/Vital-OS/fitness-dev",
+   "pushed_at": "2026-11-30T02:16:14Z",
    "default_branch": "master",
    "visibility": "public",
-   "pages_url": "https://nimmsel23.github.io/fitness-dev/"
+   "pages_url": "https://vital-os.github.io/fitness-dev/"
   },
   "package": {
    "name": "fitness-dev",
@@ -17,18 +17,62 @@
   },
   "branches": {
    "main": "master",
-   "has_dev": true,
-   "dev_behind": 0,
-   "dev_ahead": 0,
-   "oldest_unpromoted": null,
-   "dev_head": "a3fd3560 2026-11-28T18:51:54+01:00",
-   "master_head": "a3fd3560 2026-11-28T18:51:54+01:00"
+   "has_dev": false,
+   "master_head": "d57aa8ed 2026-11-30T03:16:11+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "a3fd356004c8d3058a87571b211d214b6d03ad54"
+   "sha": "d57aa8ed0a559dc691093fac379ab17bd3b376ce"
   },
   "commits": [
+   {
+    "sha": "d57aa8ed",
+    "date": "2026-11-30T03:16:11+01:00",
+    "author": "nimmsel23",
+    "subject": "promote: dev nach master (#138)"
+   },
+   {
+    "sha": "93684226",
+    "date": "2026-11-29T22:22:30Z",
+    "author": "dependabot[bot]",
+    "subject": "deps: bump the minor-and-patch group across 3 directories with 11 updates (#137)"
+   },
+   {
+    "sha": "00cf8ba5",
+    "date": "2026-11-29T22:22:03Z",
+    "author": "dependabot[bot]",
+    "subject": "deps: update pyyaml requirement from >=6.0.3 to >=6.0.4 (#132)"
+   },
+   {
+    "sha": "b12c5b94",
+    "date": "2026-11-29T22:20:11Z",
+    "author": "dependabot[bot]",
+    "subject": "deps: update sqlalchemy requirement from >=2.1.8 to >=2.1.9 (#133)"
+   },
+   {
+    "sha": "b795edb2",
+    "date": "2026-11-29T22:20:07Z",
+    "author": "dependabot[bot]",
+    "subject": "deps: update typer requirement from >=0.29.1 to >=0.29.2 (#135)"
+   },
+   {
+    "sha": "a7a9ae2d",
+    "date": "2026-11-29T22:18:13Z",
+    "author": "dependabot[bot]",
+    "subject": "deps: update watchdog requirement from >=7.1.0 to >=7.1.1 (#136)"
+   },
+   {
+    "sha": "b92b3f33",
+    "date": "2026-11-29T22:15:53Z",
+    "author": "dependabot[bot]",
+    "subject": "ci: bump the actions group with 2 updates (#131)"
+   },
+   {
+    "sha": "a1a7ef26",
+    "date": "2026-11-29T22:15:48Z",
+    "author": "dependabot[bot]",
+    "subject": "deps: update fastapi requirement from >=0.163.1 to >=0.165.0 (#134)"
+   },
    {
     "sha": "a3fd3560",
     "date": "2026-11-28T18:51:54+01:00",
@@ -100,64 +144,12 @@
     "date": "2026-11-24T10:26:08+01:00",
     "author": "nimmsel23",
     "subject": "fix(ci): Approval zählt nicht bei offenem Security-Befund HIGH/CRITICAL"
-   },
-   {
-    "sha": "e05fcf91",
-    "date": "2026-11-24T10:18:55+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(ci): Org-Bot fail-closed, Merge-Logik ist Klasse B (Security Review vos#125)"
-   },
-   {
-    "sha": "288ef93d",
-    "date": "2026-11-24T10:11:24+01:00",
-    "author": "nimmsel23",
-    "subject": "ci: Approval-Agent-Freigabe zählt als peer-ok (Daniel 24.11.2026 10:08)"
-   },
-   {
-    "sha": "6ae804d9",
-    "date": "2026-11-24T08:46:24+01:00",
-    "author": "nimmsel23",
-    "subject": "ci: Org-Bot/ci-heal mit zwei Zeitplan-Slots abseits der vollen Stunde + repository_dispatch"
-   },
-   {
-    "sha": "aab5067f",
-    "date": "2026-11-24T08:41:01+01:00",
-    "author": "nimmsel23",
-    "subject": "ci(org-bot): v2 wartet auf PR-Events auf angemeldete Checks"
-   },
-   {
-    "sha": "67fd9d4d",
-    "date": "2026-11-24T08:39:39+01:00",
-    "author": "nimmsel23",
-    "subject": "ci: Org-Bot v2 und CI-Heilung aus Vorlage (vos cto/tools)"
-   },
-   {
-    "sha": "aef58b23",
-    "date": "2026-11-23T22:53:19+01:00",
-    "author": "Alpha",
-    "subject": "Remove filler copy from the training session gate"
-   },
-   {
-    "sha": "829013d1",
-    "date": "2026-11-23T22:11:12+01:00",
-    "author": "Alpha",
-    "subject": "Simplify training navigation and session gate presentation"
-   },
-   {
-    "sha": "c50a3c04",
-    "date": "2026-11-23T22:11:12+01:00",
-    "author": "Alpha",
-    "subject": "fix(session): Coach-Pläne über published-Snapshot laden"
    }
   ],
   "activity": [
    {
-    "day": "2026-11-09",
-    "n": 33
-   },
-   {
     "day": "2026-11-10",
-    "n": 30
+    "n": 19
    },
    {
     "day": "2026-11-11",
@@ -233,28 +225,122 @@
    },
    {
     "day": "2026-11-29",
-    "n": 0
+    "n": 7
+   },
+   {
+    "day": "2026-11-30",
+    "n": 1
    }
   ],
   "workflows": [
    {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "workflow_dispatch",
+    "status": "pending",
+    "conclusion": null,
+    "created_at": "2026-11-30T02:16:15Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339830012",
+    "sha": "d57aa8e"
+   },
+   {
     "name": "Auto-Promote dev -> master (Check (Fitness))",
     "branch": "master",
-    "event": "schedule",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-30T02:16:15Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339828822",
+    "sha": "d57aa8e"
+   },
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-11-30T02:16:15Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339828627",
+    "sha": "d57aa8e"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "master",
+    "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-29T12:08:11Z",
-    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46260684404",
+    "created_at": "2026-11-30T02:16:14Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339826905",
+    "sha": "d57aa8e"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dev",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-30T02:16:11Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339823104",
+    "sha": "9368422"
+   },
+   {
+    "name": "PR-AutoMerge (Dependabot -> dev)",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-11-30T02:16:02Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339806460",
     "sha": "a3fd356"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "dev",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T02:14:32Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339643487",
+    "sha": "9368422"
+   },
+   {
+    "name": "Preview (Fitness dev)",
+    "branch": "dev",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T02:14:32Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339643429",
+    "sha": "9368422"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "dev",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T02:14:32Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339643379",
+    "sha": "9368422"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "dev",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T02:14:31Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339643178",
+    "sha": "9368422"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "schedule",
     "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T11:59:44Z",
-    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46259944911",
+    "conclusion": "failure",
+    "created_at": "2026-11-30T02:14:04Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339596373",
     "sha": "a3fd356"
    },
    {
@@ -263,18 +349,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-29T08:41:42Z",
-    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46243814396",
-    "sha": "a3fd356"
-   },
-   {
-    "name": "PR-AutoMerge (Dependabot -> dev)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T08:30:12Z",
-    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46242900679",
+    "created_at": "2026-11-29T23:07:20Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46321549977",
     "sha": "a3fd356"
    },
    {
@@ -283,49 +359,299 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-29T07:09:38Z",
-    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46236702751",
+    "created_at": "2026-11-29T22:51:05Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46320057352",
     "sha": "a3fd356"
    },
    {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "workflow_dispatch",
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/dev/minor-and-patch-516c8a9322",
+    "event": "pull_request_target",
     "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T17:53:41Z",
-    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46172896537",
-    "sha": "a3fd356"
-   },
-   {
-    "name": "Gemini CI Agent",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T17:53:27Z",
-    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46172876096",
-    "sha": "181b165"
+    "conclusion": "failure",
+    "created_at": "2026-11-29T22:20:48Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46317267691",
+    "sha": "40da461"
    },
    {
     "name": "Check (Fitness)",
-    "branch": "dev",
-    "event": "push",
+    "branch": "dependabot/npm_and_yarn/dev/minor-and-patch-516c8a9322",
+    "event": "pull_request",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-28T17:52:29Z",
-    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46172794043",
-    "sha": "a3fd356"
+    "created_at": "2026-11-29T22:20:48Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46317267454",
+    "sha": "40da461"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "dependabot/npm_and_yarn/dev/minor-and-patch-516c8a9322",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:20:48Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46317267437",
+    "sha": "40da461"
    },
    {
     "name": "Preview (Fitness dev)",
-    "branch": "dev",
-    "event": "push",
+    "branch": "dependabot/npm_and_yarn/dev/minor-and-patch-516c8a9322",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-11-29T22:20:48Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46317267400",
+    "sha": "40da461"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "dependabot/npm_and_yarn/dev/minor-and-patch-516c8a9322",
+    "event": "pull_request_target",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-28T10:47:09Z",
-    "url": "https://github.com/nimmsel23/fitness-dev/actions/runs/46136798397",
-    "sha": "181b165"
+    "created_at": "2026-11-29T22:20:46Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46317265866",
+    "sha": "40da461"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "dependabot/pip/dev/pyyaml-gte-6.0.4",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:19:53Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46317175829",
+    "sha": "fd48cc5"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "dependabot/pip/dev/pyyaml-gte-6.0.4",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:19:53Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46317175713",
+    "sha": "fd48cc5"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "dependabot/pip/dev/pyyaml-gte-6.0.4",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:19:52Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46317174059",
+    "sha": "fd48cc5"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/pip/dev/pyyaml-gte-6.0.4",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-29T22:19:52Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46317174045",
+    "sha": "fd48cc5"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/pip/dev/watchdog-gte-7.1.1",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-29T22:13:41Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316592948",
+    "sha": "348dd75"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "dependabot/pip/dev/watchdog-gte-7.1.1",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:13:41Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316592446",
+    "sha": "348dd75"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "dependabot/pip/dev/watchdog-gte-7.1.1",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:13:41Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316592391",
+    "sha": "348dd75"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "dependabot/pip/dev/watchdog-gte-7.1.1",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-29T22:13:40Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316590974",
+    "sha": "348dd75"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/pip/dev/typer-gte-0.29.2",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-29T22:13:38Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316587423",
+    "sha": "88d996b"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "dependabot/pip/dev/typer-gte-0.29.2",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "created_at": "2026-11-29T22:13:37Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316586091",
+    "sha": "88d996b"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "dependabot/pip/dev/typer-gte-0.29.2",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:13:37Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316586062",
+    "sha": "88d996b"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "dependabot/pip/dev/typer-gte-0.29.2",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:13:35Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316583216",
+    "sha": "88d996b"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/pip/dev/fastapi-gte-0.165.0",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-29T22:13:32Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316579187",
+    "sha": "4316d3d"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "dependabot/pip/dev/fastapi-gte-0.165.0",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "created_at": "2026-11-29T22:13:32Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316578229",
+    "sha": "4316d3d"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "dependabot/pip/dev/fastapi-gte-0.165.0",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:13:32Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316578213",
+    "sha": "4316d3d"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "dependabot/pip/dev/fastapi-gte-0.165.0",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-29T22:13:30Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316575799",
+    "sha": "4316d3d"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/pip/dev/sqlalchemy-gte-2.1.9",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-29T22:13:23Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316565093",
+    "sha": "478c8df"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "dependabot/pip/dev/sqlalchemy-gte-2.1.9",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "created_at": "2026-11-29T22:13:23Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316564439",
+    "sha": "478c8df"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "dependabot/pip/dev/sqlalchemy-gte-2.1.9",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:13:23Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316564396",
+    "sha": "478c8df"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "dependabot/pip/dev/sqlalchemy-gte-2.1.9",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:13:21Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316562201",
+    "sha": "478c8df"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/github_actions/dev/actions-87f636adcc",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-29T22:11:25Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316374176",
+    "sha": "683154f"
+   },
+   {
+    "name": "Merge-Agent",
+    "branch": "dependabot/github_actions/dev/actions-87f636adcc",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:11:25Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316372895",
+    "sha": "683154f"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "dependabot/github_actions/dev/actions-87f636adcc",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:11:24Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316372874",
+    "sha": "683154f"
+   },
+   {
+    "name": "Gemini CI Agent",
+    "branch": "dependabot/github_actions/dev/actions-87f636adcc",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T22:11:24Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316371625",
+    "sha": "683154f"
    }
   ],
   "issues": [
@@ -335,11 +661,24 @@
     "created_at": "2026-11-16T09:01:19Z",
     "updated_at": "2026-11-16T10:53:38Z",
     "labels": [],
-    "url": "https://github.com/nimmsel23/fitness-dev/issues/117",
+    "url": "https://github.com/Vital-OS/fitness-dev/issues/117",
     "author": "nimmsel23"
    }
   ],
-  "pulls": [],
+  "pulls": [
+   {
+    "number": 130,
+    "title": "Cutover: dashboard engine in vitalos-org",
+    "created_at": "2026-11-29T14:08:55Z",
+    "updated_at": "2026-11-29T14:08:55Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fitness-dev/pull/130",
+    "author": "nimmsel23",
+    "head": "migration/vitalos-org-engine-cutover",
+    "base": "master",
+    "draft": true
+   }
+  ],
   "live_sites": [
    "https://fitness-aos.web.app",
    "https://learn-vos.web.app",
@@ -354,8 +693,27 @@
   ]
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Auto-Promote dev -> master (Check (Fitness)):master",
+    "text": "„Auto-Promote dev -> master (Check (Fitness))“ auf master ist rot (failure, d57aa8e)",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339828822"
+   },
+   {
+    "level": "red",
+    "key": "ci:Org-Bot (PR anlegen & mergen):dev",
+    "text": "„Org-Bot (PR anlegen & mergen)“ auf dev ist rot (failure, 9368422)",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339823104"
+   },
+   {
+    "level": "red",
+    "key": "ci:Org-Bot (PR anlegen & mergen):master",
+    "text": "„Org-Bot (PR anlegen & mergen)“ auf master ist rot (failure, a3fd356)",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339596373"
+   }
+  ],
   "ai": null,
   "ai_at": null
  }
