@@ -22,7 +22,7 @@
     "grund": "Firebase-Hosting von vitalos-prod ist öffentlich; Freigabe durch Daniel fehlt."
   },
   "spiegel": {
-    "repo": "nimmsel23/fitness-dev",
+    "repo": "Vital-OS/fitness-dev",
     "branch": "master",
     "pfad": "docs/grok/fitness-dev/"
   }

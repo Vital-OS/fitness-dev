@@ -7,7 +7,7 @@ Stand: 2026-11-09. Ehrliche Bestandsaufnahme (Repo + App), kein Wunschdenken.
 | | |
 |---|---|
 | **Rolle** | Klienten-PWA — loggen, lesen, Pläne ausführen |
-| **Repo** | `~/dev/fitness-dev` → `nimmsel23/fitness-dev` |
+| **Repo** | `~/dev/fitness-dev` → `Vital-OS/fitness-dev` |
 | **Branch** | `dev` @ `5e7bca1` — sync mit `origin/dev` |
 | **Pkg** | `fitness-dev` 3.0.0 |
 | **Nicht** | Coach-Code, Catalog-Python-SOT, Live-API-Owner |

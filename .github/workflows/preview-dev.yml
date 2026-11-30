@@ -1,33 +1,16 @@
-# Preview-Deploy für Fitness: dev-Push → 24h-Channel "dev", PR → eigener PR-Channel.
+# Preview-Deploy für Fitness: PR gegen master → eigener PR-Channel.
+# Der feste Kanal „dev“ und der dev-Push entfallen (trunk-basiert, 30.11.2026).
 #
 # Warum vitalos-Checkout: Die Vite-Configs aliassen Nachbar-Repos
 # (Cross-Repo-Imports) — ein nackter Checkout dieses Repos kann nie bauen
 # (deshalb waren die alten Workflows in workflows.disabled/). Das Meta-Repo
 # vitalos liefert per Submodules alle Nachbarn, danach wird DIESES Submodule
 # auf den gerade gepushten Commit gesetzt und nur dieser Workspace gebaut.
-# Telegram-Link kommt wie bei der lokalen Pipeline (scripts/deploy-preview.mjs).
-
 name: Preview (Fitness dev)
 
 on:
-  workflow_dispatch:
-  push:
-    branches: [dev]
-    paths:
-      - 'src/**'
-      - '.gitmodules'
-      - 'plan'
-      - '6pack'
-      - 'Skills'
-      - 'scripts/build-sixpack-data.mjs'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - '!**/*.md'
-      - '!**/*.txt'
-      - '!**/*.bak*'
-      - '!docs/**'
   pull_request:
-    branches: [master, dev]
+    branches: [master]
     paths:
       - 'src/**'
       - '.gitmodules'
@@ -60,7 +43,7 @@ jobs:
       - name: Checkout vitalos (Meta-Repo, liefert Nachbar-Repos)
         uses: actions/checkout@v7
         with:
-          repository: nimmsel23/vitalos
+          repository: Vital-OS/vitalos
           ref: master
 
       - name: Private Skills submodule access
@@ -87,17 +70,15 @@ jobs:
           git submodule sync
           git submodule update --init
 
-      # 6Pack (mit Skills) und Plan sind Geschwister von Fitness: gleicher Branch wie der Lauf
-      # (dev-Push → dev, PR → Ziel-Branch), nicht der vitalos-Pin.
-      - name: Geschwister skills/6pack/plan auf den passenden Branch
+      # 6Pack (mit Skills) und Plan sind Geschwister von Fitness, fest auf master,
+      # nicht der vitalos-Pin.
+      - name: Geschwister skills/6pack/plan auf master
         run: |
           set -euo pipefail
-          B="${{ github.base_ref || github.ref_name }}"
-          [[ "$B" == master || "$B" == dev ]] || B=dev
           for app in 6pack-app plan-app; do
-            git -C "$app" fetch -q origin "$B"
+            git -C "$app" fetch -q origin master
             git -C "$app" checkout -q --detach FETCH_HEAD
-            echo "$app @ $B $(git -C "$app" rev-parse --short HEAD)"
+            echo "$app @ master $(git -C "$app" rev-parse --short HEAD)"
           done
 
       - name: Checkout fitness KB (SOT)
@@ -126,8 +107,8 @@ jobs:
           cache: pnpm
 
       # Bewusst NICHT --frozen-lockfile: dieser Workflow nutzt das Lockfile von
-      # vitalos (master), setzt aber fitness-app auf den dev-Commit. Die
-      # package.json von dev weicht gewollt ab (@vos/cross-app-aliases als
+      # vitalos (master), setzt aber fitness-app auf den PR-Commit. Die
+      # package.json des PR-Commits weicht gewollt ab (@vos/cross-app-aliases als
       # link:../vitalos/... statt workspace:*, siehe c524f9b), das Preview-
       # Lockfile kann also nie exakt passen. Prod (deploy-vitalos.yml) bleibt
       # strikt frozen.
@@ -158,19 +139,6 @@ jobs:
           projectId: fitness-aos
           entryPoint: fitness-app
           target: client
-          channelId: ${{ github.event_name != 'pull_request' && 'dev' || '' }}
+          # Leer = PR-Channel der Action. Kein fester Kanal „dev“.
+          channelId: ''
           expires: 24h
-
-      - name: Telegram-Link senden
-        if: success()
-        uses: appleboy/telegram-action@master
-        with:
-          to: ${{ secrets.TELEGRAM_TO }}
-          token: ${{ secrets.TELEGRAM_TOKEN }}
-          message: |
-            🚀 Preview für Fitness (${{ github.event_name == 'pull_request' && format('PR #{0}', github.event.pull_request.number) || 'dev' }}) gebaut!
-
-            🔗 ${{ steps.firebase_deploy.outputs.details_url }}
-            ⏱️ Gültig 24h.
-
-            Commit: ${{ github.event.pull_request.title || github.event.head_commit.message }}

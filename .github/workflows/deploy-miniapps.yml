@@ -11,8 +11,8 @@
 #   - gemeinsamer Code (src/ ausser src/views/, scripts/, vite.config.js, package.json, Lockfile,
 #     mini-app.json, firebase.json, miniapps.json, diese Datei) -> alle Apps
 #   - Änderungen in anderen Views erreichen die Solo-Builds nicht (ausgestubbt)  -> kein Deploy
-# workflow_dispatch: alle oder eine App gezielt; mit `before` (so startet automerge.yml nach dem Release-Merge)
-# wie ein Push per Diff. Ein Merge mit GITHUB_TOKEN löst keinen push-Trigger aus, deshalb der Dispatch.
+# workflow_dispatch: alle oder eine App gezielt; mit `before` wie ein Push per Diff.
+# Ein Merge mit GITHUB_TOKEN löst keinen push-Trigger aus, deshalb der Dispatch.
 #
 # learn/plan/6pack/skills haben eigene Repos und Sites und stehen nicht in der Tabelle.
 # Aufbau wie deploy-master.yml (Nachbarn auf master, je eigener Lockfile, FIREBASE_CONFIG-Secret).
@@ -123,7 +123,7 @@ jobs:
         run: |
           set -euo pipefail
           for repo in plan-dev 6pack-dev relax-dev; do
-            git clone --depth 1 --branch master "https://github.com/nimmsel23/${repo}.git" "$repo"
+            git clone --depth 1 --branch master "https://github.com/Vital-OS/${repo}.git" "$repo"
             echo "$repo @ $(git -C "$repo" rev-parse --short HEAD)"
           done
 
