@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# Stillgelegt 2026-11-30 (trunk-basiert). Nicht löschen, nicht aufrufen.
+# Der Hook hat nach einem Push auf dev dieses Skript gestartet (vos-ship:
+# Promote dev → master, danach Shell-Pin). dev gibt es nicht mehr.
+# Weg: codex/* → PR gegen master → Org-Bot mergt bei grünen Checks.
+#
 # ship-after-push.sh <git-push-pid> <dev-sha>
 #
 # Wird vom pre-push-Hook (Marker "[ship]" im letzten Commit-Betreff, oder VOS_SHIP=1) losgelöst gestartet.

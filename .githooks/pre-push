@@ -1,6 +1,7 @@
 #!/bin/bash
-# pre-push: Build-Verifikation + Staging auf `dev`; Prod/Shell laufen per CI + vos-release.
-# Standalone-Live und Shell-Pin sind kein lokaler Hook-Pfad mehr (kein Branch `vitalos`).
+# pre-push: Build-Verifikation + Staging, nur noch falls jemand `dev` pusht.
+# Release: Agenten-Branch (codex/ …) → PR gegen master → Org-Bot mergt bei Grün.
+# scripts/disabled/ship-after-push.sh wird nicht mehr gestartet.
 #
 # Runs once per push (not per ref), reads pushed refs from stdin.
 
@@ -11,7 +12,6 @@ TRIGGER='^(src/|public/|index.html$|vite.config.(js|ts|mjs)$|package.json$|fireb
 KB_TRIGGER='^fitness/catalog/kb/'
 BACKEND_TRIGGER='^(fitness/|db/|alembic/|server\.mjs$|fitness-runtime\.mjs$|firestore-mirror\.mjs$)'
 
-ship_sha=""
 should_deploy_staging=false
 should_build_dev=false
 kb_since=""
@@ -34,13 +34,13 @@ while read -r local_ref local_sha remote_ref remote_sha; do
 
   if [ "$branch" = "dev" ] && [ "$local_sha" != "0000000000000000000000000000000000000000" ] \
      && { [ "${VOS_SHIP:-}" = "1" ] || git log -1 --format=%s "$local_sha" | grep -qF '[ship]'; }; then
-    ship_sha="$local_sha"
+    echo "🚢 [ship] startet keinen Release. Weg: codex/* → PR gegen master → Org-Bot mergt bei Grün. Skript: scripts/disabled/ship-after-push.sh." >&2
   fi
 
   relevant=$(echo "$changed" | grep -Ev "$SKIP" || true)
 
   if [ "$branch" = "dev" ] && [ -n "$relevant" ]; then
-    echo "💡 Release: dev → master (Auto-Promote / vos-release-pr fitness); Shell-Pin mit fitness-release / vos-ship. Doku: ~/vitalos/docs/DEPLOYMENT.md" >&2
+    echo "💡 Kein Promote dev → master. PRs gegen master, Org-Bot mergt bei Grün. Doku: AGENTS.md." >&2
   fi
 
   if [ "$branch" = "dev" ] && echo "$changed" | grep -Ev "$SKIP" | grep -Eq "$BACKEND_TRIGGER"; then
@@ -69,11 +69,6 @@ if [ "$should_push_kb" = true ]; then
   else
     echo "⚠️  fitness-catalog nicht gefunden — KB-Push uebersprungen." >&2
   fi
-fi
-
-if [ -n "$ship_sha" ]; then
-  echo "🚢 [ship]: Release startet nach dem Push im Hintergrund (Log: ~/.cache/vos-ship/, Ergebnis per Desktop-Meldung)." >&2
-  nohup setsid ./scripts/ship-after-push.sh "$PPID" "$ship_sha" >/dev/null 2>&1 &
 fi
 
 if [ "$should_build_dev" = true ]; then
