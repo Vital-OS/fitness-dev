@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-30T02:16:31+00:00",
+  "generated_at": "2026-11-30T16:09:19+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-11-30T02:16:14Z",
+   "pushed_at": "2026-11-30T02:16:39Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -149,7 +149,7 @@
   "activity": [
    {
     "day": "2026-11-10",
-    "n": 19
+    "n": 0
    },
    {
     "day": "2026-11-11",
@@ -234,33 +234,53 @@
   ],
   "workflows": [
    {
-    "name": "Live Deploy (Fitness master)",
+    "name": "Merge-Agent",
     "branch": "master",
-    "event": "workflow_dispatch",
-    "status": "pending",
-    "conclusion": null,
-    "created_at": "2026-11-30T02:16:15Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339830012",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T15:26:10Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46450286067",
+    "sha": "d57aa8e"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T15:16:57Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46448493339",
     "sha": "d57aa8e"
    },
    {
     "name": "Auto-Promote dev -> master (Check (Fitness))",
     "branch": "master",
-    "event": "push",
+    "event": "schedule",
     "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-11-30T02:16:15Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339828822",
+    "created_at": "2026-11-30T11:52:56Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46413340750",
     "sha": "d57aa8e"
    },
    {
-    "name": "Live Deploy (Mini-Apps je Tab)",
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "push",
-    "status": "queued",
-    "conclusion": null,
-    "created_at": "2026-11-30T02:16:15Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339828627",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T11:47:00Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46412458446",
+    "sha": "d57aa8e"
+   },
+   {
+    "name": "PR-AutoMerge (Dependabot -> dev)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T07:31:12Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46374350790",
     "sha": "d57aa8e"
    },
    {
@@ -269,8 +289,28 @@
     "event": "workflow_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-30T02:16:14Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339826905",
+    "created_at": "2026-11-30T02:17:56Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46340001917",
+    "sha": "d57aa8e"
+   },
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T02:16:15Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339830012",
+    "sha": "d57aa8e"
+   },
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T02:16:15Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339828627",
     "sha": "d57aa8e"
    },
    {
@@ -282,16 +322,6 @@
     "created_at": "2026-11-30T02:16:11Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339823104",
     "sha": "9368422"
-   },
-   {
-    "name": "PR-AutoMerge (Dependabot -> dev)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-11-30T02:16:02Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339806460",
-    "sha": "a3fd356"
    },
    {
     "name": "Merge-Agent",
@@ -332,36 +362,6 @@
     "created_at": "2026-11-30T02:14:31Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339643178",
     "sha": "9368422"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-11-30T02:14:04Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339596373",
-    "sha": "a3fd356"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T23:07:20Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46321549977",
-    "sha": "a3fd356"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T22:51:05Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46320057352",
-    "sha": "a3fd356"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -612,49 +612,20 @@
     "created_at": "2026-11-29T22:13:21Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316562201",
     "sha": "478c8df"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/github_actions/dev/actions-87f636adcc",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-11-29T22:11:25Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316374176",
-    "sha": "683154f"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "dependabot/github_actions/dev/actions-87f636adcc",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T22:11:25Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316372895",
-    "sha": "683154f"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "dependabot/github_actions/dev/actions-87f636adcc",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T22:11:24Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316372874",
-    "sha": "683154f"
-   },
-   {
-    "name": "Gemini CI Agent",
-    "branch": "dependabot/github_actions/dev/actions-87f636adcc",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-29T22:11:24Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46316371625",
-    "sha": "683154f"
    }
   ],
   "issues": [
+   {
+    "number": 139,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-11-30T02:16:38Z",
+    "updated_at": "2026-11-30T02:16:38Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/fitness-dev/issues/139",
+    "author": "github-actions[bot]"
+   },
    {
     "number": 117,
     "title": "ci: dev nach Squash von #116 wieder mit master verbinden (Promote rot)",
@@ -699,19 +670,13 @@
     "level": "red",
     "key": "ci:Auto-Promote dev -> master (Check (Fitness)):master",
     "text": "„Auto-Promote dev -> master (Check (Fitness))“ auf master ist rot (failure, d57aa8e)",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339828822"
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46413340750"
    },
    {
     "level": "red",
     "key": "ci:Org-Bot (PR anlegen & mergen):dev",
     "text": "„Org-Bot (PR anlegen & mergen)“ auf dev ist rot (failure, 9368422)",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339823104"
-   },
-   {
-    "level": "red",
-    "key": "ci:Org-Bot (PR anlegen & mergen):master",
-    "text": "„Org-Bot (PR anlegen & mergen)“ auf master ist rot (failure, a3fd356)",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46339596373"
    }
   ],
   "ai": null,
