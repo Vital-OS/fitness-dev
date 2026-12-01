@@ -3,7 +3,7 @@
 // fitness-app-Quellen kompiliert (fitness selbst, Shell, Habits, VOS Fitness …),
 // bindet dieses Plugin ein: miniAppSubmodulePlugin(<Pfad zu fitness-app>).
 import { dirname, isAbsolute, relative, resolve, sep } from 'path'
-import { existsSync, statSync } from 'fs'
+import { existsSync, statSync, readFileSync } from 'fs'
 import { fileURLToPath } from 'url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -59,6 +59,13 @@ export function miniAppSubmodulePlugin(root = __dirname) {
       if (skillsRoot) alias.push({ find: /^@vos-skills\//, replacement: `${skillsRoot}/` })
       if (planRoot) alias.push({ find: /^@vos-plan\//, replacement: `${planRoot}/` })
       return { resolve: { alias } }
+    },
+    generateBundle() {
+      const worker = sixpackRoot && resolve(sixpackRoot, 'videoOfflineSW.js')
+      this.emitFile({
+        type: 'asset', fileName: 'video-offline-sw.js',
+        source: worker && existsSync(worker) ? readFileSync(worker, 'utf8') : '// This build has no shared exercise-video worker.\n',
+      })
     },
     async resolveId(source, importer) {
       if (!importer || importer.startsWith('\0')) return null
