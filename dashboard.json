@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-01T14:34:10+00:00",
+  "generated_at": "2026-12-01T16:42:00+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-01T14:33:41Z",
+   "pushed_at": "2026-12-01T16:41:43Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "183d36ed 2026-12-01T15:31:57+01:00"
+   "master_head": "56ed2a27 2026-12-01T16:41:27Z"
   },
   "work": {
    "branch": "master",
-   "sha": "183d36edacb85d2eb472a7b61f69d41553121578"
+   "sha": "56ed2a27cdea8042ab930e78ea032a72a2961495"
   },
   "commits": [
+   {
+    "sha": "56ed2a27",
+    "date": "2026-12-01T16:41:27Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "fix(ci): ignore Dependabot updates for migrated functions lockfile (#146)"
+   },
    {
     "sha": "183d36ed",
     "date": "2026-12-01T15:31:57+01:00",
@@ -138,18 +144,12 @@
     "date": "2026-11-29T22:20:11Z",
     "author": "dependabot[bot]",
     "subject": "deps: update sqlalchemy requirement from >=2.1.8 to >=2.1.9 (#133)"
-   },
-   {
-    "sha": "b795edb2",
-    "date": "2026-11-29T22:20:07Z",
-    "author": "dependabot[bot]",
-    "subject": "deps: update typer requirement from >=0.29.1 to >=0.29.2 (#135)"
    }
   ],
   "activity": [
    {
     "day": "2026-11-11",
-    "n": 14
+    "n": 11
    },
    {
     "day": "2026-11-12",
@@ -229,19 +229,29 @@
    },
    {
     "day": "2026-12-01",
-    "n": 12
+    "n": 13
    }
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-fitness-dev-biome-deps",
+    "event": "pull_request_target",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-01T16:41:51Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46694312837",
+    "sha": "9883ca5"
+   },
+   {
     "name": "Live Deploy (Fitness master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
+    "status": "pending",
     "conclusion": null,
-    "created_at": "2026-12-01T14:33:44Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46668804117",
-    "sha": "183d36e"
+    "created_at": "2026-12-01T16:41:45Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46694293827",
+    "sha": "4c39a55"
    },
    {
     "name": "Check (Fitness)",
@@ -249,9 +259,59 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-01T14:33:44Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46668804114",
-    "sha": "183d36e"
+    "created_at": "2026-12-01T16:41:45Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46694293819",
+    "sha": "4c39a55"
+   },
+   {
+    "name": "6Pack deploy (Fitness source)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-01T16:41:45Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46694293756",
+    "sha": "4c39a55"
+   },
+   {
+    "name": "Core Skills deploy (Fitness source)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-01T16:41:45Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46694293708",
+    "sha": "4c39a55"
+   },
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-01T16:41:45Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46694293671",
+    "sha": "4c39a55"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-01T16:41:39Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46694273444",
+    "sha": "56ed2a2"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-fitness-dev-functions-glob",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T16:41:37Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46694267900",
+    "sha": "e2e1e2e"
    },
    {
     "name": "6Pack deploy (Fitness source)",
@@ -271,16 +331,6 @@
     "conclusion": "success",
     "created_at": "2026-12-01T13:55:48Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46661629764",
-    "sha": "e2e1e2e"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-fitness-dev-functions-glob",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T13:55:48Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46661629387",
     "sha": "e2e1e2e"
    },
    {
@@ -334,36 +384,6 @@
     "sha": "9883ca5"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-fitness-dev-biome-deps",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T13:40:53Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46658917303",
-    "sha": "9883ca5"
-   },
-   {
-    "name": "Core Skills deploy (Fitness source)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T13:39:15Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46658617167",
-    "sha": "63afadf"
-   },
-   {
-    "name": "Live Deploy (Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T13:39:15Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46658617138",
-    "sha": "63afadf"
-   },
-   {
     "name": "Core Skills deploy (Fitness source)",
     "branch": "dependabot/npm_and_yarn/minor-and-patch-7c03e1c618",
     "event": "pull_request",
@@ -414,16 +434,6 @@
     "sha": "5807526"
    },
    {
-    "name": "6Pack deploy (Fitness source)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T13:25:33Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46656177988",
-    "sha": "028d51a"
-   },
-   {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
     "event": "schedule",
@@ -431,16 +441,6 @@
     "conclusion": "success",
     "created_at": "2026-12-01T06:03:08Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46587479742",
-    "sha": "1934947"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-01T00:43:29Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46547532797",
     "sha": "1934947"
    },
    {
@@ -502,66 +502,6 @@
     "created_at": "2026-12-01T00:25:21Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46545064940",
     "sha": "bb46409"
-   },
-   {
-    "name": "Auto-Promote dev -> master (Check (Fitness))",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-11-30T21:42:48Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46519598563",
-    "sha": "d57aa8e"
-   },
-   {
-    "name": "Gemini CI Agent",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T21:42:48Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46519598558",
-    "sha": "d57aa8e"
-   },
-   {
-    "name": "PR-AutoMerge (Dependabot -> dev)",
-    "branch": "master",
-    "event": "workflow_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-11-30T21:42:48Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46519598480",
-    "sha": "d57aa8e"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "codex/trunk-based",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T21:40:23Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46519186062",
-    "sha": "bb46409"
-   },
-   {
-    "name": "Gemini CI Agent",
-    "branch": "codex/trunk-based",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T21:40:22Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46519181440",
-    "sha": "bb46409"
-   },
-   {
-    "name": "Merge-Agent",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-30T15:26:10Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46450286067",
-    "sha": "d57aa8e"
    }
   ],
   "issues": [
@@ -586,34 +526,10 @@
   ],
   "pulls": [
    {
-    "number": 146,
-    "title": "fix(ci): Dependabot ignoriert das migrierte functions-Lockfile",
-    "created_at": "2026-12-01T13:55:43Z",
-    "updated_at": "2026-12-01T13:56:39Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fitness-dev/pull/146",
-    "author": "vitalos-org-bot[bot]",
-    "head": "codex/ci-fix-fitness-dev-functions-glob",
-    "base": "master",
-    "draft": false
-   },
-   {
-    "number": 145,
-    "title": "fix(ci): Biome-Format der Training-Scripts und cross-spawn 7.1",
-    "created_at": "2026-12-01T13:40:48Z",
-    "updated_at": "2026-12-01T13:42:16Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fitness-dev/pull/145",
-    "author": "vitalos-org-bot[bot]",
-    "head": "codex/ci-fix-fitness-dev-biome-deps",
-    "base": "master",
-    "draft": false
-   },
-   {
     "number": 143,
     "title": "deps: bump the minor-and-patch group across 2 directories with 5 updates",
     "created_at": "2026-12-01T00:48:27Z",
-    "updated_at": "2026-12-01T13:33:09Z",
+    "updated_at": "2026-12-01T16:41:35Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -628,7 +544,7 @@
     "number": 141,
     "title": "deps: bump the minor-and-patch group across 3 directories with 5 updates",
     "created_at": "2026-12-01T00:34:53Z",
-    "updated_at": "2026-12-01T00:43:27Z",
+    "updated_at": "2026-12-01T16:41:35Z",
     "labels": [
      "dependencies",
      "javascript"
