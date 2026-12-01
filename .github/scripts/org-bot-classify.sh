@@ -161,8 +161,12 @@ checks_state() {
     esac
   done <<< "$rows"
 
-  local status_json blocking_json ignored count commit_state
-  if ! status_json="$(gh_checks api "repos/${REPO}/commits/${sha}/status")"; then
+  local status_pages blocking_json ignored count commit_state total got
+  # .statuses ist seitenweise (Default 30, hier 100). Der kombinierte .state
+  # deckt jeden Context ab, eine einzelne Seite nicht. Alle Seiten lesen;
+  # fehlt eine, fail-closed (unknown), sonst kann ein roter Nicht-Vercel-
+  # Context hinter der ersten Seite einen Merge durchlassen.
+  if ! status_pages="$(gh_checks api --paginate --slurp "repos/${REPO}/commits/${sha}/status?per_page=100")"; then
     echo "Commit-Status nicht lesbar (API-Fehler)." >&2; echo unknown; return 0
   fi
   # Vercel (Context-Präfix "Vercel") ist kein produktiver Deploy-Pfad; Deploys
@@ -171,8 +175,15 @@ checks_state() {
   # success allein reicht nicht. GitHub-Check-Runs oben bleiben unverändert
   # blockierend. Der kombinierte .state würde sonst jeden roten Vercel-Status
   # zum Gesamtrot machen, auch wenn die GitHub-Checks grün sind.
-  blocking_json="$(printf '%s' "$status_json" | jq -c '[.statuses[]? | select(((.context // "") | startswith("Vercel")) | not)]')"
-  ignored="$(printf '%s' "$status_json" | jq -r '[.statuses[]? | select((.context // "") | startswith("Vercel")) | "\(.context)=\(.state)"] | join(", ")')"
+  total="$(printf '%s' "$status_pages" | jq -r '.[0].total_count // 0')"
+  got="$(printf '%s' "$status_pages" | jq -r '[.[] | .statuses[]?] | length')"
+  if [ "$got" -lt "$total" ]; then
+    echo "Commit-Status unvollständig (${got} von ${total})." >&2
+    echo unknown
+    return 0
+  fi
+  blocking_json="$(printf '%s' "$status_pages" | jq -c '[.[] | .statuses[]? | select(((.context // "") | startswith("Vercel")) | not)]')"
+  ignored="$(printf '%s' "$status_pages" | jq -r '[.[] | .statuses[]? | select((.context // "") | startswith("Vercel")) | "\(.context)=\(.state)"] | join(", ")')"
   if [ -n "$ignored" ]; then
     echo "Vercel-Commit-Status nicht blockierend (kein produktiver Deploy-Pfad): ${ignored}" >&2
   fi
