@@ -16,6 +16,10 @@ overrides:
   vite: 8.3.6
   '@vitejs/plugin-react': 6.2.1
   '@grpc/grpc-js@<1.13.6': '^1.14.6'
+  # cross-spawn 7.0.6 erfüllt ^7.0.6 (eslint) bzw. bleibt die letzte
+  # auflösbare 7.0.x. 7.1.0 ist der Security-Fix und liegt in der Range.
+  # Nicht auf 8.x zwingen.
+  'cross-spawn@^7': '^7.1.0'
   'brace-expansion@<1.1.20': '^1.1.20'
   'brace-expansion@>=2.0.0 <2.1.7': '^2.1.7'
   'brace-expansion@>=5.0.0 <5.0.11': '^5.0.11'
