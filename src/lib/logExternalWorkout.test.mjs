@@ -5,7 +5,7 @@ import { transform } from 'esbuild';
 import vm from 'node:vm';
 import { resolveExternalWorkoutFields } from './externalWorkoutHost.js';
 
-const shared = ['../../../6pack-app/workoutDoc.js', '../../../6pack-dev/workoutDoc.js']
+const shared = ['../../training/6pack/workoutDoc.js', '../../../6pack-app/workoutDoc.js', '../../../6pack-dev/workoutDoc.js']
   .map(path => new URL(path, import.meta.url)).find(path => existsSync(path));
 // Same packet/document contract as the integrated source; no Firebase writes.
 const documentModule = { exports: {} };

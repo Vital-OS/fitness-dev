@@ -31,7 +31,7 @@ function siblingDir(devName, appName) {
 function resolveCrossAppAliases() {
   return {
     // Legacy hosts may still import the shared 6Pack source through this alias.
-    '@vos-sixpack': siblingDir('6pack-dev', '6pack-app'),
+    '@vos-sixpack': existsSync(resolve(__dirname, 'training/6pack')) ? resolve(__dirname, 'training/6pack') : siblingDir('6pack-dev', '6pack-app'),
     '@learn': resolve(__dirname, 'src'),
   }
 }

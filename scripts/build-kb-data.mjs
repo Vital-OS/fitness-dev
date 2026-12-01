@@ -31,7 +31,8 @@ const FORCE = process.argv.includes('--force') || process.env.KB_DATA_FORCE === 
 // Nachbar-Checkouts wie in den Einzel-Skripten (build-sixpack-data.mjs, build-plan-data.mjs).
 // Weich: fehlt der Nachbar (schlanke CI), wird der abhängige Schritt übersprungen.
 const sibling = (names) => names.map((n) => join(REPO, '..', n)).find(existsSync) || null
-const SIXPACK = sibling(['6pack-app', '6pack-dev'])
+const localSixpack = join(REPO, 'training/6pack')
+const SIXPACK = existsSync(localSixpack) ? localSixpack : sibling(['6pack-app', '6pack-dev'])
 const PLAN = sibling(['plan-app', 'plan-dev'])
 
 const SKIP_DIRS = new Set([

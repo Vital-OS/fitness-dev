@@ -75,7 +75,7 @@ jobs:
       - name: Geschwister skills/6pack/plan auf master
         run: |
           set -euo pipefail
-          for app in 6pack-app plan-app; do
+          for app in plan-app; do
             git -C "$app" fetch -q origin master
             git -C "$app" checkout -q --detach FETCH_HEAD
             echo "$app @ master $(git -C "$app" rev-parse --short HEAD)"

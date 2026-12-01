@@ -54,7 +54,10 @@
     "tooling:knip": "pnpm dlx knip@6.44.2 --no-progress",
     "tooling:check": "pnpm run tooling:biome && pnpm run tooling:knip",
     "test": "node --test scripts/smoke.test.mjs \"src/**/*.test.js\" \"src/**/*.test.mjs\"",
-    "tooling:biome:lint": "pnpm dlx @biomejs/biome@2.6.6 check --formatter-enabled=true --linter-enabled=true --no-errors-on-unmatched scripts"
+    "tooling:biome:lint": "pnpm dlx @biomejs/biome@2.6.6 check --formatter-enabled=true --linter-enabled=true --no-errors-on-unmatched scripts",
+    "build:6pack": "node scripts/build-core-app.mjs 6pack",
+    "build:skills": "node scripts/build-core-app.mjs skills",
+    "test:core-apps": "node scripts/test-core-apps.mjs"
   },
   "dependencies": {
     "@capacitor/app": "^8.1.2",

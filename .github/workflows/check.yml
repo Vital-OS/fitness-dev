@@ -71,7 +71,7 @@ jobs:
       - name: Geschwister skills/6pack/plan auf master
         run: |
           set -euo pipefail
-          for app in 6pack-app plan-app; do
+          for app in plan-app; do
             git -C "$app" fetch -q origin master
             git -C "$app" checkout -q --detach FETCH_HEAD
             echo "$app @ master $(git -C "$app" rev-parse --short HEAD)"
@@ -107,6 +107,14 @@ jobs:
       # von fitness-app weicht gewollt ab (siehe Kommentar in preview-dev.yml)
       - name: Install (Workspaces)
         run: pnpm install --no-frozen-lockfile
+
+      - name: Install consolidated training dependencies
+        working-directory: fitness-app/training/6pack
+        run: pnpm install --ignore-scripts --no-frozen-lockfile
+
+      - name: Shared 6Pack and Skills regressions
+        working-directory: fitness-app
+        run: pnpm run test:core-apps
 
       - name: Lint
         run: pnpm --filter ./fitness-app run lint

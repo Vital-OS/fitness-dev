@@ -19,6 +19,8 @@ function siblingGlob(devName, appName) {
 /** @type {import('tailwindcss').Config} */
 // Plan/6Pack/Skills: Nachbar-Checkout (-app im vitalos-Workspace, sonst -dev im Home-Root).
 function miniAppDir(siblings) {
+  const localSixpack = path.resolve(__dirname, 'training/6pack')
+  if (siblings.includes('6pack-dev') && fs.existsSync(localSixpack)) return localSixpack
   for (const name of siblings) {
     const dir = path.resolve(__dirname, "..", name)
     if (fs.existsSync(dir)) return dir

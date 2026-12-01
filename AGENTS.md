@@ -27,7 +27,9 @@ Learn gehört jetzt zu diesem Repo (`apps/learn`). Node-Backend-Entwicklung geh�
 ## Mini-App-Integration
 
 - Plan ist die Quelle für Trainingsplan-/Programmeditor und Planlogik. Coach nutzt einen eigenen Pin unter `coach-dev/modules/plan`; daraus folgt kein automatisches Fitness-Update.
-- `vite-miniapp-submodules.mjs` löst Plan und die gemeinsame 6Pack-/Skills-Quelle **nur** über benachbarte Checkouts auf (`plan-app`/`plan-dev`, `6pack-app`/`6pack-dev`; Skills unter `6pack/skills`) — kein verschachtelter Fallback, kein Gitlink, keine `.gitmodules` in diesem Checkout. `src/views/Plan` und `src/views/Skills` existieren hier nicht; Imports wie `../Plan/…` und `@vos-plan/…` zeigen zur Laufzeit auf den Sibling.
+- 6Pack und Core Skills werden **in diesem Repo** unter `training/6pack/` gepflegt (Skills unter `training/6pack/skills/`). Der Import hat die Git-Historie erhalten. Vite, Tailwind und Generatoren wählen diese lokale Quelle zuerst. Plan bleibt ein Nachbar-Checkout. Kein zweiter gepflegter Trainingscode in `6pack-dev`/`skills-dev`.
+- Eigenständige Builds: `pnpm run build:6pack`, `pnpm run build:skills`; gemeinsame Regressionen: `pnpm run test:core-apps`. Die Standalone-Paketgrenze unter `training/6pack` hat ihre eigenen Dependencies; CI installiert diese dort.
+- Veröffentlichungen bleiben getrennt: `deploy-master.yml` für Fitness, `deploy-sixpack.yml` für 6Pack, `deploy-core-skills.yml` für Core Skills. Calendar-Functions bleiben ausschließlich im manuellen `deploy-sixpack-calendar.yml`.
 - Vor Builds und Übernahmen den tatsächlich aufgelösten Quellcheckout samt Commit prüfen. Nicht allein aus alten Submodul-Anweisungen oder aus `src/views/Plan`-Pfaden in Importen auf eine lokale Kopie schließen.
 - Standalone-Releases, Coach-Plan-Pointer, Fitness-Integration und VitalOS-Shell-Pointer sind getrennte Schritte.
 - Details zur Zuständigkeit: `docs/PLAN-OWNERSHIP.md`.
