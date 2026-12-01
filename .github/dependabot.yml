@@ -47,25 +47,13 @@ updates:
       update-types:
       - minor
       - patch
-# /functions hat kein package.json mehr (functions/MIGRATED.md); nur
-# package-lock.json bleibt bis zum Backend-Abschluss liegen. Der
-# Dependency-Graph liest das Lockfile trotzdem als npm-Manifest, und
-# Security-Jobs (glob 14.0.3 über rimraf) enden mit
-# dependency_file_not_found. ignore trägt in der Dependabot-Options-
-# Referenz das Security-Updates-Zeichen; dependency-name "*" ohne
-# update-types ignoriert jede Version, auch Security-Updates.
-# open-pull-requests-limit 0 schaltet Version-Updates für diesen
-# Eintrag aus, damit hier keine eigenen PRs entstehen.
-- package-ecosystem: npm
-  directory: /functions
-  schedule:
-    interval: weekly
-    day: monday
-    time: "07:00"
-    timezone: Europe/Vienna
-  open-pull-requests-limit: 0
-  ignore:
-  - dependency-name: "*"
+# /functions ist kein Dependabot-Eintrag. Das Lockfile liegt als
+# functions/package-lock.json.archived (functions/MIGRATED.md). Der
+# Graph liest nur den Dateinamen package-lock.json als npm-Manifest.
+# ignore '*' (PR #146) greift nicht: der Security-Updater bricht beim
+# Fetch von package.json ab, bevor ignore gilt (Run 46694329330,
+# dependency_file_not_found). exclude-paths filtert in npm erst danach
+# (dependabot-core file_fetcher.rb, package_json vor dem Filter).
 - package-ecosystem: pip
   schedule:
     interval: weekly
