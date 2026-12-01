@@ -28,5 +28,5 @@ Fitness ist fachlich Teil des Coach-Workspace; die Quellenkarte steht in
 Vercel ist für Dev/Previews vorgesehen, Firebase bleibt Stable-Prod. Ein Wechsel
 der Hosting-Umgebung allein trennt keine Daten: Test-Backend explizit konfigurieren.
 
-Vercel-Testprojekte: `vos-fitness-preview`, `vos-sixpack-preview`, `vos-skills-preview`
+Vercel-Testprojekte: `vos-fitness`, `vos-sixpack`, `vos-skills`
 unter Team `vitalos1`, mit bestehender Firebase-Anbindung und aktivem Zugriffsschutz.
