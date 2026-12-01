@@ -18,11 +18,15 @@ Das ist ein normaler Ordner dieses Repos, kein neuer Gitlink und kein neuer Clon
   seine Dependencies separat. Lokale Dependency-Symlinks sind nicht getrackt.
 
 Die alten Skills-Deploys sind nach erfolgreichem neuen Preview/Live-Deploy aus
-6Pack deaktiviert. Sobald die Trainings-Deploys **aus Fitness** grün sind, auch
-die alten 6Pack-Hosting-Workflows deaktivieren. Altrepos/Checkouts mit fremden
+6Pack deaktiviert. Die Trainings-Deploys **aus Fitness** sind grün; die alten 6Pack-Hosting-Workflows
+sind ebenfalls deaktiviert. Altrepos/Checkouts mit fremden
 Portal-/Kalenderänderungen nicht löschen oder still in diesen Commit aufnehmen.
 Native/Calendar-Deploys sind eigene Freigaben; dieser Umzug deployt keine Functions.
 
-Die nächste Quellzusammenführung ist Fitness als App unter dem Coach-Workspace.
+Fitness ist fachlich Teil des Coach-Workspace; die Quellenkarte steht in
+`coach-dev/coach-workspace.json`. Ein weiterer physischer Repo-Umzug wurde nicht vorgenommen.
 Vercel ist für Dev/Previews vorgesehen, Firebase bleibt Stable-Prod. Ein Wechsel
 der Hosting-Umgebung allein trennt keine Daten: Test-Backend explizit konfigurieren.
+
+Vercel-Testprojekte: `vos-fitness-preview`, `vos-sixpack-preview`, `vos-skills-preview`
+unter Team `vitalos1`, mit bestehender Firebase-Anbindung und aktivem Zugriffsschutz.
