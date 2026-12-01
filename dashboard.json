@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-01T16:42:00+00:00",
+  "generated_at": "2026-12-01T16:42:58+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-01T16:41:43Z",
+   "pushed_at": "2026-12-01T16:42:10Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "56ed2a27 2026-12-01T16:41:27Z"
+   "master_head": "4c39a55e 2026-12-01T16:41:40Z"
   },
   "work": {
    "branch": "master",
-   "sha": "56ed2a27cdea8042ab930e78ea032a72a2961495"
+   "sha": "4c39a55e198f07430479b2c562f15872ec0c78bb"
   },
   "commits": [
+   {
+    "sha": "4c39a55e",
+    "date": "2026-12-01T16:41:40Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "fix(ci): format training scripts and lift cross-spawn 7.1 (#145)"
+   },
    {
     "sha": "56ed2a27",
     "date": "2026-12-01T16:41:27Z",
@@ -138,12 +144,6 @@
     "date": "2026-11-29T22:22:03Z",
     "author": "dependabot[bot]",
     "subject": "deps: update pyyaml requirement from >=6.0.3 to >=6.0.4 (#132)"
-   },
-   {
-    "sha": "b12c5b94",
-    "date": "2026-11-29T22:20:11Z",
-    "author": "dependabot[bot]",
-    "subject": "deps: update sqlalchemy requirement from >=2.1.8 to >=2.1.9 (#133)"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-01",
-    "n": 13
+    "n": 14
    }
   ],
   "workflows": [
@@ -237,8 +237,8 @@
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/ci-fix-fitness-dev-biome-deps",
     "event": "pull_request_target",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-01T16:41:51Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46694312837",
     "sha": "9883ca5"
@@ -267,8 +267,8 @@
     "name": "6Pack deploy (Fitness source)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-01T16:41:45Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46694293756",
     "sha": "4c39a55"
@@ -277,8 +277,8 @@
     "name": "Core Skills deploy (Fitness source)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-01T16:41:45Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46694293708",
     "sha": "4c39a55"
