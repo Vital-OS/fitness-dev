@@ -51,10 +51,10 @@ jobs:
       - run: pnpm run build:skills
       - run: node --test skills/tests/service-worker.test.mjs
       - name: Require deploy credentials
-        if: github.event_name != 'workflow_dispatch' || inputs.deploy || inputs.preview
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.deploy || inputs.preview))
         run: test -n "$FIREBASE_SA"
       - name: Core Skills preview
-        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.preview && !inputs.deploy)
+        if: env.FIREBASE_SA != '' && (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.preview && !inputs.deploy))
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
