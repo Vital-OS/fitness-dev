@@ -23,7 +23,7 @@ export default function FitnessDevDashboard() {
       summary={`Snapshot as of ${AS_OF}. Fitness DEV Bot area: fitness-dev (main), 6pack-dev, skills-dev, plan-dev, coach-dev, and their VitalOS shell pins. Feature freeze until 7 February 2027, except approved work and bugfixes. This page is a point-in-time readout, not a live feed.`}
       width="wide"
       sources={[
-        "GitHub API, read-only, via cursor-github: nimmsel23/fitness-dev, 6pack-dev, skills-dev, plan-dev, coach-dev, vitalos, vos",
+        "GitHub API, read-only, via cursor-github: Vital-OS/fitness-dev, 6pack-dev, skills-dev, plan-dev, coach-dev, vitalos, vos",
         "vitalos issues #27–#33 and vos/org (no DASHBOARDS.md on main or on branch cursor/fitness-dashboard-daily-6654)",
         "fitness-dev .github/workflows/deploy-master.yml (live URL https://fitness-aos.web.app)",
         "list_check_runs_for_ref on default-branch and open-PR heads; list_workflow_runs for deploy-master.yml, automerge.yml, check.yml, and deploy-miniapps run 43225387762",
@@ -58,10 +58,10 @@ export default function FitnessDevDashboard() {
 
       <Section heading="Features in progress" id="features">
         <Text>
-          The Skills classic redesign (<TextLink href="https://github.com/nimmsel23/skills-dev/issues/23">skills-dev#23</TextLink>) is still open as an issue, while its draft <TextLink href="https://github.com/nimmsel23/skills-dev/pull/22">skills-dev#22</TextLink> was closed on 12.11. 23:14 Vienna (merged). Owner approval of the look is the remaining acceptance step; not re-verified in this pass.
+          The Skills classic redesign (<TextLink href="https://github.com/Vital-OS/skills-dev/issues/23">skills-dev#23</TextLink>) is still open as an issue, while its draft <TextLink href="https://github.com/Vital-OS/skills-dev/pull/22">skills-dev#22</TextLink> was closed on 12.11. 23:14 Vienna (merged). Owner approval of the look is the remaining acceptance step; not re-verified in this pass.
         </Text>
         <Text>
-          Skills legal pages (<TextLink href="https://github.com/nimmsel23/skills-dev/pull/20">skills-dev#20</TextLink> and issue #19) are closed since 12.11./13.11. fitness-dev#104 (red Check, diverged master) is closed since 13.11. 03:27 Vienna. Open: the 6Pack runner covering the shell nav during a workout (no PR seen). No open pull requests in any of the six repos at read time.
+          Skills legal pages (<TextLink href="https://github.com/Vital-OS/skills-dev/pull/20">skills-dev#20</TextLink> and issue #19) are closed since 12.11./13.11. fitness-dev#104 (red Check, diverged master) is closed since 13.11. 03:27 Vienna. Open: the 6Pack runner covering the shell nav during a workout (no PR seen). No open pull requests in any of the six repos at read time.
         </Text>
       </Section>
 
@@ -84,7 +84,7 @@ export default function FitnessDevDashboard() {
         <Properties
           items={[
             { label: "Fitness live URL", value: <TextLink href="https://fitness-aos.web.app">https://fitness-aos.web.app</TextLink> },
-            { label: "Last live deploy", value: <>Live Deploy (Fitness master) on 81dadb2: failure, 21.11. 22:05 Vienna (<TextLink href="https://github.com/nimmsel23/fitness-dev/actions/runs/44949654883">run</TextLink>); also failed on 34c0f49. Last success: 78fcd6b, 17.11. 18:00 Vienna. Tracked in <TextLink href="https://github.com/nimmsel23/fitness-dev/issues/121">fitness-dev#121</TextLink>.</> },
+            { label: "Last live deploy", value: <>Live Deploy (Fitness master) on 81dadb2: failure, 21.11. 22:05 Vienna (<TextLink href="https://github.com/Vital-OS/fitness-dev/actions/runs/44949654883">run</TextLink>); also failed on 34c0f49. Last success: 78fcd6b, 17.11. 18:00 Vienna. Tracked in <TextLink href="https://github.com/Vital-OS/fitness-dev/issues/121">fitness-dev#121</TextLink>.</> },
             { label: "Auto-Promote", value: "Latest runs on 81dadb2 succeeded (23.11. 02:59 Vienna)." },
             { label: "Mini-App tabs", value: "Latest Live Deploy (Mini-Apps je Tab) run is success on 99f62f2 (12.11. 14:42 Vienna) after the 37e7706 failure, fixed by fitness-dev#106. Not re-run since." },
             { label: "Check (Fitness)", value: "Last run success on 84fcea5 (15.11. 07:37 Vienna); a failure on 96f5332 (14.11.) was followed by green." },
@@ -96,13 +96,13 @@ export default function FitnessDevDashboard() {
         <Table
           columns={["Merged (UTC)", "PR", "Title"]}
           rows={[
-            ["15.11. 14:58", <TextLink href="https://github.com/nimmsel23/skills-dev/pull/25">skills-dev#25</TextLink>, "fix(ci): 6Pack-Daten generieren; Promote/Deploy nur bei grünem Check"],
-            ["14.11. 06:41", <TextLink href="https://github.com/nimmsel23/vitalos/pull/42">vitalos#42</TextLink>, "chore(submodules): fitness-app pin bump"],
-            ["12.11. 22:14", <TextLink href="https://github.com/nimmsel23/skills-dev/pull/22">skills-dev#22</TextLink>, "Calm classic Skills design"],
-            ["12.11. 14:16", <TextLink href="https://github.com/nimmsel23/fitness-dev/pull/107">fitness-dev#107</TextLink>, "fix(ci): Check ohne rekursive journal-app Submodule"],
-            ["12.11. 13:42", <TextLink href="https://github.com/nimmsel23/fitness-dev/pull/106">fitness-dev#106</TextLink>, "fix(ci): Fitness-KB im Mini-App-Tab-Deploy"],
-            ["12.11. 13:14", <TextLink href="https://github.com/nimmsel23/fitness-dev/pull/105">fitness-dev#105</TextLink>, "Plain 6Pack and Skills labels inside the VitalOS shell"],
-            ["12.11. 13:06", <TextLink href="https://github.com/nimmsel23/6pack-dev/pull/46">6pack-dev#46</TextLink>, "VitalOS shell embed"],
+            ["15.11. 14:58", <TextLink href="https://github.com/Vital-OS/skills-dev/pull/25">skills-dev#25</TextLink>, "fix(ci): 6Pack-Daten generieren; Promote/Deploy nur bei grünem Check"],
+            ["14.11. 06:41", <TextLink href="https://github.com/Vital-OS/vitalos/pull/42">vitalos#42</TextLink>, "chore(submodules): fitness-app pin bump"],
+            ["12.11. 22:14", <TextLink href="https://github.com/Vital-OS/skills-dev/pull/22">skills-dev#22</TextLink>, "Calm classic Skills design"],
+            ["12.11. 14:16", <TextLink href="https://github.com/Vital-OS/fitness-dev/pull/107">fitness-dev#107</TextLink>, "fix(ci): Check ohne rekursive journal-app Submodule"],
+            ["12.11. 13:42", <TextLink href="https://github.com/Vital-OS/fitness-dev/pull/106">fitness-dev#106</TextLink>, "fix(ci): Fitness-KB im Mini-App-Tab-Deploy"],
+            ["12.11. 13:14", <TextLink href="https://github.com/Vital-OS/fitness-dev/pull/105">fitness-dev#105</TextLink>, "Plain 6Pack and Skills labels inside the VitalOS shell"],
+            ["12.11. 13:06", <TextLink href="https://github.com/Vital-OS/6pack-dev/pull/46">6pack-dev#46</TextLink>, "VitalOS shell embed"],
           ]}
         />
         <Text>Totals since 9.11.: fitness-dev 13, 6pack-dev 8, skills-dev 5, plan-dev 0, coach-dev 6, vitalos 17.</Text>
@@ -121,7 +121,7 @@ export default function FitnessDevDashboard() {
       </Section>
 
       <Section heading="Interfaces" id="interfaces">
-        <Text>VitalOS shell pins (nimmsel23/vitalos master) vs. each repo's master, read 16.11.</Text>
+        <Text>VitalOS shell pins (Vital-OS/vitalos master) vs. each repo's master, read 16.11.</Text>
         <Table
           columns={["Shell path", "Source repo", "Pinned SHA", "Master head", "Match"]}
           rows={[
@@ -137,11 +137,11 @@ export default function FitnessDevDashboard() {
         <Table
           columns={["Issue", "Title"]}
           rows={[
-            [<TextLink href="https://github.com/nimmsel23/fitness-dev/issues/121">fitness-dev#121</TextLink>, "Dashboard-Lage: rot (Live Deploy)"],
-            [<TextLink href="https://github.com/nimmsel23/6pack-dev/issues/53">6pack-dev#53</TextLink>, "Runner-Overlay überdeckt die VitalOS-Shell"],
-            [<TextLink href="https://github.com/nimmsel23/fitness-dev/issues/117">fitness-dev#117</TextLink>, "ci: dev nach Squash von #116 wieder mit master verbinden (Promote rot)"],
-            [<TextLink href="https://github.com/nimmsel23/skills-dev/issues/24">skills-dev#24</TextLink>, "[fitness] Check + Live Deploy rot: sixpackData.gen"],
-            [<TextLink href="https://github.com/nimmsel23/skills-dev/issues/23">skills-dev#23</TextLink>, "Classic design: understated major redesign"],
+            [<TextLink href="https://github.com/Vital-OS/fitness-dev/issues/121">fitness-dev#121</TextLink>, "Dashboard-Lage: rot (Live Deploy)"],
+            [<TextLink href="https://github.com/Vital-OS/6pack-dev/issues/53">6pack-dev#53</TextLink>, "Runner-Overlay überdeckt die VitalOS-Shell"],
+            [<TextLink href="https://github.com/Vital-OS/fitness-dev/issues/117">fitness-dev#117</TextLink>, "ci: dev nach Squash von #116 wieder mit master verbinden (Promote rot)"],
+            [<TextLink href="https://github.com/Vital-OS/skills-dev/issues/24">skills-dev#24</TextLink>, "[fitness] Check + Live Deploy rot: sixpackData.gen"],
+            [<TextLink href="https://github.com/Vital-OS/skills-dev/issues/23">skills-dev#23</TextLink>, "Classic design: understated major redesign"],
           ]}
         />
         <Text>Open issues read 23.11.: fitness-dev 2, 6pack-dev 2 (#52, #53), skills-dev 2, coach-dev 5 (Ausbaustufen #22–#29), plan-dev 0. vitalos has 11 more.</Text>

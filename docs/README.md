@@ -11,4 +11,4 @@ Workout-tracking PWA and CLI for strength training, planning, exercise knowledge
 
 - [Architecture](ARCHITECTURE.md)
 - [Repository README](../README.md)
-- [Source repository](https://github.com/nimmsel23/fitness-dev)
+- [Source repository](https://github.com/Vital-OS/fitness-dev)

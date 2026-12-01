@@ -1,18 +1,21 @@
-# Check für Fitness: Lint + Build auf jedem PR/dev-Push, ohne Deploy.
+# Check für Fitness: Lint + Build auf jedem PR gegen master und jedem Push
+# auf master, ohne Deploy. Kein dev-Branch mehr (trunk-basiert, 30.11.2026).
 #
 # Gleicher Aufbau wie preview-dev.yml (Meta-Repo vitalos liefert die Nachbar-
 # Repos, dieses Submodul wird auf den geprüften Commit gesetzt), aber ohne
 # Pfadfilter, ohne Secrets für Firebase und ohne Preview – so wird jeder PR
 # (auch Dependabot, Doku ausgenommen) geprüft, bevor er nach master (Standalone/Shell-Pin) wandert.
+# Der Push auf master ist nötig, damit auto-shell-pins in vitalos einen grünen
+# master-Commit findet.
 
 name: Check (Fitness)
 
 on:
   workflow_dispatch:
   push:
-    branches: [dev]
+    branches: [master]
   pull_request:
-    branches: [master, dev]
+    branches: [master]
 
 concurrency:
   group: check-${{ github.ref }}
@@ -29,7 +32,7 @@ jobs:
       - name: Checkout vitalos (Meta-Repo, liefert Nachbar-Repos)
         uses: actions/checkout@v7
         with:
-          repository: nimmsel23/vitalos
+          repository: Vital-OS/vitalos
           ref: master
 
       - name: Private Skills submodule access
@@ -62,19 +65,16 @@ jobs:
           git submodule update --init
 
       # 6Pack (mit Skills) und Plan sind Geschwister von Fitness, nicht der vitalos-Pin.
-      # dev-Push/Dispatch → Nachbarn @ master: genau dieser Check gibt den Auto-Promote frei, und der
-      # Live-Deploy (deploy-master.yml) baut mit Nachbarn @ master. Mit Nachbarn @ dev war der Check grün,
-      # obwohl skills-dev master CoreSkills.jsx noch nicht hatte → Live-Deploy rot (#108).
-      # PR → Ziel-Branch (Co-Entwicklung mit Nachbar-dev bleibt im PR prüfbar).
-      - name: Geschwister skills/6pack/plan auf den passenden Branch
+      # Nachbarn fest auf master: der Live-Deploy (deploy-master.yml) baut mit
+      # Nachbarn @ master. Mit Nachbarn @ dev war der Check grün, obwohl
+      # skills-dev master CoreSkills.jsx noch nicht hatte → Live-Deploy rot (#108).
+      - name: Geschwister skills/6pack/plan auf master
         run: |
           set -euo pipefail
-          if [[ -n "${{ github.base_ref }}" ]]; then B="${{ github.base_ref }}"; else B=master; fi
-          [[ "$B" == master || "$B" == dev ]] || B=dev
           for app in 6pack-app plan-app; do
-            git -C "$app" fetch -q origin "$B"
+            git -C "$app" fetch -q origin master
             git -C "$app" checkout -q --detach FETCH_HEAD
-            echo "$app @ $B $(git -C "$app" rev-parse --short HEAD)"
+            echo "$app @ master $(git -C "$app" rev-parse --short HEAD)"
           done
 
       # KB-SOT ist nimmsel23/fitness (in coach-dev nur als Submodul fitness/catalog/kb).

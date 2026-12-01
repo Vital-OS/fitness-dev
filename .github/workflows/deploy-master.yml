@@ -22,8 +22,8 @@
 #
 # Auslöser und Sicherheit:
 #   - push auf master                      -> baut und deployt live
-#   - workflow_dispatch (automerge.yml)    -> baut und deployt live, nur auf master (deploy=false = nur bauen)
-#   - push auf einen Branch `ci-test/**`  -> reiner Build-Test (Nachbarn von dev), KEIN Deploy
+#   - workflow_dispatch                    -> baut und deployt live, nur auf master (deploy=false = nur bauen)
+#   - push auf einen Branch `ci-test/**`  -> reiner Build-Test (Nachbarn von master), KEIN Deploy
 #     (so lässt sich eine Änderung an dieser Datei vor dem Merge prüfen: git push origin <branch>:ci-test/<name>)
 # Deployt wird ausschließlich auf refs/heads/master.
 #
@@ -56,8 +56,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      # Auf master: Nachbarn von master (Prod-Stand). Auf ci-test/** (Build-Test): von dev.
-      NEIGHBOR_REF: ${{ github.ref == 'refs/heads/master' && 'master' || 'dev' }}
+      # Nachbarn fest auf master (trunk-basiert, 30.11.2026), auch für ci-test/**.
+      NEIGHBOR_REF: master
       DO_DEPLOY: ${{ github.ref == 'refs/heads/master' && (github.event_name == 'push' || inputs.deploy) }}
     steps:
       - name: Checkout fitness-dev
@@ -65,7 +65,7 @@ jobs:
         with:
           path: fitness-dev
           # Volle Historie: der Changelog (scripts/vos-changelog/vos-release-info.mjs) liest bei workflow_dispatch
-          # (automerge.yml) keine Push-Commits aus dem Event, sondern `git log <parent>..HEAD`. Im flachen Standard-
+          # keine Push-Commits aus dem Event, sondern `git log <parent>..HEAD`. Im flachen Standard-
           # Checkout (depth 1) fehlt der Parent -> release-info.json entfällt -> kein Changelog-Popup nach dem Release.
           fetch-depth: 0
 
@@ -73,7 +73,7 @@ jobs:
         run: |
           set -euo pipefail
           for repo in plan-dev 6pack-dev; do
-            git clone --depth 1 --branch "$NEIGHBOR_REF" "https://github.com/nimmsel23/${repo}.git" "$repo"
+            git clone --depth 1 --branch "$NEIGHBOR_REF" "https://github.com/Vital-OS/${repo}.git" "$repo"
             echo "$repo @ $(git -C "$repo" rev-parse --short HEAD)"
           done
 
@@ -183,17 +183,3 @@ jobs:
         run: |
           printf '%s' "$FIREBASE_SA" > "$RUNNER_TEMP/learn-sa.json"
           GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/learn-sa.json" npx firebase-tools@latest deploy --only hosting:learn --project fitness-aos --non-interactive
-
-
-      - name: Telegram-Benachrichtigung senden
-        if: env.DO_DEPLOY == 'true' && success()
-        uses: appleboy/telegram-action@master
-        with:
-          to: ${{ secrets.TELEGRAM_TO }}
-          token: ${{ secrets.TELEGRAM_TOKEN }}
-          message: |
-            🚀 Fitness ist LIVE deployed (standalone, master-Checkouts)!
-
-            🔗 Live-URL: https://fitness-aos.web.app
-
-            Commit: ${{ github.sha }}

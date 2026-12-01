@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# Stillgelegt 2026-11-30 (trunk-basiert). Nicht löschen, nicht aufrufen.
+# Der Hook hat nach einem Push auf dev dieses Skript gestartet (vos-ship:
+# Promote dev → master, danach Shell-Pin). dev gibt es nicht mehr.
+# Weg: codex/* → PR gegen master → Org-Bot mergt bei grünen Checks.
+#
 # ship-after-push.sh <git-push-pid> <dev-sha>
 #
 # Wird vom pre-push-Hook (Marker "[ship]" im letzten Commit-Betreff, oder VOS_SHIP=1) losgelöst gestartet.
@@ -42,7 +47,7 @@ meta_sha=$(git -C "$META" rev-parse HEAD)
 echo "[ship-after-push] Meta-Repo HEAD=$meta_sha — warte auf deploy-vos-fitness.yml"
 run_id=""
 for _ in $(seq 1 18); do   # bis ~3 Min auf den Start warten
-  run_id=$(gh run list -R nimmsel23/vitalos --workflow deploy-vos-fitness.yml --branch master --limit 10 \
+  run_id=$(gh run list -R Vital-OS/vitalos --workflow deploy-vos-fitness.yml --branch master --limit 10 \
     --json databaseId,headSha --jq ".[] | select(.headSha==\"$meta_sha\") | .databaseId" | head -1)
   [ -n "$run_id" ] && break
   sleep 10
@@ -52,6 +57,6 @@ if [ -z "$run_id" ]; then
   note "vos-ship fitness fertig" "fitness-aos live; kein fitness-vos-Lauf gestartet (Pfadfilter). Log: $LOG"
   exit 0
 fi
-gh run watch "$run_id" -R nimmsel23/vitalos --exit-status >/dev/null \
+gh run watch "$run_id" -R Vital-OS/vitalos --exit-status >/dev/null \
   && { echo "[ship-after-push] fitness-vos deployt (Lauf $run_id)."; note "fitness-vos live" "Release fertig: fitness-aos + fitness-vos"; } \
-  || fail "deploy-vos-fitness Lauf $run_id rot (gh run view $run_id -R nimmsel23/vitalos --log-failed)"
+  || fail "deploy-vos-fitness Lauf $run_id rot (gh run view $run_id -R Vital-OS/vitalos --log-failed)"

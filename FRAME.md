@@ -7,8 +7,8 @@ Stand: 2026-11-09. Ehrliche Bestandsaufnahme (Repo + App), kein Wunschdenken.
 | | |
 |---|---|
 | **Rolle** | Klienten-PWA — loggen, lesen, Pläne ausführen |
-| **Repo** | `~/dev/fitness-dev` → `nimmsel23/fitness-dev` |
-| **Branch** | `dev` @ `5e7bca1` — sync mit `origin/dev` |
+| **Repo** | `~/dev/fitness-dev` → `Vital-OS/fitness-dev` |
+| **Branch** | `master` ist der einzige Hauptbranch. Arbeit auf `codex/` (auch `vibe/`, `claude/`, `research/`, `orch/`), PR gegen `master`, Org-Bot mergt bei Grün |
 | **Pkg** | `fitness-dev` 3.0.0 |
 | **Nicht** | Coach-Code, Catalog-Python-SOT, Live-API-Owner |
 
@@ -34,14 +34,13 @@ Eingebetteter Tree `fitness/` (Python) = **Fork-Schuld** — nicht weiter pflege
 
 ## Repo-Zustand
 
-- Breakthrough + Yuhonas-Pin auf `origin/dev` (nach Rebase auf ~57 Remote-Commits)
+- Breakthrough + Yuhonas-Pin lagen am 09.11. auf `dev` und sind mit dem Promote auf `master`. Kein `dev`-Branch mehr
 - Root/`docs/ARCHITECTURE.md` beschreiben die Klienten-Rolle im neuen Modell
 - `fitness/catalog/kb` hier gilt als veraltete Kopie (Ownership seit 2026-11-06 Coach/Daten-Repo)
 
 ## Release
 
-`dev` → `master` (CI) → Shell `fitness-release` / `vos-release fitness`.
-Hosting: Fitness-Workflow / vos-fitness.
+`codex/*` → PR gegen `master` → Org-Bot mergt bei grünen Checks. Live-Deploy aus dem Push auf `master` (Fitness-Workflow). Shell-Pin bleibt `vos-release` auf `origin/master`, kein Promote über `dev`.
 
 ## Offen / Drift
 
