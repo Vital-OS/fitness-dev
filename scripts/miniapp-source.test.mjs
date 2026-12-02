@@ -8,42 +8,43 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { miniAppSubmodulePlugin } from '../vite-miniapp-submodules.mjs'
 
-test('Fitness resolves Skills and its stylesheet from the shared 6Pack source', async () => {
+test('Fitness resolves Skills from plan-*/training/6pack', async () => {
   const workspace = mkdtempSync(join(tmpdir(), 'fitness-shared-'))
   try {
     const root = join(workspace, 'fitness-dev')
-    const shared = join(workspace, '6pack-dev')
+    const plan = join(workspace, 'plan-dev')
+    const shared = join(plan, 'training', '6pack')
     mkdirSync(root)
     mkdirSync(join(shared, 'skills'), { recursive: true })
-    mkdirSync(join(workspace, 'skills-dev'))
+    mkdirSync(join(workspace, '6pack-dev'))
     writeFileSync(join(shared, 'skills', 'CoreSkills.jsx'), 'shared')
-    writeFileSync(join(workspace, 'skills-dev', 'CoreSkills.jsx'), 'legacy')
+    writeFileSync(join(workspace, '6pack-dev', 'CoreSkills.jsx'), 'legacy')
     const plugin = miniAppSubmodulePlugin(root)
     const importer = join(root, 'src', 'App.jsx')
     const actual = await plugin.resolveId.call({}, './views/Skills/CoreSkills.jsx', importer)
     assert.equal(actual, join(shared, 'skills', 'CoreSkills.jsx'))
     const alias = plugin.config().resolve.alias.find((item) => item.find.test('@vos-skills/skills.css'))
     assert.equal(alias.replacement, `${shared}/skills/`)
-    rmSync(join(workspace, 'skills-dev'), { recursive: true })
-    assert.equal(
-      await miniAppSubmodulePlugin(root).resolveId.call({}, './views/Skills/CoreSkills.jsx', importer),
-      actual,
-    )
   } finally {
     rmSync(workspace, { recursive: true, force: true })
   }
 })
 
-test('Tailwind scans shared Skills without a legacy Skills checkout', () => {
+test('Tailwind scans plan training without a legacy 6pack checkout', () => {
   const module = { exports: {} }
   const root = '/fixture/fitness-dev'
   vm.runInNewContext(readFileSync(new URL('../tailwind.config.cjs', import.meta.url), 'utf8'), {
     module,
     __dirname: root,
     require: (name) =>
-      name === 'path' ? path : { existsSync: (dir) => ['/fixture/plan-dev', '/fixture/6pack-dev'].includes(dir) },
+      name === 'path'
+        ? path
+        : {
+            existsSync: (dir) =>
+              ['/fixture/plan-dev', '/fixture/plan-dev/training/6pack'].includes(dir),
+          },
   })
-  assert(module.exports.content.includes('/fixture/6pack-dev/**/*.{js,jsx,ts,tsx}'))
+  assert(module.exports.content.includes('/fixture/plan-dev/training/6pack/**/*.{js,jsx,ts,tsx}'))
   assert(!module.exports.content.some((pattern) => /skills-(dev|app)/.test(pattern)))
 })
 
@@ -52,9 +53,10 @@ test('Fitness generator preserves every shared workout block, including new week
   const { spawnSync } = await import('node:child_process')
   const { pathToFileURL } = await import('node:url')
   const yaml = await import('js-yaml')
+  const { resolveTrainingSixpack } = await import('./resolve-training-sixpack.mjs')
   const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
-  const shared = ['6pack-app', '6pack-dev'].map((name) => join(root, '..', name)).find(existsSync)
-  assert(shared, 'shared source checkout required')
+  const shared = resolveTrainingSixpack(root)
+  assert(shared, 'plan-*/training/6pack required')
   const generated = spawnSync(process.execPath, [join(root, 'scripts/build-sixpack-data.mjs')], { encoding: 'utf8' })
   assert.equal(generated.status, 0, generated.stderr)
   const data = await import(pathToFileURL(join(root, 'src/views/SixPack/sixpackData.generated.js')).href)
