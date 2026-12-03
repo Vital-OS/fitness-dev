@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-03T15:29:18+00:00",
+  "generated_at": "2026-12-03T16:38:52+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-03T15:28:55Z",
+   "pushed_at": "2026-12-03T16:38:42Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "dae8713b 2026-12-03T16:28:52+01:00"
+   "master_head": "12ad63f7 2026-12-03T16:38:29Z"
   },
   "work": {
    "branch": "master",
-   "sha": "dae8713bd3d1e9feb91475c03a890033e9c1e1a8"
+   "sha": "12ad63f7918900bf9a39546a1234ea16458e3887"
   },
   "commits": [
+   {
+    "sha": "12ad63f7",
+    "date": "2026-12-03T16:38:29Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "feat(session): theme SessionGate with skills design tokens (#150)"
+   },
    {
     "sha": "dae8713b",
     "date": "2026-12-03T16:28:52+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-11-30T06:48:50Z",
     "author": "dependabot[bot]",
     "subject": "deps: bump lucide-react"
-   },
-   {
-    "sha": "d57aa8ed",
-    "date": "2026-11-30T03:16:11+01:00",
-    "author": "nimmsel23",
-    "subject": "promote: dev nach master (#138)"
    }
   ],
   "activity": [
@@ -229,28 +229,68 @@
    },
    {
     "day": "2026-12-03",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
    {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-03T15:28:57Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47139057447",
-    "sha": "dae8713"
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-fitness-dev-minimatch",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-03T16:38:49Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47153048793",
+    "sha": "052bffe"
    },
    {
     "name": "Check (Fitness)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
+    "status": "pending",
     "conclusion": null,
-    "created_at": "2026-12-03T15:28:57Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47139057210",
+    "created_at": "2026-12-03T16:38:44Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47153029822",
+    "sha": "4c23a63"
+   },
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "pending",
+    "conclusion": null,
+    "created_at": "2026-12-03T16:38:44Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47153029425",
+    "sha": "4c23a63"
+   },
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "pending",
+    "conclusion": null,
+    "created_at": "2026-12-03T16:38:44Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47153029304",
+    "sha": "4c23a63"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/session-gate-skills-design",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-03T16:38:38Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47153014191",
+    "sha": "c20d7dd"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-03T16:38:09Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47152920876",
     "sha": "dae8713"
    },
    {
@@ -261,16 +301,6 @@
     "conclusion": "success",
     "created_at": "2026-12-03T00:19:25Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47002307001",
-    "sha": "cf5c722"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-02T14:10:30Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46899556086",
     "sha": "cf5c722"
    },
    {
@@ -434,16 +464,6 @@
     "sha": "c20d7dd"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "vibe/session-gate-skills-design",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T23:09:07Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46766959623",
-    "sha": "c20d7dd"
-   },
-   {
     "name": "Check (Fitness)",
     "branch": "codex/ci-fix-fitness-dev-minimatch",
     "event": "pull_request",
@@ -461,16 +481,6 @@
     "conclusion": "success",
     "created_at": "2026-12-01T23:07:28Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46766697329",
-    "sha": "052bffe"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-fitness-dev-minimatch",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T23:07:28Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46766697327",
     "sha": "052bffe"
    },
    {
@@ -632,46 +642,6 @@
     "created_at": "2026-12-01T16:41:51Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46694312837",
     "sha": "9883ca5"
-   },
-   {
-    "name": "6Pack deploy (Fitness source)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T16:41:45Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46694293756",
-    "sha": "4c39a55"
-   },
-   {
-    "name": "Core Skills deploy (Fitness source)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T16:41:45Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46694293708",
-    "sha": "4c39a55"
-   },
-   {
-    "name": "Live Deploy (Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T16:41:45Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46694293671",
-    "sha": "4c39a55"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-fitness-dev-functions-glob",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T16:41:37Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46694267900",
-    "sha": "e2e1e2e"
    }
   ],
   "issues": [
@@ -701,15 +671,6 @@
     "labels": [],
     "url": "https://github.com/Vital-OS/fitness-dev/issues/144",
     "author": "nimmsel23"
-   },
-   {
-    "number": 117,
-    "title": "ci: dev nach Squash von #116 wieder mit master verbinden (Promote rot)",
-    "created_at": "2026-11-16T09:01:19Z",
-    "updated_at": "2026-11-16T10:53:38Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fitness-dev/issues/117",
-    "author": "nimmsel23"
    }
   ],
   "pulls": [
@@ -734,30 +695,6 @@
     "url": "https://github.com/Vital-OS/fitness-dev/pull/152",
     "author": "nimmsel23",
     "head": "codex/6pack-video-move-calendar",
-    "base": "master",
-    "draft": false
-   },
-   {
-    "number": 150,
-    "title": "feat(session): theme SessionGate with skills design tokens",
-    "created_at": "2026-12-01T23:09:03Z",
-    "updated_at": "2026-12-01T23:10:34Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fitness-dev/pull/150",
-    "author": "vitalos-org-bot[bot]",
-    "head": "vibe/session-gate-skills-design",
-    "base": "master",
-    "draft": false
-   },
-   {
-    "number": 149,
-    "title": "fix(ci): raise the minimatch 11 floor to 11.0.8",
-    "created_at": "2026-12-01T23:07:23Z",
-    "updated_at": "2026-12-01T23:08:43Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fitness-dev/pull/149",
-    "author": "vitalos-org-bot[bot]",
-    "head": "codex/ci-fix-fitness-dev-minimatch",
     "base": "master",
     "draft": false
    },
