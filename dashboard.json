@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-03T04:18:54+00:00",
+  "generated_at": "2026-12-03T15:29:18+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-02T01:35:12Z",
+   "pushed_at": "2026-12-03T15:28:55Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "cf5c722a 2026-12-01T16:55:55Z"
+   "master_head": "dae8713b 2026-12-03T16:28:52+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "cf5c722ab3eba0f7b8de9445b5ea3279e2463ac1"
+   "sha": "dae8713bd3d1e9feb91475c03a890033e9c1e1a8"
   },
   "commits": [
+   {
+    "sha": "dae8713b",
+    "date": "2026-12-03T16:28:52+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(ci): do not let Vercel commit statuses block org-bot merges (#151)"
+   },
    {
     "sha": "cf5c722a",
     "date": "2026-12-01T16:55:55Z",
@@ -138,18 +144,12 @@
     "date": "2026-11-30T03:16:11+01:00",
     "author": "nimmsel23",
     "subject": "promote: dev nach master (#138)"
-   },
-   {
-    "sha": "93684226",
-    "date": "2026-11-29T22:22:30Z",
-    "author": "dependabot[bot]",
-    "subject": "deps: bump the minor-and-patch group across 3 directories with 11 updates (#137)"
    }
   ],
   "activity": [
    {
     "day": "2026-11-13",
-    "n": 1
+    "n": 0
    },
    {
     "day": "2026-11-14",
@@ -229,10 +229,30 @@
    },
    {
     "day": "2026-12-03",
-    "n": 0
+    "n": 1
    }
   ],
   "workflows": [
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-03T15:28:57Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47139057447",
+    "sha": "dae8713"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-03T15:28:57Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47139057210",
+    "sha": "dae8713"
+   },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
@@ -574,26 +594,6 @@
     "sha": "cfc0398"
    },
    {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T16:55:59Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46697131416",
-    "sha": "cf5c722"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T16:55:59Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46697131329",
-    "sha": "cf5c722"
-   },
-   {
     "name": "Core Skills deploy (Fitness source)",
     "branch": "codex/ci-fix-fitness-dev-functions-glob-2",
     "event": "pull_request",
@@ -734,18 +734,6 @@
     "url": "https://github.com/Vital-OS/fitness-dev/pull/152",
     "author": "nimmsel23",
     "head": "codex/6pack-video-move-calendar",
-    "base": "master",
-    "draft": false
-   },
-   {
-    "number": 151,
-    "title": "fix(ci): do not let Vercel commit statuses block org-bot merges",
-    "created_at": "2026-12-01T23:12:01Z",
-    "updated_at": "2026-12-01T23:21:25Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fitness-dev/pull/151",
-    "author": "nimmsel23",
-    "head": "codex/ci-fix-fitness-dev-vercel-status",
     "base": "master",
     "draft": false
    },
