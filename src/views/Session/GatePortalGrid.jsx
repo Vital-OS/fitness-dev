@@ -101,7 +101,7 @@ export function GateHubBar({ currentSubTab, onSubNav, onLeave, onExpand }) {
 
   return (
     <div
-      className="lg:hidden sticky bottom-0 z-10 -mx-2 mt-4 border-t border-fit-line bg-fit-card/95 backdrop-blur-xl pb-[max(0.25rem,env(safe-area-inset-bottom))]"
+      className="vos-session-gate-hub-bar lg:hidden sticky bottom-0 z-10 -mx-2 mt-4 border-t border-fit-line bg-fit-card/95 backdrop-blur-xl pb-[max(0.25rem,env(safe-area-inset-bottom))]"
       onTouchStart={(e) => { startY.current = e.touches[0].clientY; }}
       onTouchEnd={(e) => {
         if (startY.current == null) return;

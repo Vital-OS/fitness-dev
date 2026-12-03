@@ -24,6 +24,7 @@ function SessionView({
   recentDays = 7, coverageThreshold = 1.0, subTab, onDateChange, onSubNav,
   planView, planId, onPlanRouteChange,
   gateAutoOpenFlag, onGateAutoOpenConsumed,
+  skillsDesign = 'classic',
 }) {
   const session = useSession({ initialDate, initialDraft, recentDays, coverageThreshold, onDateChange });
   useSessionGateLifecycle(session.sessionGate, session.date);
@@ -90,6 +91,7 @@ function SessionView({
         gateAutoOpenFlag={gateAutoOpenFlag}
         onGateAutoOpenConsumed={onGateAutoOpenConsumed}
         openPlanGate={openPlanGate}
+        skillsDesign={skillsDesign}
       />
   );
 }

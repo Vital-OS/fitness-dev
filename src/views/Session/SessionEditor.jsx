@@ -66,6 +66,7 @@ export default function SessionEditor({
   gateAutoOpenFlag,
   onGateAutoOpenConsumed,
   openPlanGate = false,
+  skillsDesign = 'classic',
 }) {
   const [showInlineDetails, setShowInlineDetails] = useState(false);
   // Long-Press auf einen Split-Chip → passende Plan-Vorlagen (SplitPlanSheet)
@@ -381,6 +382,7 @@ export default function SessionEditor({
         onSubNav={onSubNav}
         onStartGate={() => { startSessionGate(); setActiveModal(null); }}
         onStopGate={stopSessionGate}
+        skillsDesign={skillsDesign}
       />
     </div>
   );
