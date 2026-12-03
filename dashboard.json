@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-03T16:38:52+00:00",
+  "generated_at": "2026-12-03T16:39:44+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-03T16:38:42Z",
+   "pushed_at": "2026-12-03T16:38:59Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "12ad63f7 2026-12-03T16:38:29Z"
+   "master_head": "4c23a63e 2026-12-03T16:38:39Z"
   },
   "work": {
    "branch": "master",
-   "sha": "12ad63f7918900bf9a39546a1234ea16458e3887"
+   "sha": "4c23a63e250adfd767e74d4b4051f5f7d02dd2da"
   },
   "commits": [
+   {
+    "sha": "4c23a63e",
+    "date": "2026-12-03T16:38:39Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "fix(ci): raise the minimatch 11 floor to 11.0.8 (#149)"
+   },
    {
     "sha": "12ad63f7",
     "date": "2026-12-03T16:38:29Z",
@@ -138,12 +144,6 @@
     "date": "2026-11-30T21:45:52Z",
     "author": "nimmsel23",
     "subject": "Trunk-basiert: master ist der einzige Hauptbranch (#63)"
-   },
-   {
-    "sha": "241dfdeb",
-    "date": "2026-11-30T06:48:50Z",
-    "author": "dependabot[bot]",
-    "subject": "deps: bump lucide-react"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-03",
-    "n": 2
+    "n": 3
    }
   ],
   "workflows": [
@@ -247,7 +247,7 @@
     "name": "Check (Fitness)",
     "branch": "master",
     "event": "push",
-    "status": "pending",
+    "status": "in_progress",
     "conclusion": null,
     "created_at": "2026-12-03T16:38:44Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47153029822",
@@ -632,16 +632,6 @@
     "created_at": "2026-12-01T16:52:55Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46696518659",
     "sha": "cfc0398"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-fitness-dev-biome-deps",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T16:41:51Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46694312837",
-    "sha": "9883ca5"
    }
   ],
   "issues": [
