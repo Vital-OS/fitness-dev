@@ -77,11 +77,11 @@ jobs:
             echo "$app @ master $(git -C "$app" rev-parse --short HEAD)"
           done
 
-      # KB-SOT ist nimmsel23/fitness (in coach-dev nur als Submodul fitness/catalog/kb).
+      # KB-SOT ist Vital-OS/fitness (in coach-dev nur als Submodul fitness/catalog/kb).
       - name: Checkout fitness KB (SOT)
         uses: actions/checkout@v7
         with:
-          repository: nimmsel23/fitness
+          repository: Vital-OS/fitness
           ref: main
           path: fitness-kb
           submodules: recursive
@@ -108,11 +108,11 @@ jobs:
       - name: Install (Workspaces)
         run: pnpm install --no-frozen-lockfile
 
-      - name: Install consolidated training dependencies
-        working-directory: fitness-app/training/6pack
+      - name: Install Plan-owned training dependencies
+        working-directory: plan-app/training/6pack
         run: pnpm install --ignore-scripts --no-frozen-lockfile
 
-      - name: Shared 6Pack and Skills regressions
+      - name: Shared 6Pack and Skills regressions (via plan-app)
         working-directory: fitness-app
         run: pnpm run test:core-apps
 

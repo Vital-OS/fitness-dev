@@ -10,16 +10,14 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import * as yaml from 'js-yaml'
+import { resolveTrainingSixpack } from './resolve-training-sixpack.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = join(__dirname, '..')
-// 6Pack-Quelle: Nachbar-Checkout (~/dev/6pack-dev bzw. im vitalos-Workspace 6pack-app).
-const SIXPACK_SRC = [
-  join(REPO_ROOT, 'training/6pack'),
-  ...['6pack-app', '6pack-dev'].map((n) => join(REPO_ROOT, '..', n)),
-].find(existsSync)
+// 6Pack-Quelle: plan-*/training/6pack (SOT), Legacy-Sibling nur Fallback.
+const SIXPACK_SRC = resolveTrainingSixpack(REPO_ROOT)
 if (!SIXPACK_SRC) {
-  console.error('build-sixpack-data: Checkout ../6pack-app bzw. ../6pack-dev fehlt')
+  console.error('build-sixpack-data: plan-*/training/6pack fehlt')
   process.exit(1)
 }
 const { loadMuscles, exerciseContent } = await import(pathToFileURL(join(SIXPACK_SRC, 'catalogContent.mjs')).href)

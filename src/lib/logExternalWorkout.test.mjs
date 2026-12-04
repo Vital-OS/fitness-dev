@@ -5,8 +5,13 @@ import { transform } from 'esbuild';
 import vm from 'node:vm';
 import { resolveExternalWorkoutFields } from './externalWorkoutHost.js';
 
-const shared = ['../../training/6pack/workoutDoc.js', '../../../6pack-app/workoutDoc.js', '../../../6pack-dev/workoutDoc.js']
-  .map(path => new URL(path, import.meta.url)).find(path => existsSync(path));
+const shared = [
+  '../../../plan-dev/training/6pack/workoutDoc.js',
+  '../../../plan-app/training/6pack/workoutDoc.js',
+  '../../training/6pack/workoutDoc.js',
+  '../../../6pack-app/workoutDoc.js',
+  '../../../6pack-dev/workoutDoc.js',
+].map(path => new URL(path, import.meta.url)).find(path => existsSync(path));
 // Same packet/document contract as the integrated source; no Firebase writes.
 const documentModule = { exports: {} };
 const documentCode = await transform(readFileSync(shared, 'utf8'), { format: 'cjs' });
