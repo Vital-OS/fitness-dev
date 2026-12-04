@@ -40,8 +40,7 @@ test('Tailwind scans plan training without a legacy 6pack checkout', () => {
       name === 'path'
         ? path
         : {
-            existsSync: (dir) =>
-              ['/fixture/plan-dev', '/fixture/plan-dev/training/6pack'].includes(dir),
+            existsSync: (dir) => ['/fixture/plan-dev', '/fixture/plan-dev/training/6pack'].includes(dir),
           },
   })
   assert(module.exports.content.includes('/fixture/plan-dev/training/6pack/**/*.{js,jsx,ts,tsx}'))
@@ -80,8 +79,7 @@ test('Tailwind scans suffix-free Plan training without legacy checkouts', () => 
       name === 'path'
         ? path
         : {
-            existsSync: (dir) =>
-              ['/fixture/apps/plan', '/fixture/apps/plan/training/6pack'].includes(dir),
+            existsSync: (dir) => ['/fixture/apps/plan', '/fixture/apps/plan/training/6pack'].includes(dir),
           },
   })
   assert(module.exports.content.includes('/fixture/apps/plan/training/6pack/**/*.{js,jsx,ts,tsx}'))
