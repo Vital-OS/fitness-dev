@@ -7,6 +7,7 @@ import {
   serverTimestamp,
 } from "firebase/firestore";
 import { setDoc, deferStart } from "./offline.js";
+import { setSessionRuntimeScope } from "../../sessionRuntimeStore.js";
 import { localFitnessFetch } from "./localBackend.js";
 import {
   onAuthStateChanged,
@@ -39,6 +40,9 @@ export function watchAuth(callback) {
   // weil `await setDoc` auf die Server-Bestätigung wartete.
   return onAuthStateChanged(auth, (user) => {
     currentUid = user ? user.uid : null;
+    // F07: Runtime-Drafts strikt pro Nutzer trennen — Logout/Wechsel legt den
+    // Scope auf null, fremde Sessions bleiben unter deren eigenem Key unsichtbar.
+    setSessionRuntimeScope(currentUid);
     callback?.(user);
     if (user) deferStart(() => syncProfileMetadata(user));
   });
