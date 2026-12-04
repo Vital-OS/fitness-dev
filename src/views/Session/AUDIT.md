@@ -162,3 +162,8 @@ Kein Zeit-Debounce mehr. `scheduleAutoSave()` setzt nur das `dirty`-Flag; gespei
 
 ## Auffälligkeiten
 - `coachFeedback` wird geladen und an SidebarSheet übergeben — unklar ob dort editierbar
+
+## F01a (2026-12-04) — Satztypen + RIR im Satzraster
+- `SetGridEditor.jsx`: Satztyp-Chip pro Zeile (Klick zyklisch normal → warmup → drop → failure, Farben in SET_TYPE_STYLE), RIR-Spalte rechts vom kg-Feld; Enter-Navigation reps → kg → RIR → nächste Zeile
+- Kanonische Satztyp-Logik zentral in `src/lib/db/shared/setTypes.js` (`SET_TYPES`, `nextSetType`, `isWorkSet`, `normalizeRir`); `muscleSetVolume.js` zählt über `isWorkSet` (failure = voller Arbeitssatz, warmup/drop nicht, reiner Drop-Block = 1)
+- `normalizeGhostSet` (local + firestore) persistiert `rir` (0 gültig, null = unbekannt)
