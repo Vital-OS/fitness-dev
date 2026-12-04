@@ -23,6 +23,8 @@ Referenzrecherche aus dem vorangegangenen Benchmark; keine erneute native App-Be
 - Plan-/Programm-Editor gehört plan-dev, Coach betreut Klienten, Fitness besitzt Journal und Klientenanzeige, VitalOS Regeln und Shell.
 
 ## Produktgrenzen
+Hevy Coach ist ausschließlich Produktbenchmark für Klientenübersicht, Programmverwaltung, Fortschritt und Kommunikation. Keine direkte Hevy-Nutzung, Migration oder Hevy-Integration. Issue #160 ist verworfen und kein Umsetzungspaket.
+
 Session bleibt retrospektives Workout-Journal gemäß AGENTS.md. Live-Sätze, Resttimer-Pflicht und Social-Feed sind keine Anforderungen dieses Vorhabens. Supersatzmetadaten erst im Plan-/Satzvertrag klären; Session-Slots nicht als Supersatz-Engine ausgeben. Keine parallele Registry, Datenbank oder Editor-Kopie. Backend-Arbeit zum tatsächlichen Owner routen.
 
 ## Umsetzungspakete
@@ -38,7 +40,6 @@ Session bleibt retrospektives Workout-Journal gemäß AGENTS.md. Live-Sätze, Re
 | P1 | #171 | Übungssuche | Varianten und Quellen unterscheiden, IDs und Offline-Treffer bewahren. |
 | P1 | #163 | Workout-Zusammenfassung | Optionaler Rückblick, korrekte einzelne Session und ehrlicher Speicherstatus. |
 | P2 | #162 | Leistungsmetriken | Gewicht, Wiederholungen und e1RM-Schätzung differenzieren. |
-| P2 | #160 | Hevy-CSV-Import | Vorschau, explizites Mapping, Herkunft, Duplikatschutz und gezieltes Undo. |
 | P2 | Vital-OS/plan-dev#70 | Session als Vorlage | Bestehende Bausteine und Plan-Editor verwenden. |
 | P2 | Vital-OS/coach-dev#96 | COROS-Machbarkeit | API-Zugang, Backend-Ownership und Vertrag vor Produktionscode klären. |
 | P2 | #164 | Quellenabgleich | Wiederholte Imports idempotent; ähnliche Aktivitäten nicht blind zusammenführen. |
@@ -49,12 +50,12 @@ Session bleibt retrospektives Workout-Journal gemäß AGENTS.md. Live-Sätze, Re
 1. #165 und #158: Speicherintegrität und verlustfreie Mitnahme.
 2. #159/#161 und plan-dev#69: gemeinsame Satz-/Vorwert-/Progressionsverträge; #170/#171 verbessern darauf die Eingabe und Auswahl.
 3. #162/#163: bestehende Auswertungen und optionalen Rückblick verständlich verbinden.
-4. #160/#164 nach den Herkunfts-/Exportverträgen; COROS-Produktionscode erst nach coach-dev#96.
+4. #164 nach dem Herkunftsvertrag; COROS-Produktionscode erst nach coach-dev#96.
 5. plan-dev#70 und #155 verbinden Wiederverwendung und Betreuung ohne zweite Plan-SOT.
 6. #172 liefert praktische Endabnahme; bereits früh gleiche Ausgangsaufgaben messen.
 
 ## Reproduzierbares Abnahmeszenario
-Nur synthetische Daten: eine geplante Kraft-Einheit mit drei Übungen und variablen Sätzen übernehmen und nachtragen; zweite Session am selben Tag ergänzen; unterbrechen und wieder öffnen; exakte Einheit im Logbuch finden; alle Sätze exportieren; Importvorschau und Wiederholung prüfen. Offline-Reconnect, fehlende Vorwerte, unterschiedliche Übungs-IDs und Kontowechsel über bestehende Tests abdecken.
+Nur synthetische Daten: eine geplante Kraft-Einheit mit drei Übungen und variablen Sätzen übernehmen und nachtragen; zweite Session am selben Tag ergänzen; unterbrechen und wieder öffnen; exakte Einheit im Logbuch finden; alle Sätze exportieren. Offline-Reconnect, fehlende Vorwerte, unterschiedliche Übungs-IDs und Kontowechsel über bestehende Tests abdecken.
 
 Ergebnisprotokoll pro Lauf: Commit, Runtime-Modus, Browser/Gerät, Aufgaben, Dauer/Bedienaktionen, erwartete/tatsächliche Session- und Satzanzahl, bestanden/offen/fehlgeschlagen und zugehöriger Fix-PR. Manuelle Schritte explizit markieren. Keine Trainingsinhalte, UIDs oder Klientendaten in Analytics.
 
