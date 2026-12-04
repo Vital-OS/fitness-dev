@@ -48,6 +48,46 @@ test('Tailwind scans plan training without a legacy 6pack checkout', () => {
   assert(!module.exports.content.some((pattern) => /skills-(dev|app)/.test(pattern)))
 })
 
+test('Fitness resolves Skills from suffix-free apps/plan/training/6pack', async () => {
+  const workspace = mkdtempSync(join(tmpdir(), 'fitness-shared-'))
+  try {
+    const root = join(workspace, 'apps/fitness')
+    const plan = join(workspace, 'apps/plan')
+    const shared = join(plan, 'training', '6pack')
+    mkdirSync(root, { recursive: true })
+    mkdirSync(join(shared, 'skills'), { recursive: true })
+    mkdirSync(join(workspace, '6pack-dev'))
+    writeFileSync(join(shared, 'skills', 'CoreSkills.jsx'), 'shared')
+    writeFileSync(join(workspace, '6pack-dev', 'CoreSkills.jsx'), 'legacy')
+    const plugin = miniAppSubmodulePlugin(root)
+    const importer = join(root, 'src', 'App.jsx')
+    const actual = await plugin.resolveId.call({}, './views/Skills/CoreSkills.jsx', importer)
+    assert.equal(actual, join(shared, 'skills', 'CoreSkills.jsx'))
+    const alias = plugin.config().resolve.alias.find((item) => item.find.test('@vos-skills/skills.css'))
+    assert.equal(alias.replacement, `${shared}/skills/`)
+  } finally {
+    rmSync(workspace, { recursive: true, force: true })
+  }
+})
+
+test('Tailwind scans suffix-free Plan training without legacy checkouts', () => {
+  const module = { exports: {} }
+  const root = '/fixture/apps/fitness'
+  vm.runInNewContext(readFileSync(new URL('../tailwind.config.cjs', import.meta.url), 'utf8'), {
+    module,
+    __dirname: root,
+    require: (name) =>
+      name === 'path'
+        ? path
+        : {
+            existsSync: (dir) =>
+              ['/fixture/apps/plan', '/fixture/apps/plan/training/6pack'].includes(dir),
+          },
+  })
+  assert(module.exports.content.includes('/fixture/apps/plan/training/6pack/**/*.{js,jsx,ts,tsx}'))
+  assert(!module.exports.content.some((pattern) => /skills-(dev|app)/.test(pattern)))
+})
+
 test('Fitness generator preserves every shared workout block, including new weeks', async () => {
   const { existsSync } = await import('node:fs')
   const { spawnSync } = await import('node:child_process')
