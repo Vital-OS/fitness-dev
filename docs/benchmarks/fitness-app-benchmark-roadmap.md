@@ -25,7 +25,7 @@ Referenzrecherche aus dem vorangegangenen Benchmark; keine erneute native App-Be
 ## Produktgrenzen
 Hevy Coach ist ausschließlich Produktbenchmark für Klientenübersicht, Programmverwaltung, Fortschritt und Kommunikation. Keine direkte Hevy-Nutzung, Migration oder Hevy-Integration. Issue #160 ist verworfen und kein Umsetzungspaket.
 
-Session bleibt retrospektives Workout-Journal gemäß AGENTS.md. Live-Sätze, Resttimer-Pflicht und Social-Feed sind keine Anforderungen dieses Vorhabens. Supersatzmetadaten erst im Plan-/Satzvertrag klären; Session-Slots nicht als Supersatz-Engine ausgeben. Keine parallele Registry, Datenbank oder Editor-Kopie. Backend-Arbeit zum tatsächlichen Owner routen.
+Session bleibt retrospektives Workout-Journal gemäß AGENTS.md. Live-Sätze, Resttimer-Pflicht und Social-Feed sind keine Anforderungen dieses Vorhabens. Supersatzmetadaten erst im Plan-/Satzvertrag klären; Session-Slots nicht als Supersatz-Engine ausgeben. Keine parallele Registry, Datenbank oder Editor-Kopie. Backend-Arbeit zum tatsächlichen Owner routen. Keine COROS-Recherche oder -Integration bis zu erneutem ausdrücklichem Bedarf.
 
 ## Umsetzungspakete
 
@@ -41,8 +41,7 @@ Session bleibt retrospektives Workout-Journal gemäß AGENTS.md. Live-Sätze, Re
 | P1 | #163 | Workout-Zusammenfassung | Optionaler Rückblick, korrekte einzelne Session und ehrlicher Speicherstatus. |
 | P2 | #162 | Leistungsmetriken | Gewicht, Wiederholungen und e1RM-Schätzung differenzieren. |
 | P2 | Vital-OS/plan-dev#70 | Session als Vorlage | Bestehende Bausteine und Plan-Editor verwenden. |
-| P2 | Vital-OS/coach-dev#96 | COROS-Machbarkeit | API-Zugang, Backend-Ownership und Vertrag vor Produktionscode klären. |
-| P2 | #164 | Quellenabgleich | Wiederholte Imports idempotent; ähnliche Aktivitäten nicht blind zusammenführen. |
+| P2 | #164 | Quellenabgleich | Bestehende FIT/GPX/TCX/Strava-Importe idempotent; keine neuen Provider. |
 | P2 | #155 | Coach-Rückfluss | Freigegebene Programmversion und authentifizierte Session-Zuordnung abnehmen. |
 | P2 | #172 | Benchmark-Abnahme | Reproduzierbare Nutzeraufgaben, Messung und Ergebnisprotokoll. |
 
@@ -50,7 +49,7 @@ Session bleibt retrospektives Workout-Journal gemäß AGENTS.md. Live-Sätze, Re
 1. #165 und #158: Speicherintegrität und verlustfreie Mitnahme.
 2. #159/#161 und plan-dev#69: gemeinsame Satz-/Vorwert-/Progressionsverträge; #170/#171 verbessern darauf die Eingabe und Auswahl.
 3. #162/#163: bestehende Auswertungen und optionalen Rückblick verständlich verbinden.
-4. #164 nach dem Herkunftsvertrag; COROS-Produktionscode erst nach coach-dev#96.
+4. #164 nach dem Herkunftsvertrag, ausschließlich bestehende Importpfade. COROS ist geparkt (Owner 04.12.2026), kein aktiver Auftrag.
 5. plan-dev#70 und #155 verbinden Wiederverwendung und Betreuung ohne zweite Plan-SOT.
 6. #172 liefert praktische Endabnahme; bereits früh gleiche Ausgangsaufgaben messen.
 
