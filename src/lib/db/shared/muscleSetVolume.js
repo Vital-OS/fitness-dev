@@ -1,4 +1,5 @@
 import { muscleToGroupIds } from './muscle.js';
+import { setKind } from './sessionSetDetails.js';
 
 // VitalOS bewertet NICHT das Volumen einer Session, sondern die Erholung
 // zwischen den Sessions (One Set to Failure, Owner 2026-11-14).
