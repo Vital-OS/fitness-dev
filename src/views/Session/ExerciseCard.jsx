@@ -15,7 +15,7 @@
  * footer stays inline here (too small to warrant its own sub-component).
  */
 
-import { adoptLastSets } from '../Plan/lib/sessionDraft.js';
+import { actualRir, copySetValues, fillPreviousValues, setKind } from '../../lib/db/shared/sessionSetDetails.js';
 import { useState, useEffect, useMemo } from 'react';
 import { getProgressTrend } from '@db';
 import { Info } from 'lucide-react';
@@ -31,7 +31,7 @@ const NXM_PATTERN = /^\s*(\d{1,2})\s*[xX×*]\s*(\d{1,3})\s*$/;
 
 export default function ExerciseCard({
   ex, i, muscleRecovery = {}, updateEx, addSet, removeSet, removeEx, replaceSets, moveEx,
-  isFirst, isLast, prev, onInspectExercise, onToast,
+  isFirst, isLast, prev, onInspectExercise, onToast, onOpenPrevious,
 }) {
   const [trend, setTrend]             = useState(null);
   const [showHistory, setShowHistory] = useState(false);
@@ -70,7 +70,7 @@ export default function ExerciseCard({
       return false;
     }
     const baseWeight = ex.setsArray?.[sIdx]?.weight || ex.setsArray?.[0]?.weight || '';
-    replaceSets(i, Array.from({ length: nSets }, () => ({ reps: nReps, weight: baseWeight })));
+    replaceSets(i, Array.from({ length: nSets }, (_, idx) => ({ ...(ex.setsArray?.[idx] || {}), reps: nReps, weight: baseWeight })));
     setExpandHint({ sets: nSets, reps: nReps });
     setTimeout(() => setExpandHint(null), 2200);
     return true;
@@ -103,22 +103,12 @@ export default function ExerciseCard({
     if (setsArr.length < 2) return null;
     const r0 = setsArr[0]?.reps, w0 = setsArr[0]?.weight;
     if (!r0) return null;
-    return setsArr.every(s => s.reps === r0 && (s.weight || '') === (w0 || ''))
+    return setsArr.every(s => setKind(s) === 'normal' && s.reps === r0 && (s.weight || '') === (w0 || ''))
       ? { count: setsArr.length, reps: r0, weight: w0 }
       : null;
   })();
 
-  const isDropSet = (() => {
-    if (setsArr.length < 2) return false;
-    const w = setsArr.map(s => parseFloat(String(s.weight || '').replace(',', '.'))).filter(v => !isNaN(v));
-    if (w.length !== setsArr.length) return false;
-    let dropped = false;
-    for (let k = 1; k < w.length; k++) {
-      if (w[k] > w[k - 1]) return false;
-      if (w[k] < w[k - 1]) dropped = true;
-    }
-    return dropped;
-  })();
+  const isDropSet = setsArr.some(s => setKind(s) === 'drop');
 
   // ── Recovery ──────────────────────────────────────────────────
   let exRecoveryHours = null;
@@ -148,12 +138,12 @@ export default function ExerciseCard({
   // als Progressionsvorschlag (`'progress'`, siehe utils.progressSets).
   // Bereits eingetragene Werte werden nur nach Rückfrage überschrieben.
   const prevSets = useMemo(() => prevSetsFromHistory(prev), [prev]);
-  const hasEnteredSets = setsArr.some(s => String(s.reps || '').trim() || String(s.weight || '').trim());
+  const hasEnteredSets = setsArr.some(s => String(s.reps ?? '').trim() || String(s.weight ?? '').trim() || actualRir(s.rir) != null || s.failure != null || setKind(s) !== 'normal');
 
   const applyPrev = (mode) => {
     if (!prevSets || !replaceSets) return;
     if (hasEnteredSets && !window.confirm('Eingetragene Sätze durch die Werte vom letzten Mal ersetzen?')) return;
-    replaceSets(i, mode === 'progress' ? progressSets(prevSets) : prevSets.map(s => ({ ...s })));
+    replaceSets(i, mode === 'progress' ? progressSets(prevSets) : prevSets.map(copySetValues));
     onToast?.(mode === 'progress' ? 'Progression übernommen ↑' : 'Werte vom letzten Mal übernommen');
   };
 
@@ -214,12 +204,13 @@ export default function ExerciseCard({
           setShowHistory={setShowHistory}
           canApply={!!prevSets && !!replaceSets}
           onApplyPrev={applyPrev}
+          onOpenPrevious={onOpenPrevious}
         />
       </div>
 
       {/* Drill 8: Vorschlag „Wie letztes Mal“ – füllt nur leere Felder, ausdrücklich per Tipp */}
-      {replaceSets && adoptLastSets(setsArr, prev?.setsArray) && (
-        <button type="button" onClick={() => { const next = adoptLastSets(setsArr, prev?.setsArray); if (next) { replaceSets(i, next); onToast?.('Werte vom letzten Mal übernommen'); } }}
+      {replaceSets && fillPreviousValues(setsArr, prevSets) && (
+        <button type="button" onClick={() => { const next = fillPreviousValues(setsArr, prevSets); if (next) { replaceSets(i, next); onToast?.('Werte vom letzten Mal übernommen'); } }}
           className="mx-3 mb-2 min-h-[44px] text-xs font-bold text-fit-accent underline">Wie letztes Mal übernehmen</button>
       )}
 

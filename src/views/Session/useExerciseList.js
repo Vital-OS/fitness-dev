@@ -26,6 +26,7 @@ import { useState } from 'react';
 import { getExercise, normalizeExerciseRecord, parseQuick, queueForEnrichment } from '@db';
 import { parseWorkoutNotation, notationToSets, formatNotation } from '../../lib/workoutNotation.js';
 import { slugify } from './utils';
+import { setKind } from '../../lib/db/shared/sessionSetDetails.js';
 import { mergeDraftIntoExercises } from '../Plan/lib/sessionDraft.js';
 
 const PLAIN_NUMBER = /^\s*\d+([.,]\d+)?\s*$/;
@@ -39,6 +40,7 @@ function templateSetsToSessionSets(rex) {
   return tSets.map(t => ({
     reps: PLAIN_NUMBER.test(String(t.targetReps ?? '')) ? String(t.targetReps).trim() : '',
     weight: t.targetWeight != null && PLAIN_NUMBER.test(String(t.targetWeight)) ? String(t.targetWeight).trim() : '',
+    ...(setKind(t) !== 'normal' ? { setType: setKind(t) } : {}),
   }));
 }
 

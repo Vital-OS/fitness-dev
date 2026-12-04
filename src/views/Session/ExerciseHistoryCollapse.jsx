@@ -7,6 +7,7 @@
 
 import { TrendingUp, TrendingDown, ChevronDown, History, CornerDownLeft, ArrowUp } from 'lucide-react';
 import { PROGRESSION_KG } from './utils.js';
+import { actualRir, formatSetValues, historySets, previousSummary, setKindLabel } from '../../lib/db/shared/sessionSetDetails.js';
 
 const chipStyle = {
   background: 'rgba(var(--accent-rgb,200,255,0),0.06)',
@@ -15,7 +16,7 @@ const chipStyle = {
 };
 
 export default function ExerciseHistoryCollapse({
-  prev, trend, showHistory, setShowHistory, canApply = false, onApplyPrev,
+  prev, trend, showHistory, setShowHistory, canApply = false, onApplyPrev, onOpenPrevious,
 }) {
   if (!prev) return null;
 
@@ -42,15 +43,13 @@ export default function ExerciseHistoryCollapse({
               className="text-[9px] font-black uppercase tracking-[0.2em]"
               style={{ color: 'var(--dim)', opacity: 0.4 }}
             >
-              Zuletzt · {prev.date}
+              Zuletzt · {prev.date}{prev.sourceBlock ? ` · ${prev.sourceBlock}` : ''}{prev.sourceSessionId ? ` · ${prev.sourceSessionId}` : prev.sourceSessionId === null ? ' · Hauptsession' : ''}
             </div>
             <div
               className="text-[11px] font-mono font-bold"
               style={{ color: 'var(--dim)', opacity: 0.8 }}
             >
-              {prev.setsArray
-                ? `${prev.setsArray.length}×${prev.setsArray[0]?.reps}${prev.setsArray[0]?.weight ? ` @ ${prev.setsArray[0].weight}kg` : ''}`
-                : `${prev.sets}×${prev.reps}${prev.weight ? ` @ ${prev.weight}kg` : ''}`}
+              {previousSummary(prev)}
             </div>
           </div>
         </div>
@@ -71,7 +70,7 @@ export default function ExerciseHistoryCollapse({
           <button
             type="button"
             onClick={() => onApplyPrev?.('same')}
-            title="Sätze der letzten Session unverändert übernehmen"
+            title="Satzwerte und Typ übernehmen; tatsächliche RIR/Versagen nicht kopieren"
             className="flex items-center justify-center gap-1.5 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all active:scale-[0.98]"
             style={chipStyle}
           >
@@ -81,7 +80,7 @@ export default function ExerciseHistoryCollapse({
           <button
             type="button"
             onClick={() => onApplyPrev?.('progress')}
-            title={`Letzte Werte +${PROGRESSION_KG} kg pro Satz (ohne Gewicht: +1 Wdh.)`}
+            title={`Arbeitssätze: +${PROGRESSION_KG} kg bzw. ohne Gewicht +1 Wdh.; Warm-up/Drop unverändert`}
             className="flex items-center justify-center gap-1.5 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all active:scale-[0.98]"
             style={chipStyle}
           >
@@ -97,29 +96,13 @@ export default function ExerciseHistoryCollapse({
           className="mt-2 p-3 rounded-xl space-y-1.5 animate-in slide-in-from-top-2 duration-200"
           style={{ background: 'var(--bg2)', border: '1px solid var(--line)' }}
         >
-          {prev.setsArray ? prev.setsArray.map((s, idx) => (
-            <div key={idx} className="flex items-center gap-3">
-              <span
-                className="text-[9px] font-black uppercase w-5"
-                style={{ color: 'var(--dim)', opacity: 0.35 }}
-              >
-                S{idx + 1}
-              </span>
-              <span
-                className="text-[11px] font-mono font-bold"
-                style={{ color: 'var(--dim)', opacity: 0.7 }}
-              >
-                {s.reps} reps{s.weight ? ` @ ${s.weight}kg` : ''}
-              </span>
+          {historySets(prev).map((s, idx) => (
+            <div key={idx} className="flex flex-wrap gap-2 text-xs" style={{ color: 'var(--dim)' }}>
+              <span>S{idx + 1} · {setKindLabel(s)}</span>
+              <span>{formatSetValues(s)}{actualRir(s.rir) != null ? ` · RIR ${s.rir}` : ''}{s.failure === true ? ' · Versagen' : ''}</span>
             </div>
-          )) : (
-            <span
-              className="text-[11px] font-mono font-bold"
-              style={{ color: 'var(--dim)', opacity: 0.7 }}
-            >
-              {prev.sets}×{prev.reps}{prev.weight ? ` @ ${prev.weight}kg` : ''}
-            </span>
-          )}
+          ))}
+          {onOpenPrevious && prev.sourceSessionId !== undefined && <button type="button" className="min-h-[32px] text-xs underline" onClick={() => onOpenPrevious(prev)}>Originaleinheit öffnen</button>}
           {trend && trend.status !== 'neutral' && (
             <div
               className="pt-1.5 mt-1 flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest"
@@ -130,7 +113,7 @@ export default function ExerciseHistoryCollapse({
               }}
             >
               {trend.status === 'up' ? <TrendingUp size={9} /> : <TrendingDown size={9} />}
-              {trend.change}% zum Vorwert
+              {trend.change}% Gewichtstrend zur früheren Historie
             </div>
           )}
         </div>

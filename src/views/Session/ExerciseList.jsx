@@ -95,6 +95,7 @@ export default function ExerciseList({
                 prev={previousExerciseFor(prevMap, ex)}
                 onInspectExercise={onInspectExercise}
                 onToast={onToast}
+                onOpenPrevious={exerciseOps?.onOpenPrevious}
               />
             </SortableExerciseRow>
           ))}

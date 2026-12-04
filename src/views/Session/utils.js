@@ -1,3 +1,5 @@
+import { copySetValues, historySets, setKind } from '../../lib/db/shared/sessionSetDetails.js';
+
 export const BLOCK_COLORS = {
   push: "#f472b6", pull: "#34d399", legs: "#fb923c",
   upper: "#38bdf8", lower: "#a78bfa", full: "#fbbf24",
@@ -155,16 +157,7 @@ export const num = (v) => {
 // N gleiche Sätze aufgefächert. `null`, wenn dort nichts Verwertbares
 // eingetragen war (z.B. Übung nur geplant, Reps leer).
 export function prevSetsFromHistory(prev) {
-  if (!prev) return null;
-  let sets;
-  if (Array.isArray(prev.setsArray) && prev.setsArray.length) {
-    sets = prev.setsArray.map(s => ({ reps: String(s?.reps ?? ''), weight: String(s?.weight ?? '') }));
-  } else {
-    const n = Math.min(parseInt(prev.sets, 10) || 0, 20);
-    if (!n || !prev.reps) return null;
-    sets = Array.from({ length: n }, () => ({ reps: String(prev.reps), weight: String(prev.weight ?? '') }));
-  }
-  sets = sets.filter(s => s.reps.trim() || s.weight.trim());
+  const sets = historySets(prev);
   return sets.length ? sets : null;
 }
 
@@ -174,7 +167,9 @@ export function prevSetsFromHistory(prev) {
 // Startwert, die Stepper im Satz-Raster korrigieren nach Tagesform.
 export const PROGRESSION_KG = 2.5;
 export function progressSets(sets) {
-  return sets.map(s => {
+  return sets.map(previous => {
+    const s = copySetValues(previous);
+    if (setKind(s) !== 'normal') return s;
     const w = parseFloat(String(s.weight || '').replace(',', '.'));
     if (w > 0) {
       return { ...s, weight: String(Math.round((w + PROGRESSION_KG) * 100) / 100) };

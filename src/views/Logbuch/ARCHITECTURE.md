@@ -151,3 +151,6 @@ Nachladen der Wochenaggregate und Wiederöffnung im Session-Editor.
 
 Gesamter Sessionbericht und Releases:
 ~/vitalos/docs/ARBEITSSTAND-2026-11-28.md.
+
+### Digest Schema 4 (F01a)
+Optionales tatsächliches `rir` und `failure` bleiben in den verdichteten Arbeitssätzen erhalten; `drop: true` bleibt auch bei erneuter Normalisierung erhalten. Warm-ups bleiben aus der Analyse ausgeschlossen; kein neuer Recovery-Score und keine Änderung der One-Set-to-Failure-Regel. Vollständiger Satzexport ist #158.

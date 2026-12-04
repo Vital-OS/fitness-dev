@@ -15,6 +15,7 @@
  */
 
 import { num, normalizeBlock, slugify } from '../Session/utils.js';
+import { actualRir, setKind } from '../../lib/db/shared/sessionSetDetails.js';
 import { sessionHasLoggedWorkout } from '../../lib/sessionGate.js';
 
 export const DORMANT_DAYS = 42;      // so lange keine Einheit = "schläft"
@@ -57,10 +58,12 @@ export function isoWeekNumber(mondayIso) {
 function rawSets(ex) {
   if (Array.isArray(ex?.setsArray) && ex.setsArray.length) {
     return ex.setsArray
-      .filter((s) => s && s.setType !== 'warmup')
-      .map((s) => (s.setType === 'drop'
-        ? { reps: num(s.reps), weight: num(s.weight), drop: true }
-        : { reps: num(s.reps), weight: num(s.weight) }));
+      .filter((s) => s && setKind(s) !== 'warmup')
+      .map((s) => ({ reps: num(s.reps), weight: num(s.weight),
+        ...(setKind(s) === 'drop' ? { drop: true } : {}),
+        ...(actualRir(s.rir) != null ? { rir: actualRir(s.rir) } : {}),
+        ...(typeof s.failure === 'boolean' ? { failure: s.failure } : {}),
+      }));
   }
   const reps = num(ex?.reps);
   const weight = num(ex?.weight);
@@ -70,7 +73,7 @@ function rawSets(ex) {
 }
 
 // ── Digest (Monats-Rollup in Firestore) ────────────────────────────────────
-export const LOGBOOK_DIGEST_SCHEMA = 3; // 3: Dropsätze tragen `drop: true`
+export const LOGBOOK_DIGEST_SCHEMA = 4; // 4: Drop-Markierung sowie optionales Ist-RIR/Versagen bleiben erhalten
 
 /**
  * Verdichtet ein Session-Doc auf genau die Felder, die buildLogbook liest

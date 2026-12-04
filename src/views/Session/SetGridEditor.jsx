@@ -10,7 +10,8 @@
  * orchestrator and passed in as props.
  */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { actualRir, formatSetValues, previousSetForRow, setKind, setKindLabel } from '../../lib/db/shared/sessionSetDetails.js';
 import { Plus, ChevronDown, ChevronUp, X } from 'lucide-react';
 
 export default function SetGridEditor({
@@ -27,6 +28,8 @@ export default function SetGridEditor({
   // dabei robuster als synchron mitgeführte Ref-Listen.
   const containerRef = useRef(null);
   const pendingFocusRef = useRef(null);
+  const [detailsOpen, setDetailsOpen] = useState(null);
+  const showDetails = detailsOpen ?? setsArr.some(s => setKind(s) !== 'normal' || actualRir(s.rir) != null || typeof s.failure === 'boolean');
 
   useEffect(() => {
     const pending = pendingFocusRef.current;
@@ -110,6 +113,10 @@ export default function SetGridEditor({
         </div>
       )}
 
+      <button type="button" className="mb-2 min-h-[32px] text-xs underline" style={{ color: 'var(--dim)' }}
+        aria-expanded={showDetails} onClick={() => setDetailsOpen(!showDetails)}>
+        {showDetails ? 'Satzdetails' : 'Satzdetails (optional)'}
+      </button>
       {/* Column headers */}
       <div className="grid grid-cols-[24px_1fr_auto_1fr_28px] gap-1 px-1 mb-1.5">
         <span />
@@ -134,12 +141,10 @@ export default function SetGridEditor({
         {setsArr.map((set, sIdx) => {
           const flashReps   = flashSet?.idx === sIdx && flashSet?.field === 'reps';
           const flashWeight = flashSet?.idx === sIdx && flashSet?.field === 'weight';
-          const prevSet     = prevSets?.[sIdx];
+          const prevSet     = previousSetForRow(setsArr, sIdx, prevSets || []);
           return (
-            <div
-              key={sIdx}
-              className="grid grid-cols-[24px_1fr_auto_1fr_28px] items-center gap-1 animate-in slide-in-from-left-1 duration-150"
-            >
+            <div key={sIdx}>
+            <div className="grid grid-cols-[24px_minmax(0,1fr)_auto_minmax(0,1fr)_28px] items-center gap-1">
               {/* Set label */}
               <span
                 className="text-[9px] font-black text-center"
@@ -165,8 +170,9 @@ export default function SetGridEditor({
                   inputMode="numeric"
                   data-role="reps"
                   data-idx={sIdx}
-                  placeholder={prevSet?.reps || (sIdx === 0 ? '5×5' : '—')}
-                  value={set.reps || ''}
+                  aria-label={`Satz ${sIdx + 1}: Wiederholungen`}
+                  placeholder={prevSet?.reps ?? (sIdx === 0 ? '5×5' : '—')}
+                  value={set.reps ?? ''}
                   onChange={e => updateEx(i, 'reps', e.target.value, sIdx)}
                   onBlur={e => tryExpandReps(e.target.value, sIdx)}
                   onKeyDown={e => {
@@ -224,8 +230,9 @@ export default function SetGridEditor({
                   inputMode="decimal"
                   data-role="weight"
                   data-idx={sIdx}
+                  aria-label={`Satz ${sIdx + 1}: Gewicht in kg`}
                   placeholder={prevSet?.weight || 'kg'}
-                  value={set.weight || ''}
+                  value={set.weight ?? ''}
                   onChange={e => updateEx(i, 'weight', e.target.value, sIdx)}
                   onKeyDown={e => {
                     if (e.key === 'Enter') handleWeightEnter(e, sIdx);
@@ -260,6 +267,7 @@ export default function SetGridEditor({
 
               {/* Remove set */}
               <button
+                type="button" aria-label={`Satz ${sIdx + 1} entfernen`}
                 onClick={() => removeSet(i, sIdx)}
                 className="w-6 h-6 rounded-lg flex items-center justify-center transition-all"
                 style={{ color: 'var(--dim)', opacity: 0.3 }}
@@ -268,6 +276,26 @@ export default function SetGridEditor({
               >
                 <X size={12} />
               </button>
+            </div>
+            {prevSets?.length > 0 && <p className="ml-7 mt-1 text-[10px] break-words" style={{ color: 'var(--dim)' }}>
+              Zuletzt: {prevSet ? `${setKindLabel(prevSet)} · ${formatSetValues(prevSet)}${actualRir(prevSet.rir) != null ? ` · RIR ${prevSet.rir}` : ''}${prevSet.failure === true ? ' · Versagen' : ''}` : 'kein vergleichbarer Satz'}
+            </p>}
+            {showDetails && <div className="ml-7 mt-1 flex flex-wrap items-end gap-2 text-xs" style={{ color: 'var(--dim)' }}>
+              <label className="flex flex-col gap-1">Typ
+                <select aria-label={`Satz ${sIdx + 1}: Typ`} value={setKind(set)} onChange={e => updateEx(i, 'setType', e.target.value, sIdx)} className="rounded border p-1" style={{ background: 'var(--bg2)', borderColor: 'var(--line)', color: 'var(--ink)' }}>
+                  <option value="normal">Arbeit</option><option value="warmup">Warm-up</option><option value="drop">Drop</option>
+                  {!['normal','warmup','drop'].includes(setKind(set)) && <option value={setKind(set)}>{setKindLabel(set)}</option>}
+                </select>
+              </label>
+              <label className="flex flex-col gap-1">Ist-RIR
+                <input aria-label={`Satz ${sIdx + 1}: tatsächliche RIR`} inputMode="numeric" type="text" placeholder="—" value={actualRir(set.rir) ?? ''} onChange={e => { if (e.target.value === '' || actualRir(e.target.value) != null) updateEx(i, 'rir', actualRir(e.target.value), sIdx); }} className="w-16 rounded border p-1" style={{ background: 'var(--bg2)', borderColor: 'var(--line)', color: 'var(--ink)' }} />
+              </label>
+              <label className="flex flex-col gap-1">Versagen
+                <select aria-label={`Satz ${sIdx + 1}: tatsächliches Muskelversagen`} value={typeof set.failure === 'boolean' ? String(set.failure) : ''} onChange={e => updateEx(i, 'failure', e.target.value === '' ? null : e.target.value === 'true', sIdx)} className="rounded border p-1" style={{ background: 'var(--bg2)', borderColor: 'var(--line)', color: 'var(--ink)' }}>
+                  <option value="">Offen</option><option value="true">Ja</option><option value="false">Nein</option>
+                </select>
+              </label>
+            </div>}
             </div>
           );
         })}

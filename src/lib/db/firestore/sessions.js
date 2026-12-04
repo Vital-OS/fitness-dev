@@ -125,6 +125,8 @@ function normalizeGhostSet(set = {}, index = 0) {
     weight: set.weight ?? null,
     distance: set.distance ?? null,
     duration: set.duration ?? null,
+    rir: set.rir ?? null,
+    failure: set.failure ?? null,
   };
 }
 

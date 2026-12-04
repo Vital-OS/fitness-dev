@@ -346,6 +346,17 @@ export function useSession({ initialDate, initialDraft, recentDays = 7, coverage
     };
   }, []);
 
+  async function openPreviousSession(previous) {
+    if (!previous?.date || previous.sourceSessionId === undefined) return;
+    try {
+      const entries = mergeSessionRuntimeDrafts(previous.date, await listSessionsForDate(previous.date));
+      const stored = entries.find(s => (s.id ?? s.session_id ?? null) === previous.sourceSessionId);
+      if (!stored) { showToast('Vorherige Einheit nicht mehr verfügbar'); return; }
+      if (previous.date === date) openStoredSession(stored);
+      else { rememberPendingSessionId(previous.sourceSessionId); changeDate(previous.date); }
+    } catch { showToast('Vorherige Einheit konnte nicht geöffnet werden'); }
+  }
+
   function openStoredSession(stored) {
     flushDirty();
     setSessionId(stored.id ?? stored.session_id ?? null);
@@ -486,7 +497,7 @@ export function useSession({ initialDate, initialDraft, recentDays = 7, coverage
     // falls andere Aufrufer sie direkt brauchen.
     exerciseOps: {
       updateEx, addSet, removeSet, removeEx, replaceSets, moveEx,
-      addEx, appendDraft, quickInput, setQuickInput, addQuick, onToast: showToast,
+      addEx, appendDraft, quickInput, setQuickInput, addQuick, onToast: showToast, onOpenPrevious: openPreviousSession,
     },
   };
 }
