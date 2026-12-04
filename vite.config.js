@@ -18,7 +18,7 @@ const MINIAPPS = Object.fromEntries(JSON.parse(readFileSync(resolve(__dirname, '
 // welches Sibling tatsächlich existiert, statt es fest zu verdrahten.
 function siblingDir(devName, appName) {
   for (const parent of ['..', '../..', '../../..']) {
-    for (const name of [appName, devName]) {
+    for (const name of [appName.replace(/-app$/, ''), appName, devName]) {
       const candidate = resolve(__dirname, parent, name)
       if (existsSync(candidate)) return candidate
     }
@@ -32,7 +32,7 @@ function resolveCrossAppAliases() {
   return {
     // Training-SOT: plan-*/training/6pack; Legacy-Sibling nur Fallback.
     '@vos-sixpack': (() => {
-      for (const name of ['plan-dev', 'plan-app']) {
+      for (const name of ['plan', 'plan-dev', 'plan-app']) {
         const under = resolve(__dirname, '..', name, 'training/6pack')
         if (existsSync(under)) return under
       }
@@ -102,6 +102,7 @@ export default defineConfig(async ({ mode }) => {
     // Präfix (z.B. /fitness-dev/) fälschlich zur Domain-Wurzel auf (404 →
     // Whitescreen). Core4/Door/Game/Fuel haben denselben Fix schon.
     base: './',
+    worker: { format: 'es', plugins: () => [miniAppSubmodulePlugin()] },
     plugins: [
       vosChangelog({ appId: isSolo || isPlan ? mode : 'fitness', appName: isSolo || isPlan ? (MINIAPPS[mode]?.short || 'Plan') : 'Fitness', accent: '#60a5fa' }),
       react(),

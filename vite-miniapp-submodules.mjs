@@ -29,6 +29,7 @@ export function miniAppSubmodulePlugin(root = __dirname) {
       local: resolve(root, 'src/views/SixPack'),
       source: sixpackRoot,
     },
+    sixpackRoot && { local: resolve(root, 'training/6pack'), source: sixpackRoot },
     skillsRoot && {
       local: resolve(root, 'src/views/Skills'),
       source: skillsRoot,
