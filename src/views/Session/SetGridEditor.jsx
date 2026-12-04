@@ -12,9 +12,20 @@
 
 import { useEffect, useRef } from 'react';
 import { Plus, ChevronDown, ChevronUp, X } from 'lucide-react';
+import { SET_TYPE_LABELS, normalizeSetType } from '../../lib/db/shared/setTypes.js';
+
+// F01a: Satztyp-Farben — failure = Arbeit bis zum Versagen (accent), warmup/drop dezenter
+const SET_TYPE_STYLE = {
+  normal:  { color: 'var(--dim)', opacity: 0.5, label: '' },
+  warmup:  { color: 'var(--orange)', opacity: 0.9, label: 'W' },
+  drop:    { color: 'var(--orange)', opacity: 0.9, label: 'D' },
+  failure: { color: 'var(--accent)', opacity: 1, label: 'F' },
+};
+
+const GRID_COLS = 'grid-cols-[28px_1fr_auto_1fr_40px_28px]';
 
 export default function SetGridEditor({
-  i, setsArr, updateEx, removeSet, addSet,
+  i, setsArr, updateEx, removeSet, addSet, cycleSetType,
   expandHint, patternSummary, isDropSet,
   flashSet, tryExpandReps, stepReps, stepWeight, prevSets = null,
 }) {
@@ -59,6 +70,11 @@ export default function SetGridEditor({
   }
 
   function handleWeightEnter(e, sIdx) {
+    e.preventDefault();
+    focusField(sIdx, 'rir');
+  }
+
+  function handleRirEnter(e, sIdx) {
     e.preventDefault();
     const isLastRow = sIdx === setsArr.length - 1;
     if (!isLastRow) {
@@ -111,7 +127,7 @@ export default function SetGridEditor({
       )}
 
       {/* Column headers */}
-      <div className="grid grid-cols-[24px_1fr_auto_1fr_28px] gap-1 px-1 mb-1.5">
+      <div className={`grid ${GRID_COLS} gap-1 px-1 mb-1.5`}>
         <span />
         <span
           className="text-[9px] font-black uppercase tracking-widest text-center"
@@ -126,6 +142,12 @@ export default function SetGridEditor({
         >
           kg
         </span>
+        <span
+          className="text-[9px] font-black uppercase tracking-widest text-center"
+          style={{ color: 'var(--dim)', opacity: 0.4 }}
+        >
+          RIR
+        </span>
         <span />
       </div>
 
@@ -135,18 +157,28 @@ export default function SetGridEditor({
           const flashReps   = flashSet?.idx === sIdx && flashSet?.field === 'reps';
           const flashWeight = flashSet?.idx === sIdx && flashSet?.field === 'weight';
           const prevSet     = prevSets?.[sIdx];
+          const setType = normalizeSetType(set.setType);
+          const typeStyle = SET_TYPE_STYLE[setType];
           return (
             <div
               key={sIdx}
-              className="grid grid-cols-[24px_1fr_auto_1fr_28px] items-center gap-1 animate-in slide-in-from-left-1 duration-150"
+              className={`grid ${GRID_COLS} items-center gap-1 animate-in slide-in-from-left-1 duration-150`}
             >
-              {/* Set label */}
-              <span
-                className="text-[9px] font-black text-center"
-                style={{ color: 'var(--dim)', opacity: 0.3 }}
+              {/* Set label + Satztyp-Chip (Klick zyklisch normal → warmup → drop → failure) */}
+              <button
+                type="button"
+                onClick={() => cycleSetType?.(i, sIdx)}
+                title={`Satztyp: ${SET_TYPE_LABELS[setType]} (klicken zum Wechseln)`}
+                className="w-6 h-6 rounded-md flex items-center justify-center text-[8px] font-black transition-all"
+                style={{
+                  color: typeStyle.color,
+                  opacity: typeStyle.opacity,
+                  background: setType === 'normal' ? 'transparent' : 'var(--bg2)',
+                  border: setType === 'normal' ? '1.5px solid var(--line)' : `1.5px solid ${typeStyle.color}`,
+                }}
               >
-                {sIdx + 1}
-              </span>
+                {typeStyle.label || sIdx + 1}
+              </button>
 
               {/* Reps */}
               <div className="relative">
@@ -257,6 +289,27 @@ export default function SetGridEditor({
                   </span>
                 )}
               </div>
+
+              {/* RIR (optional, 0 gültig, leer = unbekannt) */}
+              <input
+                type="text"
+                inputMode="numeric"
+                data-role="rir"
+                data-idx={sIdx}
+                placeholder={prevSet?.rir ?? '—'}
+                value={set.rir ?? ''}
+                onChange={e => updateEx(i, 'rir', e.target.value, sIdx)}
+                onKeyDown={e => {
+                  if (e.key === 'Enter') handleRirEnter(e, sIdx);
+                  else handleVerticalNav(e, sIdx, 'rir');
+                }}
+                className="w-full text-center font-mono font-black py-2.5 px-1 rounded-xl text-xs outline-none transition-all focus:ring-2 focus:ring-[var(--accent)]"
+                style={{
+                  background: 'var(--bg2)',
+                  border: '1.5px solid var(--line)',
+                  color: 'var(--ink)',
+                }}
+              />
 
               {/* Remove set */}
               <button
