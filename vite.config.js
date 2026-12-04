@@ -30,8 +30,15 @@ function siblingDir(devName, appName) {
 // Learn gehört zu Fitness; Relax bleibt ein Nachbar-Checkout.
 function resolveCrossAppAliases() {
   return {
-    // Legacy hosts may still import the shared 6Pack source through this alias.
-    '@vos-sixpack': existsSync(resolve(__dirname, 'training/6pack')) ? resolve(__dirname, 'training/6pack') : siblingDir('6pack-dev', '6pack-app'),
+    // Training-SOT: plan-*/training/6pack; Legacy-Sibling nur Fallback.
+    '@vos-sixpack': (() => {
+      for (const name of ['plan-dev', 'plan-app']) {
+        const under = resolve(__dirname, '..', name, 'training/6pack')
+        if (existsSync(under)) return under
+      }
+      if (existsSync(resolve(__dirname, 'training/6pack'))) return resolve(__dirname, 'training/6pack')
+      return siblingDir('6pack-dev', '6pack-app')
+    })(),
     '@learn': resolve(__dirname, 'src'),
   }
 }

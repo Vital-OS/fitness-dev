@@ -23,6 +23,7 @@ import {
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
+import { resolveTrainingSixpack } from './resolve-training-sixpack.mjs'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const STAMP_FILE = join(REPO, '.cache/kb-data/stamps.json')
@@ -31,9 +32,8 @@ const FORCE = process.argv.includes('--force') || process.env.KB_DATA_FORCE === 
 // Nachbar-Checkouts wie in den Einzel-Skripten (build-sixpack-data.mjs, build-plan-data.mjs).
 // Weich: fehlt der Nachbar (schlanke CI), wird der abhängige Schritt übersprungen.
 const sibling = (names) => names.map((n) => join(REPO, '..', n)).find(existsSync) || null
-const localSixpack = join(REPO, 'training/6pack')
-const SIXPACK = existsSync(localSixpack) ? localSixpack : sibling(['6pack-app', '6pack-dev'])
-const PLAN = sibling(['plan-app', 'plan-dev'])
+const SIXPACK = resolveTrainingSixpack(REPO)
+const PLAN = sibling(['plan', 'plan-app', 'plan-dev'])
 
 const SKIP_DIRS = new Set([
   '.git',

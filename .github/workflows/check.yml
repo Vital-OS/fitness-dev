@@ -108,11 +108,11 @@ jobs:
       - name: Install (Workspaces)
         run: pnpm install --no-frozen-lockfile
 
-      - name: Install consolidated training dependencies
-        working-directory: fitness-app/training/6pack
+      - name: Install Plan-owned training dependencies
+        working-directory: plan-app/training/6pack
         run: pnpm install --ignore-scripts --no-frozen-lockfile
 
-      - name: Shared 6Pack and Skills regressions
+      - name: Shared 6Pack and Skills regressions (via plan-app)
         working-directory: fitness-app
         run: pnpm run test:core-apps
 

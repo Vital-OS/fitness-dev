@@ -1,9 +1,12 @@
-// Independent standalone releases from the one Fitness-owned training source.
+// Standalone 6Pack/Skills builds from the Plan-owned training source.
 import { spawnSync } from 'node:child_process'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { resolveTrainingSixpack } from './resolve-training-sixpack.mjs'
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const source = resolve(root, 'training/6pack')
+const source = resolveTrainingSixpack(root)
+if (!source) throw new Error('Training source missing (plan-*/training/6pack)')
 const app = process.argv[2]
 if (!['6pack', 'skills'].includes(app)) throw new Error('Choose 6pack or skills')
 function run(args, cwd = source) {

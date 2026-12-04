@@ -45,3 +45,8 @@
 ## Session-Handoff 2026-11-28
 
 - [ ] Wiederhergestellte Logbuch-Verwaltung angemeldet und mobil abnehmen: Haupt-/Zusatz-ID, vollständige Datumsverschiebung, belegtes Ziel, fehlende Quelle, Netzwerkfehler und Aggregate. Isoliertes Fixture ist bestanden; keine echte Session als Test gelöscht. Details: src/views/Logbuch/ARCHITECTURE.md und ~/vitalos/docs/ARBEITSSTAND-2026-11-28.md.
+
+## 2026-12-04 — Apps-Layout-Kompatibilität
+
+- Tailwind, Vite und KB-/6Pack-Resolver akzeptieren `apps/fitness` neben `apps/plan` ohne Suffix. Historische `*-app`-/`*-dev`-Checkouts bleiben kompatibel.
+- Regression: `node --test scripts/miniapp-source.test.mjs` (5/5). Bestandteil von PR #153; Meta-Layout in Vital-OS/vitalos, Branch `refactor/apps-layout`.
