@@ -114,3 +114,24 @@ test('Fitness generator preserves every shared workout block, including new week
     }
   }
 })
+
+test('Fitness resolves direct training imports after removing its local training copy', async () => {
+  const workspace = mkdtempSync(join(tmpdir(), 'fitness-training-import-'))
+  try {
+    const root = join(workspace, 'fitness-dev')
+    const shared = join(workspace, 'plan-dev/training/6pack')
+    mkdirSync(root)
+    mkdirSync(join(shared, 'skills/designs'), { recursive: true })
+    const target = join(shared, 'skills/designs/index.js')
+    writeFileSync(target, 'export const DESIGNS = []')
+    const plugin = miniAppSubmodulePlugin(root)
+    const actual = await plugin.resolveId.call(
+      {},
+      '../../../training/6pack/skills/designs/index.js',
+      join(root, 'src/views/Session/SessionGateSheet.jsx'),
+    )
+    assert.equal(actual, target)
+  } finally {
+    rmSync(workspace, { recursive: true, force: true })
+  }
+})

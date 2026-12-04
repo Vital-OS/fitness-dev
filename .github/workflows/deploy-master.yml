@@ -80,7 +80,7 @@ jobs:
       - name: Checkout fitness KB (SOT)
         uses: actions/checkout@v7
         with:
-          repository: nimmsel23/fitness
+          repository: Vital-OS/fitness
           ref: main
           path: fitness-kb
           submodules: recursive
@@ -88,7 +88,7 @@ jobs:
       - name: KB einhängen
         run: |
           set -euo pipefail
-          # KB-SOT ist nimmsel23/fitness (in coach-dev nur als Submodul).
+          # KB-SOT ist Vital-OS/fitness (in coach-dev nur als Submodul).
           mkdir -p fitness-dev/fitness/catalog
           ln -sfn "$GITHUB_WORKSPACE/fitness-kb" fitness-dev/fitness/catalog/kb
           test -d fitness-dev/fitness/catalog/kb/exercises/6pack
