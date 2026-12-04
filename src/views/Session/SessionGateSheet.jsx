@@ -6,16 +6,33 @@
  * enthalten) — rein mechanisch, keine Logik/Werte verändert.
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ChevronUp, ChevronDown } from 'lucide-react';
 import SessionGateCard from './SessionGateCard.jsx';
 import { GateHubBar } from './GatePortalGrid.jsx';
 import { useSwipeToDismiss } from '../../hooks/useSwipeToDismiss.js';
+import { DESIGNS } from '../../../training/6pack/skills/designs/index.js';
+
+function designSheetStyle(skillsDesign) {
+  if (!skillsDesign || skillsDesign === 'classic') return undefined;
+  const design = DESIGNS.find((item) => item.id === skillsDesign);
+  if (!design) return undefined;
+  const [bg, accent, accent2] = design.swatch || [design.bg, null, null];
+  const ink = skillsDesign === 'c' ? '#1a1520' : '#f4f4f0';
+  return {
+    '--skills-design-bg': design.bg || bg,
+    '--skills-design-accent': accent,
+    '--skills-design-accent-2': accent2,
+    '--skills-design-ink': ink,
+    '--skills-design-dim': skillsDesign === 'c' ? 'rgba(26,21,32,0.55)' : 'rgba(244,244,240,0.55)',
+  };
+}
 
 export default function SessionGateSheet({
   open, onClose, initialExpanded = false,
   sessionGate, currentSubTab, exercises, sessionMode, setSessionMode, block, setBlock, onSplitLongPress, onApplyRoutine, onManualLog, onSubNav, onStart, onStop,
+  skillsDesign = 'classic',
 }) {
   // Swipe-down-to-close über den gemeinsamen Hook (gleiches Verhalten wie
   // alle anderen VOS-Sheets: Tempo + Distanz, Scroll hat Vorrang).
@@ -29,6 +46,21 @@ export default function SessionGateSheet({
 
   useEffect(() => { setExpanded(open && initialExpanded); }, [open, initialExpanded]);
 
+  const designStyle = useMemo(() => designSheetStyle(skillsDesign), [skillsDesign]);
+  useEffect(() => {
+    if (!skillsDesign || skillsDesign === 'classic') return undefined;
+    const design = DESIGNS.find((item) => item.id === skillsDesign);
+    if (!design?.fonts) return undefined;
+    const id = `skills-font-gate-${skillsDesign}`;
+    if (document.getElementById(id)) return undefined;
+    const link = document.createElement('link');
+    link.id = id;
+    link.rel = 'stylesheet';
+    link.href = design.fonts;
+    document.head.appendChild(link);
+    return undefined;
+  }, [skillsDesign]);
+
   function onHandleTouchStart(e) { dragRef.current = e.touches[0].clientY; }
   function onHandleTouchEnd(e) {
     if (dragRef.current == null) return;
@@ -39,17 +71,18 @@ export default function SessionGateSheet({
   }
 
   if (!open) return null;
+  const sizeStyle = expanded
+    ? { height: 'calc(100dvh - env(safe-area-inset-top, 0px))' }
+    : { maxHeight: 'min(92vh, calc(100dvh - env(safe-area-inset-top, 0px) - 1rem))' };
   return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-end justify-center animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[100] flex items-end justify-center animate-in fade-in duration-200" data-skills-design={skillsDesign} style={designStyle}>
       <div ref={backdropRef} className="absolute inset-0 bg-fit-scrim backdrop-blur-xs" onClick={onClose} />
       <div
         ref={sheetRef}
-        className={`relative w-full bg-fit-card border-t border-fit-line shadow-2xl animate-in slide-in-from-bottom duration-300 overflow-y-auto overscroll-contain transition-[max-width,height,border-radius] ${expanded ? 'max-w-3xl rounded-t-none sm:rounded-t-[40px]' : 'max-w-xl rounded-t-[32px] sm:rounded-t-[40px]'}`}
-        style={expanded
-          ? { height: 'calc(100dvh - env(safe-area-inset-top, 0px))' }
-          : { maxHeight: 'min(92vh, calc(100dvh - env(safe-area-inset-top, 0px) - 1rem))' }}
+        className={`vos-session-gate-sheet relative w-full bg-fit-card border-t border-fit-line shadow-2xl animate-in slide-in-from-bottom duration-300 overflow-y-auto overscroll-contain transition-[max-width,height,border-radius] ${expanded ? 'max-w-3xl rounded-t-none sm:rounded-t-[40px]' : 'max-w-xl rounded-t-[32px] sm:rounded-t-[40px]'}`}
+        style={{ ...sizeStyle, ...designStyle }}
       >
-        <div className="sticky top-0 bg-fit-card pt-3 pb-2 flex items-center justify-between px-4 sm:px-5 z-10">
+        <div className="vos-session-gate-sheet-header sticky top-0 bg-fit-card pt-3 pb-2 flex items-center justify-between px-4 sm:px-5 z-10">
           <button
             onClick={() => setExpanded((v) => !v)}
             onTouchStart={onHandleTouchStart}
@@ -80,6 +113,7 @@ export default function SessionGateSheet({
             onSubNav={(id) => { onClose(); onSubNav?.(id); }}
             onStart={onStart}
             onStop={onStop}
+            skillsDesign={skillsDesign}
           />
           {!expanded && (
             <GateHubBar

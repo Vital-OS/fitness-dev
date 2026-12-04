@@ -1,22 +1,12 @@
-// Gemeinsamer Vite-Resolver für Plan/6Pack/Skills als Submodule von fitness-app.
-// src/views/{Plan,SixPack,Skills} sind nicht mehr eingecheckt; jeder Build, der
-// fitness-app-Quellen kompiliert (fitness selbst, Shell, Habits, VOS Fitness …),
-// bindet dieses Plugin ein: miniAppSubmodulePlugin(<Pfad zu fitness-app>).
+// Gemeinsamer Vite-Resolver für Plan/6Pack/Skills.
+// Plan bleibt Nachbar-Checkout; 6Pack/Skills liegen unter plan-*/training/6pack.
 import { dirname, isAbsolute, relative, resolve, sep } from 'path'
-import { existsSync, statSync } from 'fs'
+import { existsSync, statSync, readFileSync } from 'fs'
 import { fileURLToPath } from 'url'
+import { resolveTrainingSixpack } from './scripts/resolve-training-sixpack.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
-// Mini-App implementations live in their own repositories. Fitness tracks
-// the approved integration commit of each repo as a Git submodule; this
-// resolver makes Fitness compile that checkout directly instead of a copied
-// view under src/views. Missing files fall back to Fitness-owned adapters.
-//
-// Quelle je Mini-App: Nachbar-Checkout neben `root` (`../plan-app` im vitalos-Workspace,
-// `../plan-dev` in ~/dev bzw. in der CI). Kein verschachtelter Fallback mehr.
-// Weich: fehlt der Nachbar (schlanke Journal/Habits-CI), wird diese Mini-App
-// übersprungen — Fitness-Live-Deploy klont die Nachbarn und behält volle Maps.
 function firstExisting(root, siblings) {
   for (const name of siblings) {
     const dir = resolve(root, '..', name)
@@ -26,9 +16,8 @@ function firstExisting(root, siblings) {
 }
 
 export function miniAppSubmodulePlugin(root = __dirname) {
-  const planRoot = firstExisting(root, ['plan-app', 'plan-dev'])
-  const sixpackRoot = firstExisting(root, ['6pack-app', '6pack-dev'])
-  // Skills is owned by the shared 6Pack source, never the legacy Skills repo.
+  const planRoot = firstExisting(root, ['plan', 'plan-app', 'plan-dev'])
+  const sixpackRoot = resolveTrainingSixpack(root)
   const skillsRoot = sixpackRoot ? resolve(sixpackRoot, 'skills') : null
 
   const maps = [
@@ -40,6 +29,7 @@ export function miniAppSubmodulePlugin(root = __dirname) {
       local: resolve(root, 'src/views/SixPack'),
       source: sixpackRoot,
     },
+    sixpackRoot && { local: resolve(root, 'training/6pack'), source: sixpackRoot },
     skillsRoot && {
       local: resolve(root, 'src/views/Skills'),
       source: skillsRoot,
@@ -51,8 +41,6 @@ export function miniAppSubmodulePlugin(root = __dirname) {
   return {
     name: 'fitness-miniapp-submodule-source',
     enforce: 'pre',
-    // CSS-/Asset-Importe der Mini-Apps ohne feste Relativpfade: `@import "@vos-6pack/sixpack.css"`
-    // (postcss-import löst sie über resolve.alias auf, resolveId-Hooks sehen sie nicht).
     config() {
       const alias = []
       if (sixpackRoot) alias.push({ find: /^@vos-6pack\//, replacement: `${sixpackRoot}/` })
@@ -60,14 +48,18 @@ export function miniAppSubmodulePlugin(root = __dirname) {
       if (planRoot) alias.push({ find: /^@vos-plan\//, replacement: `${planRoot}/` })
       return { resolve: { alias } }
     },
+    generateBundle() {
+      const worker = sixpackRoot && resolve(sixpackRoot, 'videoOfflineSW.js')
+      this.emitFile({
+        type: 'asset', fileName: 'video-offline-sw.js',
+        source: worker && existsSync(worker) ? readFileSync(worker, 'utf8') : '// This build has no shared exercise-video worker.\n',
+      })
+    },
     async resolveId(source, importer) {
       if (!importer || importer.startsWith('\0')) return null
       const request = source.split('?')[0]
       const importerPath = importer.split('?')[0]
 
-      // Pakete der Mini-App-Quellen kommen aus dem node_modules von `root` (eine
-      // Instanz von react, recharts, firebase …), nicht aus dem des Nachbar-Checkouts:
-      // dort fehlen sie oder liegen doppelt vor.
       if (!request.startsWith('.') && !isAbsolute(request)) {
         if (
           !importerPath.includes(`${sep}node_modules${sep}`) &&
@@ -83,8 +75,6 @@ export function miniAppSubmodulePlugin(root = __dirname) {
         ? request
         : resolve(dirname(importerPath), request)
 
-      // Fitness generates this data from its own exercise KB before building;
-      // 6Pack's standalone source keeps the same import contract.
       if (
         sixpackRoot &&
         importerPath.startsWith(`${sixpackRoot}/`) &&
@@ -94,10 +84,6 @@ export function miniAppSubmodulePlugin(root = __dirname) {
         if (existsSync(fitnessData)) return fitnessData
       }
 
-      // Der Plan-Checkout bringt ein eigenes, abweichendes Fitness-Gerüst mit
-      // (contexts, lib, components, hooks …). Importe daraus gehören zu den
-      // Fitness-Gegenstücken, sonst entstehen zwei UserContext-Instanzen und der
-      // Plan-Tab bricht ohne Provider ab.
       if (planRoot) {
         const planSrc = resolve(planRoot, 'src')
         const planViews = resolve(planSrc, 'views/Plan')

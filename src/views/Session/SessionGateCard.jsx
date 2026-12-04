@@ -28,7 +28,7 @@ function TodayCounters({ exercises }) {
   );
 }
 
-export default function SessionGateCard({ sessionGate, currentSubTab = null, exercises = [], sessionMode = 'strength', setSessionMode, block = '', setBlock, onSplitLongPress, onApplyRoutine, onManualLog, hub = false, onSubNav, onLeave, onStart, onStop }) {
+export default function SessionGateCard({ sessionGate, currentSubTab = null, exercises = [], sessionMode = 'strength', setSessionMode, block = '', setBlock, onSplitLongPress, onApplyRoutine, onManualLog, hub = false, onSubNav, onLeave, onStart, onStop, skillsDesign = 'classic' }) {
   const gate = normalizeSessionGate(sessionGate);
   const active = isSessionGateActive(gate);
   const completed = isSessionGateCompleted(gate);
@@ -56,7 +56,8 @@ export default function SessionGateCard({ sessionGate, currentSubTab = null, exe
   const { elapsedLabel } = useGateElapsed(gate);
   return (
     <section
-      className="rounded-2xl p-4 sm:p-6 relative"
+      className="vos-session-gate-card rounded-2xl p-4 sm:p-6 relative"
+      data-skills-design={skillsDesign}
       style={{ background: 'var(--card)', border: '1px solid var(--line)' }}
     >
       <div className="relative flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6">
@@ -73,7 +74,7 @@ export default function SessionGateCard({ sessionGate, currentSubTab = null, exe
             {!active ? (
               <button
                 onClick={() => onStart?.()}
-                className="flex-1 sm:flex-none sm:min-w-[15rem] h-12 px-6 rounded-full flex items-center justify-center gap-2.5 text-sm font-bold transition-all hover:scale-[1.01] active:scale-95"
+                className="vos-session-gate-accent-btn flex-1 sm:flex-none sm:min-w-[15rem] h-12 px-6 rounded-full flex items-center justify-center gap-2.5 text-sm font-bold transition-all hover:scale-[1.01] active:scale-95"
                 style={{ background: 'var(--accent)', color: 'var(--accent-ink, #000)' }}
               >
                 <Play size={16} strokeWidth={2.5} />

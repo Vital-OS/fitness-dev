@@ -23,6 +23,7 @@ export default function SessionModalsLayer({
   onCorrectDate, dateMoveBusy, canCorrectDate,
   // gate
   date, sessionGate, currentSubTab, exercises, sessionMode, setSessionMode, block, setBlock, onSplitLongPress, onApplyRoutine, onManualLog, onSubNav, onStartGate, onStopGate,
+  skillsDesign = 'classic',
 }) {
   // ESC schließt das jeweils offene Modal — ein zentraler Handler reicht,
   // weil `activeModal` bereits zentral gebündelt ist (siehe Kommentar oben),
@@ -81,6 +82,7 @@ export default function SessionModalsLayer({
         onSubNav={onSubNav}
         onStart={onStartGate}
         onStop={onStopGate}
+        skillsDesign={skillsDesign}
       />
     </>
   );

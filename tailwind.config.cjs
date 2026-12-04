@@ -8,7 +8,7 @@ const fs = require("fs")
 // (vitalos-Submodule) — zur Build-Zeit prüfen, welches tatsächlich da ist.
 function siblingGlob(devName, appName) {
   for (const parent of ["..", "../..", "../../.."]) {
-    for (const name of [appName, devName]) {
+    for (const name of [appName.replace(/-app$/, ""), appName, devName]) {
       const dir = path.resolve(__dirname, parent, name)
       if (fs.existsSync(dir)) return `${dir}/src/**/*.{js,jsx}`
     }
@@ -17,8 +17,16 @@ function siblingGlob(devName, appName) {
 }
 
 /** @type {import('tailwindcss').Config} */
-// Plan/6Pack/Skills: Nachbar-Checkout (-app im vitalos-Workspace, sonst -dev im Home-Root).
+// Plan: Nachbar-Checkout. 6Pack/Skills: plan-*/training/6pack (SOT).
 function miniAppDir(siblings) {
+  if (siblings.includes('6pack-dev')) {
+    for (const name of ['plan', 'plan-app', 'plan-dev']) {
+      const under = path.resolve(__dirname, '..', name, 'training/6pack')
+      if (fs.existsSync(under)) return under
+    }
+    const localSixpack = path.resolve(__dirname, 'training/6pack')
+    if (fs.existsSync(localSixpack)) return localSixpack
+  }
   for (const name of siblings) {
     const dir = path.resolve(__dirname, "..", name)
     if (fs.existsSync(dir)) return dir
@@ -32,7 +40,7 @@ module.exports = {
     "./src/**/*.{js,jsx,ts,tsx}",
     // Plan und 6Pack (inklusive skills/) kommen aus Nachbar-Checkouts (src/views/{Plan,SixPack,Skills}
     // sind nicht mehr eingecheckt) — ihre Klassen müssen direkt aus dem Checkout gescannt werden.
-    path.join(miniAppDir(["plan-app", "plan-dev"]), "src/views/Plan/**/*.{js,jsx,ts,tsx}"),
+    path.join(miniAppDir(["plan", "plan-app", "plan-dev"]), "src/views/Plan/**/*.{js,jsx,ts,tsx}"),
     path.join(miniAppDir(["6pack-app", "6pack-dev"]), "**/*.{js,jsx,ts,tsx}"),
     "!" + path.join(miniAppDir(["6pack-app", "6pack-dev"]), "node_modules/**"),
     "!" + path.join(miniAppDir(["6pack-app", "6pack-dev"]), "android/**"),

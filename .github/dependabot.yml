@@ -11,7 +11,6 @@ updates:
   commit-message:
     prefix: ci
   directory: /
-  target-branch: dev
   groups:
     actions:
       patterns:
@@ -26,10 +25,21 @@ updates:
   commit-message:
     prefix: deps
   directories:
+  # /apps/learn ist Workspace-Mitglied ohne eigenen Lockfile (gemeinsamer
+  # pnpm-lock.yaml) und bleibt: nur dieser Durchlauf schreibt
+  # apps/learn/package.json. /catalog-ui hat package-lock.json und ist
+  # kein Workspace-Mitglied.
   - /
   - /catalog-ui
   - /apps/learn
-  target-branch: dev
+  # Solange pnpm-workspace.yaml diese Overrides pinnt (rolldown-1.3-Bug,
+  # __VITE_PRELOAD__), hebt Dependabot sie nicht an. pnpm ändert sonst
+  # nichts und der Lauf endet mit PnpmNoChangeError.
+  ignore:
+  - dependency-name: vite
+  - dependency-name: "@vitejs/plugin-react"
+  - dependency-name: rolldown
+  - dependency-name: rollup
   cooldown:
     default-days: 7
   groups:
@@ -37,6 +47,13 @@ updates:
       update-types:
       - minor
       - patch
+# /functions ist kein Dependabot-Eintrag. Das Lockfile liegt als
+# functions/package-lock.json.archived (functions/MIGRATED.md). Der
+# Graph liest nur den Dateinamen package-lock.json als npm-Manifest.
+# ignore '*' (PR #146) greift nicht: der Security-Updater bricht beim
+# Fetch von package.json ab, bevor ignore gilt (Run 46694329330,
+# dependency_file_not_found). exclude-paths filtert in npm erst danach
+# (dependabot-core file_fetcher.rb, package_json vor dem Filter).
 - package-ecosystem: pip
   schedule:
     interval: weekly
@@ -49,7 +66,6 @@ updates:
   directories:
   - /
   - /anatomy-kb
-  target-branch: dev
   cooldown:
     default-days: 7
   groups:

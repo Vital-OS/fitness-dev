@@ -7,6 +7,7 @@
       "short": "Fitness",
       "accent": "#e8a020",
       "sw": {
+        "extra": "importScripts('./video-offline-sw.js');",
         "prefix": "fitness-",
         "shell": [
           "./",
@@ -67,6 +68,7 @@
       "short": "Fitness",
       "accent": "#e8a020",
       "sw": {
+        "extra": "importScripts('./video-offline-sw.js');",
         "prefix": "fitness-",
         "shell": [
           "./",
@@ -141,6 +143,7 @@
       "scope": "./",
       "register": { "expose": true },
       "sw": {
+        "extra": "importScripts('./video-offline-sw.js');",
         "file": "plan-sw.js",
         "prefix": "vos-plan-",
         "shell": ["./", "./index.html", "./plan-manifest.webmanifest"],

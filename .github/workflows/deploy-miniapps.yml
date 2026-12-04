@@ -11,8 +11,8 @@
 #   - gemeinsamer Code (src/ ausser src/views/, scripts/, vite.config.js, package.json, Lockfile,
 #     mini-app.json, firebase.json, miniapps.json, diese Datei) -> alle Apps
 #   - Änderungen in anderen Views erreichen die Solo-Builds nicht (ausgestubbt)  -> kein Deploy
-# workflow_dispatch: alle oder eine App gezielt; mit `before` (so startet automerge.yml nach dem Release-Merge)
-# wie ein Push per Diff. Ein Merge mit GITHUB_TOKEN löst keinen push-Trigger aus, deshalb der Dispatch.
+# workflow_dispatch: alle oder eine App gezielt; mit `before` wie ein Push per Diff.
+# Ein Merge mit GITHUB_TOKEN löst keinen push-Trigger aus, deshalb der Dispatch.
 #
 # learn/plan/6pack/skills haben eigene Repos und Sites und stehen nicht in der Tabelle.
 # Aufbau wie deploy-master.yml (Nachbarn auf master, je eigener Lockfile, FIREBASE_CONFIG-Secret).
@@ -122,15 +122,15 @@ jobs:
       - name: Checkout Nachbarn (master)
         run: |
           set -euo pipefail
-          for repo in plan-dev 6pack-dev relax-dev; do
-            git clone --depth 1 --branch master "https://github.com/nimmsel23/${repo}.git" "$repo"
+          for repo in plan-dev relax-dev; do
+            git clone --depth 1 --branch master "https://github.com/Vital-OS/${repo}.git" "$repo"
             echo "$repo @ $(git -C "$repo" rev-parse --short HEAD)"
           done
 
       - name: Checkout fitness KB (SOT)
         uses: actions/checkout@v7
         with:
-          repository: nimmsel23/fitness
+          repository: Vital-OS/fitness
           ref: main
           path: fitness-kb
           submodules: recursive
@@ -138,7 +138,7 @@ jobs:
       - name: KB einhängen
         run: |
           set -euo pipefail
-          # KB-SOT ist nimmsel23/fitness (in coach-dev nur als Submodul).
+          # KB-SOT ist Vital-OS/fitness (in coach-dev nur als Submodul).
           mkdir -p fitness-dev/fitness/catalog
           ln -sfn "$GITHUB_WORKSPACE/fitness-kb" fitness-dev/fitness/catalog/kb
           test -d fitness-dev/fitness/catalog/kb/exercises/6pack
@@ -161,7 +161,7 @@ jobs:
       - name: Install Nachbarn (je eigener Lockfile)
         run: |
           set -euo pipefail
-          for repo in plan-dev 6pack-dev relax-dev; do
+          for repo in plan-dev relax-dev; do
             echo "::group::$repo"
             if [ -f "$repo/pnpm-lock.yaml" ]; then
               (cd "$repo" && pnpm install --no-frozen-lockfile --ignore-scripts)

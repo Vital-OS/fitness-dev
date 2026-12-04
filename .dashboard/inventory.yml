@@ -1,0 +1,198 @@
+version: 1
+app: Fitness
+source_roots:
+  - src/views
+navigation_sources:
+  - src/constants/NavigationItems.js
+  - src/App.jsx
+  - src/views/Session/index.jsx
+areas:
+  - id: training-session
+    label: Training und Tagesjournal
+    entry: src/views/Session/index.jsx
+    nav_refs: ["Training → Heute", "Training → Plan"]
+    host: fitness
+    task: Workout des Tages führen oder nachtragen; bei aktiver Zuweisung zwischen Planübernahme und freiem Loggen wählen.
+    services: ["@db Session-Lese-/Schreibwege", "SessionGate", "Plan-Integration"]
+    stage: benutzbar
+    gap: "Die optionale TodayPlan-Habit-Ansicht und der SessionGate-Pfad sind zustandsabhängig; getrennte echte Konto-/Geräteabnahme bleibt als offene Arbeit in den Repo-Arbeitslisten zu prüfen."
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 20}
+      - {path: src/views/Session/index.jsx, line: 56}
+      - {path: src/views/Session/index.jsx, line: 85}
+  - id: training-plan
+    label: Plan-Editor
+    entry: src/views/Session/index.jsx
+    nav_refs: ["Training → Plan"]
+    host: fitness-consumer / plan-dev source
+    task: Plan- und Routinenansichten innerhalb des Trainingseinstiegs öffnen.
+    services: ["Plan mini-app integration"]
+    stage: benutzbar
+    gap: "Fitness leitet den Plan-Subtab weiter, die eigentliche Plan-Quelle liegt außerhalb dieses Repos und wird hier nicht als Fitness-View inventarisiert."
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 24}
+      - {path: src/views/Session/index.jsx, line: 72}
+  - id: training-skills
+    label: Skills und 6Pack
+    entry: src/App.jsx
+    nav_refs: ["Training → Skills", "Training → 6Pack"]
+    host: eingebettet in Fitness; eigene Standalone-Apps bleiben separate Hosts
+    task: Core Skills oder 6Pack im Vollbild öffnen und abgeschlossene Workouts ins Fitness-Tageslog übergeben.
+    services: ["CoreSkills host", "logWorkoutAsSession", "SessionAppSurface"]
+    stage: benutzbar
+    gap: "Eingebetteter Fitness-Flow und jeweilige Standalone-Releases sind getrennte Abnahmeflächen."
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 22}
+      - {path: src/constants/NavigationItems.js, line: 23}
+      - {path: src/App.jsx, line: 569}
+      - {path: src/App.jsx, line: 571}
+  - id: training-logbook
+    label: Logbuch
+    entry: src/views/Logbuch/index.jsx
+    nav_refs: ["Training → Logbuch"]
+    host: fitness
+    task: Trainingshistorie durch Kodex, Rekorde, Rhythmus, Chronik und Muskelbelastung auswerten.
+    services: ["useLogbook", "@db Session-Historie"]
+    stage: benutzbar
+    gap: "Die fünf Linsen sind interne Modi dieser Ansicht und keine fünf eigenständigen Haupttabs."
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 25}
+      - {path: src/views/Logbuch/index.jsx, line: 4}
+      - {path: src/views/Logbuch/index.jsx, line: 24}
+  - id: review
+    label: Wochenreview
+    entry: src/views/WeeklyReview/index.jsx
+    nav_refs: ["Review", "Review → Muskeln", "Review → Readiness", "Review → Protokoll"]
+    host: fitness
+    task: Monats-/Wochenverlauf, Belastung und Trainingsbereitschaft reflektieren.
+    services: ["@db getMonthlyReport", "reportCache"]
+    stage: benutzbar
+    gap: "Muskeln, Readiness und Protokoll sind Unteransichten des Reviews; der Bericht selbst ist die Default-Ansicht."
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 33}
+      - {path: src/constants/NavigationItems.js, line: 34}
+      - {path: src/views/WeeklyReview/index.jsx, line: 21}
+      - {path: src/views/WeeklyReview/index.jsx, line: 23}
+  - id: learning
+    label: Lernen
+    entry: src/views/Learn/index.jsx
+    nav_refs: ["Lernen → Übungen", "Lernen → Anatomie", "Lernen → Quiz", "Lernen → Stärke"]
+    host: Fitness host; implementation imported from @learn package
+    task: Übungsbibliothek, Anatomie-Explorer, Quiz und Kraft-/Stärkematrix bereitstellen.
+    services: ["@db exercise/anatomy data", "@fitness PlanBuilder"]
+    stage: benutzbar
+    gap: "Der Router-Einstieg verweist auf das Learn-Package; App-Inventory darf dessen externe Paketquelle nicht als lokal unter src/views behaupten."
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 38}
+      - {path: src/constants/NavigationItems.js, line: 39}
+      - {path: src/App.jsx, line: 7}
+      - {path: src/views/Learn/index.jsx, line: 13}
+  - id: exercise-atlas
+    label: Übungsatlas
+    entry: src/views/Exercises/index.jsx
+    nav_refs: ["Atlas"]
+    host: fitness
+    task: Gespiegelte Übungsdatenbanken durchsuchen, filtern und kuratierte Katalogdetails öffnen.
+    services: ["useExerciseMirrors", "EXERCISE_DB_SOURCES", "@db getAllExercises"]
+    stage: benutzbar
+    gap: "Der Atlas ist laut Navigation bewusst ein eigener Bereich und nicht derselbe Einstieg wie Lernen → Übungen."
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 45}
+      - {path: src/constants/NavigationItems.js, line: 49}
+      - {path: src/views/Exercises/index.jsx, line: 41}
+      - {path: src/views/Exercises/index.jsx, line: 56}
+  - id: cycling
+    label: Radtouren
+    entry: src/views/Touren/index.jsx
+    nav_refs: ["Radtouren"]
+    host: fitness
+    task: Radtouren, Auswertungen und Ziele verwalten; geloggte Radtouren aus Sessions wiederfinden.
+    services: ["@db cycling tours/settings", "Session activity records"]
+    stage: benutzbar
+    gap: "Touren lesen Session-JSONs und verwenden laut View-Doku keinen separaten Schreibpfad für geloggte Aktivitäten."
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 58}
+      - {path: src/views/Touren/index.jsx, line: 9}
+      - {path: src/views/Touren/index.jsx, line: 16}
+  - id: profile
+    label: Anamnese und Fokus
+    entry: src/App.jsx
+    nav_refs: ["dynamisch: Anamnese oder Fokus"]
+    host: fitness; abhängig von focusReady, Solo-Build oder devBypass
+    task: Profil-/Anamneseangaben pflegen und zum Fokusbereich wechseln, sobald dieser bereit ist.
+    services: ["UserContext", "@db updateUserProfile"]
+    stage: benutzbar
+    gap: "Navigation zeigt abhängig von Zustand jeweils Anamnese oder Fokus; Solo-Build begrenzt sich auf VITE_SOLO_TAB."
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 62}
+      - {path: src/constants/NavigationItems.js, line: 82}
+      - {path: src/App.jsx, line: 238}
+      - {path: src/App.jsx, line: 684}
+      - {path: src/App.jsx, line: 685}
+  - id: coach-inbox
+    label: Coach-Inbox
+    entry: src/views/Inbox/Inbox.jsx
+    nav_refs: ["inbox route; not a base navigation item"]
+    host: Fitness host; authenticated data; local/Firestore behavior depends on @db mode
+    task: Angemeldete Coach-/Klientennachrichten und Übungsanfragen öffnen.
+    services: ["useCoachUnread", "Inbox view", "AuthGateModal", "@db"]
+    stage: benutzbar
+    gap: "App.jsx rendert für nicht angemeldete Nutzer nur eine Login-Schranke; inbox gehört VALID_TABS an, ist aber kein baseItems-Navigationseintrag."
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 92}
+      - {path: src/constants/NavigationItems.js, line: 96}
+      - {path: src/App.jsx, line: 673}
+      - {path: src/App.jsx, line: 675}
+  - id: coach-console
+    label: Coach-Konsole
+    entry: src/views/Coach/index.jsx
+    nav_refs: ["not directly rendered by current App.jsx tab list"]
+    host: unklar / eingebundene View
+    task: Übungsanfragen, Katalog, Klienten und Nutzung administrieren.
+    services: ["useInbox", "CatalogBrowser", "ClientsPanel", "TractionPanel"]
+    stage: Gerüst
+    gap: "Datei und interne Teilbereiche existieren, aber im geprüften App.jsx gibt es keinen direkten Coach-Tab-Render; aktuellen Mount/Host vor Einstufung als erreichbar verifizieren."
+    evidence:
+      - {path: src/views/Coach/index.jsx, line: 9}
+      - {path: src/views/Coach/index.jsx, line: 16}
+      - {path: src/App.jsx, line: 667}
+      - {path: src/App.jsx, line: 686}
+  - id: settings
+    label: Setup
+    entry: src/views/Settings/index.jsx
+    nav_refs: ["Setup"]
+    host: fitness
+    task: Profil, Training, Darstellung, Updates, Benachrichtigungen und erweiterte Optionen einstellen.
+    services: ["UserContext", "SettingsContext", "@db"]
+    stage: benutzbar
+    gap: "Welche einzelnen Optionen aktiv sind, hängt von Profil- und Host-Konfiguration ab."
+    evidence:
+      - {path: src/constants/NavigationItems.js, line: 59}
+      - {path: src/views/Settings/index.jsx, line: 18}
+      - {path: src/views/Settings/index.jsx, line: 19}
+  - id: assessment
+    label: Fokus und Anamnese-Profile
+    entry: src/views/Anamnese/index.jsx
+    nav_refs: ["dynamische Navigation; see profile area"]
+    host: Fitness host; state-dependent
+    task: Basisanamnese vervollständigen und Detailprofil anzeigen oder aktualisieren.
+    services: ["UserContext"]
+    stage: benutzbar
+    gap: "Die App wechselt auf Level 2 nach abgeschlossener Level-1-Anamnese."
+    evidence:
+      - {path: src/views/Anamnese/index.jsx, line: 6}
+      - {path: src/views/Anamnese/index.jsx, line: 10}
+      - {path: src/views/Anamnese/index.jsx, line: 13}
+  - id: focus
+    label: Fokusarbeit
+    entry: src/views/Fokus/index.jsx
+    nav_refs: ["dynamische Navigation; see profile area"]
+    host: Fitness host; abhängig von focusReady und Solo-Build
+    task: Ausgewählten Fokusbereich mit Profilbezug bearbeiten.
+    services: ["UserContext", "@db updateUserProfile"]
+    stage: benutzbar
+    gap: "Das Fitness-Menü zeigt stattdessen Anamnese, wenn focusReady nicht erfüllt ist."
+    evidence:
+      - {path: src/views/Fokus/index.jsx, line: 1}
+      - {path: src/constants/NavigationItems.js, line: 83}
+      - {path: src/constants/NavigationItems.js, line: 84}
