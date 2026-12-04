@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-04T13:38:19+00:00",
+  "generated_at": "2026-12-04T18:09:57+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-04T13:37:57Z",
+   "pushed_at": "2026-12-04T18:09:37Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "ea0cd185 2026-12-04T14:37:55+01:00"
+   "master_head": "2faaa6f3 2026-12-04T19:09:34+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "ea0cd185386cfa76fb7564a74ee9b39b9428c672"
+   "sha": "2faaa6f3c95552159e1db597de0174523f3fcb70"
   },
   "commits": [
+   {
+    "sha": "2faaa6f3",
+    "date": "2026-12-04T19:09:34+01:00",
+    "author": "nimmsel23",
+    "subject": "Cutover: dashboard engine in vitalos-org (#130)"
+   },
+   {
+    "sha": "55634c65",
+    "date": "2026-12-04T18:47:59+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(dashboard): declare Fitness feature inventory (#167)"
+   },
    {
     "sha": "ea0cd185",
     "date": "2026-12-04T14:37:55+01:00",
@@ -132,24 +144,12 @@
     "date": "2026-12-01T11:18:05+01:00",
     "author": "Alpha",
     "subject": "fix(media): cache exercise videos offline and physically trim saved clips"
-   },
-   {
-    "sha": "1934947a",
-    "date": "2026-12-01T00:43:20Z",
-    "author": "nimmsel23",
-    "subject": "ci: Dependabot ignoriert gepinnte Vite- und Rolldown-Pakete (#142)"
-   },
-   {
-    "sha": "db496215",
-    "date": "2026-12-01T00:25:14Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "ci: trunk-basiert auf master, Org-Bot-Vorlage (#140)"
    }
   ],
   "activity": [
    {
     "day": "2026-11-14",
-    "n": 16
+    "n": 15
    },
    {
     "day": "2026-11-15",
@@ -229,19 +229,19 @@
    },
    {
     "day": "2026-12-04",
-    "n": 2
+    "n": 4
    }
   ],
   "workflows": [
    {
-    "name": "Live Deploy (Mini-Apps je Tab)",
+    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "push",
-    "status": "pending",
+    "event": "check_suite",
+    "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-04T13:37:58Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47345671190",
-    "sha": "ea0cd18"
+    "created_at": "2026-12-04T18:09:44Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47394738761",
+    "sha": "2faaa6f"
    },
    {
     "name": "Live Deploy (Fitness master)",
@@ -249,9 +249,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-04T13:37:58Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47345670974",
-    "sha": "ea0cd18"
+    "created_at": "2026-12-04T18:09:38Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47394721269",
+    "sha": "2faaa6f"
    },
    {
     "name": "Check (Fitness)",
@@ -259,9 +259,99 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-04T13:37:58Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47345670930",
-    "sha": "ea0cd18"
+    "created_at": "2026-12-04T18:09:38Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47394720773",
+    "sha": "2faaa6f"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "migration/vitalos-org-engine-cutover",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-04T18:09:34Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47394710256",
+    "sha": "41f1599"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "migration/vitalos-org-engine-cutover",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T18:05:45Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47394037735",
+    "sha": "41f1599"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/learn-installation-contract",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-04T18:02:07Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47393381934",
+    "sha": "51e2df4"
+   },
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T17:48:03Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47390884558",
+    "sha": "55634c6"
+   },
+   {
+    "name": ".github/workflows/dashboard.yml",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-04T17:48:03Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47390884376",
+    "sha": "55634c6"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/dashboard-inventory-pr",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-04T17:47:59Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47390872430",
+    "sha": "ecbf88f"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-fe0130ba1c",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-04T17:29:04Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47387476452",
+    "sha": "15e691b"
+   },
+   {
+    "name": "Preview (Fitness dev)",
+    "branch": "codex/dashboard-inventory-pr",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T16:42:44Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47379015578",
+    "sha": "ecbf88f"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "codex/dashboard-inventory-pr",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T16:42:44Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47379015446",
+    "sha": "ecbf88f"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -294,16 +384,6 @@
     "sha": "ce767f5"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/dashboard-inventory-pr",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-04T13:29:26Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47344263445",
-    "sha": "3efd38d"
-   },
-   {
     "name": "6Pack deploy (Fitness source)",
     "branch": "codex/dashboard-inventory-pr",
     "event": "pull_request",
@@ -311,16 +391,6 @@
     "conclusion": "success",
     "created_at": "2026-12-04T13:29:26Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47344263365",
-    "sha": "3efd38d"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "codex/dashboard-inventory-pr",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-04T13:29:26Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47344263271",
     "sha": "3efd38d"
    },
    {
@@ -404,36 +474,6 @@
     "sha": "51e2df4"
    },
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/learn-installation-contract",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-04T12:40:48Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47336472086",
-    "sha": "51e2df4"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T09:01:59Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47302745374",
-    "sha": "4c23a63"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-fe0130ba1c",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-04T05:34:44Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47274894204",
-    "sha": "15e691b"
-   },
-   {
     "name": "6Pack deploy (Fitness source)",
     "branch": "dependabot/npm_and_yarn/minor-and-patch-b50b23625a",
     "event": "pull_request",
@@ -502,96 +542,6 @@
     "created_at": "2026-12-03T16:38:38Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47153014191",
     "sha": "c20d7dd"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "codex/6pack-video-move-calendar",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-02T00:32:26Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46779752956",
-    "sha": "3255485"
-   },
-   {
-    "name": "Preview (Fitness dev)",
-    "branch": "codex/6pack-video-move-calendar",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-02T00:32:26Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46779752758",
-    "sha": "3255485"
-   },
-   {
-    "name": "Core Skills deploy (Fitness source)",
-    "branch": "codex/6pack-video-move-calendar",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-02T00:32:26Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46779752626",
-    "sha": "3255485"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/6pack-video-move-calendar",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-02T00:32:26Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46779752538",
-    "sha": "3255485"
-   },
-   {
-    "name": "6Pack deploy (Fitness source)",
-    "branch": "codex/6pack-video-move-calendar",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-02T00:32:26Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46779752459",
-    "sha": "3255485"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "codex/ci-fix-fitness-dev-vercel-status",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T23:20:26Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46768803077",
-    "sha": "9d87f3a"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-fitness-dev-vercel-status",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T23:20:26Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46768803015",
-    "sha": "9d87f3a"
-   },
-   {
-    "name": "6Pack deploy (Fitness source)",
-    "branch": "codex/ci-fix-fitness-dev-vercel-status",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T23:20:26Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46768803013",
-    "sha": "9d87f3a"
-   },
-   {
-    "name": "Core Skills deploy (Fitness source)",
-    "branch": "codex/ci-fix-fitness-dev-vercel-status",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-01T23:20:26Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/46768802899",
-    "sha": "9d87f3a"
    }
   ],
   "issues": [
@@ -706,23 +656,13 @@
   ],
   "pulls": [
    {
-    "number": 167,
-    "title": "feat(dashboard): declare Fitness feature inventory",
-    "created_at": "2026-12-04T13:29:23Z",
-    "updated_at": "2026-12-04T13:30:08Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fitness-dev/pull/167",
-    "author": "nimmsel23",
-    "head": "codex/dashboard-inventory-pr",
-    "base": "master",
-    "draft": true
-   },
-   {
     "number": 166,
     "title": "fix(learn): keep a single React runtime and preserve app redirects",
     "created_at": "2026-12-04T12:37:12Z",
-    "updated_at": "2026-12-04T12:42:10Z",
-    "labels": [],
+    "updated_at": "2026-12-04T18:02:04Z",
+    "labels": [
+     "merge:B"
+    ],
     "url": "https://github.com/Vital-OS/fitness-dev/pull/166",
     "author": "vitalos-org-bot[bot]",
     "head": "codex/learn-installation-contract",
@@ -760,7 +700,7 @@
     "number": 141,
     "title": "deps: bump the minor-and-patch group across 3 directories with 5 updates",
     "created_at": "2026-12-01T00:34:53Z",
-    "updated_at": "2026-12-04T05:34:43Z",
+    "updated_at": "2026-12-04T17:29:01Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -770,18 +710,6 @@
     "head": "dependabot/npm_and_yarn/minor-and-patch-fe0130ba1c",
     "base": "master",
     "draft": false
-   },
-   {
-    "number": 130,
-    "title": "Cutover: dashboard engine in vitalos-org",
-    "created_at": "2026-11-29T14:08:55Z",
-    "updated_at": "2026-12-01T18:56:11Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fitness-dev/pull/130",
-    "author": "nimmsel23",
-    "head": "migration/vitalos-org-engine-cutover",
-    "base": "master",
-    "draft": true
    }
   ],
   "live_sites": [
@@ -798,9 +726,17 @@
   ]
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:.github/workflows/dashboard.yml:master",
+    "text": "„.github/workflows/dashboard.yml“ auf master ist rot (failure, 55634c6)",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47390884376"
+   }
+  ],
   "ai": null,
   "ai_at": null
- }
+ },
+ "inventory": {}
 }
