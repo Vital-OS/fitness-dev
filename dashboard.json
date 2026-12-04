@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-03T16:39:44+00:00",
+  "generated_at": "2026-12-04T05:34:06+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-03T16:38:59Z",
+   "pushed_at": "2026-12-03T16:47:46Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -148,12 +148,8 @@
   ],
   "activity": [
    {
-    "day": "2026-11-13",
-    "n": 0
-   },
-   {
     "day": "2026-11-14",
-    "n": 20
+    "n": 16
    },
    {
     "day": "2026-11-15",
@@ -230,9 +226,73 @@
    {
     "day": "2026-12-03",
     "n": 3
+   },
+   {
+    "day": "2026-12-04",
+    "n": 0
    }
   ],
   "workflows": [
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T01:25:39Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47243380949",
+    "sha": "4c23a63"
+   },
+   {
+    "name": "6Pack deploy (Fitness source)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-b50b23625a",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-03T16:47:55Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47154864165",
+    "sha": "0f3def4"
+   },
+   {
+    "name": "Core Skills deploy (Fitness source)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-b50b23625a",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-03T16:47:55Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47154864090",
+    "sha": "0f3def4"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-b50b23625a",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-03T16:47:55Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47154863987",
+    "sha": "0f3def4"
+   },
+   {
+    "name": "Preview (Fitness dev)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-b50b23625a",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-03T16:47:55Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47154863931",
+    "sha": "0f3def4"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-b50b23625a",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-03T16:47:55Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47154863717",
+    "sha": "0f3def4"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/ci-fix-fitness-dev-minimatch",
@@ -247,8 +307,8 @@
     "name": "Check (Fitness)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-03T16:38:44Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47153029822",
     "sha": "4c23a63"
@@ -257,8 +317,8 @@
     "name": "Live Deploy (Fitness master)",
     "branch": "master",
     "event": "push",
-    "status": "pending",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-03T16:38:44Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47153029425",
     "sha": "4c23a63"
@@ -267,8 +327,8 @@
     "name": "Live Deploy (Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "pending",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-03T16:38:44Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47153029304",
     "sha": "4c23a63"
@@ -292,16 +352,6 @@
     "created_at": "2026-12-03T16:38:09Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47152920876",
     "sha": "dae8713"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-03T00:19:25Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47002307001",
-    "sha": "cf5c722"
    },
    {
     "name": "Check (Fitness)",
@@ -636,10 +686,91 @@
   ],
   "issues": [
    {
+    "number": 165,
+    "title": "F07 – Offline-Speichervertrauen: Queued, bestätigt und Fehler sichtbar unterscheiden",
+    "created_at": "2026-12-04T03:07:46Z",
+    "updated_at": "2026-12-04T03:08:27Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fitness-dev/issues/165",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 164,
+    "title": "F06b – Wearable-Import idempotent machen und Mehrfachquellen abgleichen",
+    "created_at": "2026-12-04T03:07:44Z",
+    "updated_at": "2026-12-04T03:08:26Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fitness-dev/issues/164",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 163,
+    "title": "F04 – Optionale Workout-Zusammenfassung nach dem Nachtragen",
+    "created_at": "2026-12-04T03:07:38Z",
+    "updated_at": "2026-12-04T03:08:17Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fitness-dev/issues/163",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 162,
+    "title": "F03 – Exercise Codex: Leistungsmetriken und Rekordtypen differenzieren",
+    "created_at": "2026-12-04T03:07:37Z",
+    "updated_at": "2026-12-04T03:08:15Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fitness-dev/issues/162",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 161,
+    "title": "F01a – Satztypen und optionales tatsächliches RIR im Trainingsjournal",
+    "created_at": "2026-12-04T03:07:33Z",
+    "updated_at": "2026-12-04T03:08:11Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fitness-dev/issues/161",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 160,
+    "title": "Hevy-CSV-Import mit Vorschau, Übungszuordnung und Duplikatschutz",
+    "created_at": "2026-12-04T03:05:47Z",
+    "updated_at": "2026-12-04T03:05:47Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fitness-dev/issues/160",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 159,
+    "title": "Vorwerte: variable Sätze korrekt zusammenfassen und mit letzter Einheit vergleichen",
+    "created_at": "2026-12-04T03:05:46Z",
+    "updated_at": "2026-12-04T03:08:30Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fitness-dev/issues/159",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 158,
+    "title": "CSV-Export: Zusatzsessions und einzelne Sätze vollständig exportieren",
+    "created_at": "2026-12-04T03:05:45Z",
+    "updated_at": "2026-12-04T03:05:45Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fitness-dev/issues/158",
+    "author": "nimmsel23"
+   },
+   {
+    "number": 157,
+    "title": "Hevy-Benchmark: Trainingsjournal, Fortschritt und Datenportabilität verbessern",
+    "created_at": "2026-12-04T03:05:17Z",
+    "updated_at": "2026-12-04T03:09:05Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fitness-dev/issues/157",
+    "author": "nimmsel23"
+   },
+   {
     "number": 155,
     "title": "VitalOS Coach: zugewiesene Programmversion und Session-Rückfluss durchgängig abnehmen",
     "created_at": "2026-12-02T17:08:56Z",
-    "updated_at": "2026-12-02T17:08:56Z",
+    "updated_at": "2026-12-04T03:08:32Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/fitness-dev/issues/155",
     "author": "nimmsel23"
@@ -665,6 +796,21 @@
   ],
   "pulls": [
    {
+    "number": 156,
+    "title": "deps: bump the minor-and-patch group across 2 directories with 7 updates",
+    "created_at": "2026-12-03T16:47:47Z",
+    "updated_at": "2026-12-03T16:47:54Z",
+    "labels": [
+     "dependencies",
+     "javascript"
+    ],
+    "url": "https://github.com/Vital-OS/fitness-dev/pull/156",
+    "author": "dependabot[bot]",
+    "head": "dependabot/npm_and_yarn/minor-and-patch-b50b23625a",
+    "base": "master",
+    "draft": false
+   },
+   {
     "number": 153,
     "title": "refactor(training): SOT nach plan-dev, Resolver auf Nachbar",
     "created_at": "2026-12-02T01:35:15Z",
@@ -685,21 +831,6 @@
     "url": "https://github.com/Vital-OS/fitness-dev/pull/152",
     "author": "nimmsel23",
     "head": "codex/6pack-video-move-calendar",
-    "base": "master",
-    "draft": false
-   },
-   {
-    "number": 147,
-    "title": "deps: bump the minor-and-patch group across 2 directories with 5 updates",
-    "created_at": "2026-12-01T16:48:02Z",
-    "updated_at": "2026-12-01T17:01:59Z",
-    "labels": [
-     "dependencies",
-     "javascript"
-    ],
-    "url": "https://github.com/Vital-OS/fitness-dev/pull/147",
-    "author": "dependabot[bot]",
-    "head": "dependabot/npm_and_yarn/minor-and-patch-3575513059",
     "base": "master",
     "draft": false
    },
