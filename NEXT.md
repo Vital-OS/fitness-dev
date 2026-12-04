@@ -45,3 +45,7 @@
 ## Session-Handoff 2026-11-28
 
 - [ ] Wiederhergestellte Logbuch-Verwaltung angemeldet und mobil abnehmen: Haupt-/Zusatz-ID, vollständige Datumsverschiebung, belegtes Ziel, fehlende Quelle, Netzwerkfehler und Aggregate. Isoliertes Fixture ist bestanden; keine echte Session als Test gelöscht. Details: src/views/Logbuch/ARCHITECTURE.md und ~/vitalos/docs/ARBEITSSTAND-2026-11-28.md.
+
+## 2026-12-04 — PWA audit release
+
+- [ ] Publish the scoped PWA/host corrections through the existing PR/check release flow; then repeat live installation, account round-trip and real push checks.

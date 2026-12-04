@@ -198,6 +198,10 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return
   const path = rel(url.pathname)
 
+  // Same guards as the canonical @vos/mini-app-shell template.
+  if (path === '/__' || path.startsWith('/__/')) return
+  if (hit(CFG.navPassthrough, path)) return
+
   if (req.mode === 'navigate') {
     e.respondWith(
       CFG.navStrategy === 'network'
