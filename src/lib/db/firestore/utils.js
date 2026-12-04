@@ -3,7 +3,8 @@
  */
 
 import { downloadText, todayISO } from "../shared/utils.js";
-import { getSession } from "./sessions.js";
+import { listSessionsForDate } from "./sessions.js";
+import { sessionToCsvRows, toCsv } from "../shared/csvRows.js";
 
 export { getWeekDates, downloadText, num, todayISO, localToday } from "../shared/utils.js";
 export { parseQuick } from "../shared/parse.js";
@@ -21,15 +22,15 @@ export async function exportCsv(days = 14) {
     d.setDate(today.getDate() - i);
     dates.push(d.toISOString().slice(0, 10));
   }
-  const rows = [["date", "block", "exercise", "sets", "reps", "weight", "note", "effort"]];
+  // F01/#158: ALLE Sessions pro Tag (listSessionsForDate), ein Row pro Satz
+  // (setsArray ausgerollt inkl. setType/rir) — gleicher Vertrag wie lokal.
+  const rows = [];
   for (const date of dates) {
-    const sess = await getSession(date);
-    const block = sess?.block || "";
-    const effort = sess?.effort ?? "";
-    for (const ex of (sess?.exercises || [])) {
-      rows.push([date, block, ex.name || "", ex.sets || "", ex.reps || "", ex.weight || "", ex.note || "", effort]);
+    const sessions = await listSessionsForDate(date);
+    for (const sess of (sessions || [])) {
+      rows.push(...sessionToCsvRows(date, sess));
     }
   }
-  const csv = rows.map((r) => r.map((v) => `"${v}"`).join(",")).join("\n");
+  const csv = toCsv(rows);
   downloadText(`fitness-${days}d-${todayISO()}.csv`, csv, "text/csv;charset=utf-8");
 }
