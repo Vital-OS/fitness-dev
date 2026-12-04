@@ -2,7 +2,7 @@
 export function setKind(set = {}) {
   const raw = String(set.setType || '').toLowerCase();
   if (/^warm[-_ ]?up$/.test(raw)) return 'warmup';
-  if (raw === 'drop' || set.drop === true) return 'drop';
+  if (raw === 'drop' || (!raw && set.drop === true)) return 'drop';
   return raw || 'normal';
 }
 
@@ -42,9 +42,9 @@ export function previousSetForRow(current, index, previous = []) {
 
 export function formatSetValues(set) {
   if (!set || !hasSetValues(set)) return '—';
-  const reps = String(set.reps ?? '').trim() || 'Wdh. unbekannt';
+  const reps = String(set.reps ?? '').trim();
   const weight = String(set.weight ?? '').trim();
-  return reps + ' Wdh.' + (weight === '' ? ' · Last offen' : ' @ ' + weight + ' kg');
+  return (reps ? reps + ' Wdh.' : 'Wdh. offen') + (weight === '' ? ' · Last offen' : ' @ ' + weight + ' kg');
 }
 
 export function setKindLabel(set) {

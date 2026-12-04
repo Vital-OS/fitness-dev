@@ -43,3 +43,9 @@ test('digest preserves actual metadata and drop identity across normalization', 
   assert.equal(setKind(digest.exercises[0].setsArray[1]),'drop');
   assert.deepEqual(sessionToDigest(digest),digest);
 });
+
+test('explicit kind overrides legacy drop flag; legacy digests retain drop identity', () => {
+  assert.equal(setKind({drop:true}),'drop');
+  assert.equal(setKind({drop:true,setType:'normal'}),'normal');
+  assert.equal(setKind({setType:'warm-up'}),'warmup');
+});

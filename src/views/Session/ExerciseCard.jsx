@@ -69,7 +69,7 @@ export default function ExerciseCard({
       onToast?.('Ungültiges Format — z.B. 5x5');
       return false;
     }
-    const baseWeight = ex.setsArray?.[sIdx]?.weight || ex.setsArray?.[0]?.weight || '';
+    const baseWeight = ex.setsArray?.[sIdx]?.weight ?? ex.setsArray?.[0]?.weight ?? '';
     replaceSets(i, Array.from({ length: nSets }, (_, idx) => ({ ...(ex.setsArray?.[idx] || {}), reps: nReps, weight: baseWeight })));
     setExpandHint({ sets: nSets, reps: nReps });
     setTimeout(() => setExpandHint(null), 2200);

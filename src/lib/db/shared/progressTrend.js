@@ -1,4 +1,5 @@
 import { num } from './utils.js';
+import { setKind } from './sessionSetDetails.js';
 
 // Preserve concrete exercise identities. A name is a fallback only when one
 // side is an older entry without an ID; two different IDs never match by name.
@@ -20,7 +21,7 @@ export function calculateProgressTrend(history, exercise, lastN = 4) {
   const values = sessions.map((session) => {
     const entry = session.exercises.find((item) => matchesTrendExercise(item, exercise));
     const sets = Array.isArray(entry.setsArray) ? entry.setsArray : (Array.isArray(entry.sets) ? entry.sets : null);
-    const weights = sets?.map((set) => num(set?.weight)).filter((weight) => weight !== null && weight > 0) || [];
+    const weights = sets?.filter(set => set && setKind(set) !== 'warmup').map((set) => num(set?.weight)).filter((weight) => weight !== null && weight > 0) || [];
     return sets ? (weights.length ? Math.max(...weights) : null) : num(entry.weight);
   }).filter((value) => value !== null && value > 0);
   if (values.length < 2) return { status: 'neutral', message: 'Zu wenig Daten' };

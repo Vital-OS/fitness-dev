@@ -33,8 +33,8 @@ function setRows(exercise) {
 export function countLoggedSets(exercise) {
   const rows = setRows(exercise);
   if (rows) {
-    const worked = rows.filter((set) => hasLoad(set) && !/warm.?up/i.test(String(set.setType || '')));
-    const normal = worked.filter((set) => !/drop/i.test(String(set.setType || ''))).length;
+    const worked = rows.filter((set) => hasLoad(set) && setKind(set) !== 'warmup');
+    const normal = worked.filter((set) => setKind(set) !== 'drop').length;
     return normal || (worked.length ? 1 : 0);
   }
   // Altformat: eine Vorgabezeile sets/reps/weight.

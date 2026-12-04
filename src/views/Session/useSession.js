@@ -353,7 +353,11 @@ export function useSession({ initialDate, initialDraft, recentDays = 7, coverage
       const stored = entries.find(s => (s.id ?? s.session_id ?? null) === previous.sourceSessionId);
       if (!stored) { showToast('Vorherige Einheit nicht mehr verfügbar'); return; }
       if (previous.date === date) openStoredSession(stored);
-      else { rememberPendingSessionId(previous.sourceSessionId); changeDate(previous.date); }
+      else {
+        rememberPendingSessionId(previous.sourceSessionId);
+        setSessionId(previous.sourceSessionId);
+        changeDate(previous.date);
+      }
     } catch { showToast('Vorherige Einheit konnte nicht geöffnet werden'); }
   }
 

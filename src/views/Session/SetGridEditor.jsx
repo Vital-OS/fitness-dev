@@ -115,10 +115,10 @@ export default function SetGridEditor({
 
       <button type="button" className="mb-2 min-h-[32px] text-xs underline" style={{ color: 'var(--dim)' }}
         aria-expanded={showDetails} onClick={() => setDetailsOpen(!showDetails)}>
-        {showDetails ? 'Satzdetails' : 'Satzdetails (optional)'}
+        {showDetails ? 'Satzdetails ausblenden' : 'Satzdetails (optional)'}
       </button>
       {/* Column headers */}
-      <div className="grid grid-cols-[24px_1fr_auto_1fr_28px] gap-1 px-1 mb-1.5">
+      <div className="grid grid-cols-[24px_minmax(0,1fr)_auto_minmax(0,1fr)_28px] gap-1 px-1 mb-1.5">
         <span />
         <span
           className="text-[9px] font-black uppercase tracking-widest text-center"
@@ -150,7 +150,7 @@ export default function SetGridEditor({
                 className="text-[9px] font-black text-center"
                 style={{ color: 'var(--dim)', opacity: 0.3 }}
               >
-                {sIdx + 1}
+                {setKind(set) === 'normal' ? sIdx + 1 : setKind(set) === 'warmup' ? 'W' : setKind(set) === 'drop' ? 'D' : sIdx + 1}
               </span>
 
               {/* Reps */}
