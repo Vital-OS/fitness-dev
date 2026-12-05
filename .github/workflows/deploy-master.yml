@@ -138,6 +138,10 @@ jobs:
 
       - name: Build Fitness (Firebase)
         working-directory: fitness-dev
+        # Anonyme PostHog-Analytics (#183): Key als Secret, leer = Analytics aus.
+        # docs/ANALYTICS.md listet die Owner-Steps (EU-Projekt, cookieless toggle).
+        env:
+          VITE_POSTHOG_KEY: ${{ secrets.VITE_POSTHOG_KEY }}
         run: pnpm run build:firebase
 
       # Mini-Apps als Unterpfade DERSELBEN Origin (fitness-aos.web.app/<id>/): gleicher Login, gleiche IndexedDB wie die

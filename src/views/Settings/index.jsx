@@ -8,6 +8,7 @@ import AdvancedSection from "./AdvancedSection";
 import LocalDevSection from "./LocalDevSection";
 import ProfileSection from "./ProfileSection";
 import NotificationsSection from "./NotificationsSection";
+import PrivacySection from "./PrivacySection";
 
 
 import { useUser } from "../../contexts/UserContext";
@@ -187,6 +188,8 @@ export default function Settings({ hideAppearance = false } = {}) {
           user={user}
         />
       )}
+
+      <PrivacySection />
     </div>
   );
 }

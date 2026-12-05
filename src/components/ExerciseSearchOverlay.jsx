@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom'
 import { Search, X, History, Zap, Dumbbell, Star, Plus } from 'lucide-react'
 import { searchExercises, getSessionHistory, getPlanSuggestion, toggleFavourite, getFavourites } from '@db'
 import { downloadMirror } from '../lib/exerciseDbs/mirror.js'
+import { track } from '../lib/analytics/posthog.js'
+import { EVENTS } from '../lib/analytics/events.js'
 import { IS_SOLO } from '../constants/NavigationItems.js'
 import {
   loadLanguageFilter, filterByLanguage, LANG_STORAGE_KEY,
@@ -38,6 +40,9 @@ export default function ExerciseSearchOverlay({ onSelect, onClose, date }) {
     window.addEventListener('storage', onStorage)
     return () => window.removeEventListener('storage', onStorage)
   }, [])
+
+  // Anonyme Analytics (#183): Suche genutzt — ohne Query-Text, ohne Treffer.
+  useEffect(() => { track(EVENTS.exercise_search_opened) }, [])
 
   const inputRef = useRef(null)
   const debounceRef = useRef(null)
@@ -141,6 +146,7 @@ export default function ExerciseSearchOverlay({ onSelect, onClose, date }) {
   }
 
   function pick(ex) {
+    track(EVENTS.exercise_search_selected, { source: ex?.source || 'recent' })
     onSelect(ex)
     onClose()
   }

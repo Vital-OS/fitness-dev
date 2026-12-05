@@ -1,5 +1,7 @@
 import { idbGet, idbPut, idbDelete } from './idb.js'
 import { getSource } from './sources.js'
+import { track } from '../analytics/posthog.js'
+import { EVENTS } from '../analytics/events.js'
 
 // Geräte-Mirror der Übungs-DBs: Rohdaten aus dem Upstream-Git landen
 // unverändert in IndexedDB (`data`), Status/Version in `meta`. Eine Quelle
@@ -57,6 +59,7 @@ export async function downloadMirror(sourceId) {
   await idbPut('meta', sourceId, meta)
   normalizedCache.delete(sourceId)
   emit()
+  track(EVENTS.mirror_downloaded, { source: sourceId })
   return meta
 }
 

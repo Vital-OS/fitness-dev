@@ -11,6 +11,7 @@ Manages user preferences and system configuration. Unified aesthetics with envir
     - Port checks for `fitness-dev` and `wger`.
     - Manual Firestore Sync trigger.
     - System path information (~/.aos/fitness/).
+- **Anonyme Nutzungsmessung** (#183): PrivacySection benennt die cookieless PostHog-Analytics (EU-Cloud) — nur gerendert, wenn `VITE_POSTHOG_KEY` gesetzt ist. Details: `docs/ANALYTICS.md`.
 
 ## Logic
 - Consumes and updates settings via `db.js` (`getSettings`, `saveSettings`).

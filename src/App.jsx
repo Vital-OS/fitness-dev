@@ -42,6 +42,8 @@ import { useSettings } from './contexts/SettingsContext'
 import { useSwipeNavigation } from './hooks/useSwipeNavigation'
 import { getStaticMuscleTaxonomy } from './lib/kb/muscles.js'
 import { recordFitnessUsage } from './lib/traction.js'
+import { track } from './lib/analytics/posthog.js'
+import { EVENTS } from './lib/analytics/events.js'
 
 import { parseLogbuchHash, logbuchHash } from './views/Logbuch/logbuchRoute.js'
 
@@ -335,6 +337,12 @@ export default function App() {
       document.removeEventListener('visibilitychange', onVisibility);
     };
   }, [user?.uid, tab, subTab, focusLayer]);
+
+  // Anonyme Analytics (#183): jeder View-Wechsel als coarse Event (tab/sub),
+  // ohne User-Bezug — feuert bewusst auch beim ersten Mount (= Startansicht).
+  useEffect(() => {
+    track(EVENTS.tab_switched, { tab, sub: subTab || focusLayer || null })
+  }, [tab, subTab, focusLayer]);
 
   useEffect(() => {
     if (isLocalMode()) return undefined;
