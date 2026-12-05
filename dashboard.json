@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T13:16:46+00:00",
+  "generated_at": "2026-12-05T13:17:32+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-05T13:16:40Z",
+   "pushed_at": "2026-12-05T13:16:52Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,18 +18,30 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "8d3b0b23 2026-12-05T14:16:25+01:00"
+   "master_head": "599f7847 2026-12-05T14:16:37+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "8d3b0b235dc12a8f63c31574f5736ccf0bf78ded"
+   "sha": "599f78478c1b79b196207d1d1378e9a23be5e2e2"
   },
   "commits": [
+   {
+    "sha": "599f7847",
+    "date": "2026-12-05T14:16:37+01:00",
+    "author": "nimmsel23",
+    "subject": "Merge pull request #192 from Vital-OS/vibe/fitness-product-md"
+   },
    {
     "sha": "8d3b0b23",
     "date": "2026-12-05T14:16:25+01:00",
     "author": "nimmsel23",
     "subject": "Merge pull request #166 from Vital-OS/codex/learn-installation-contract"
+   },
+   {
+    "sha": "6f526148",
+    "date": "2026-12-05T14:05:06+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: add PRODUCT.md from impeccable init (Fitness Centre root)"
    },
    {
     "sha": "19f95def",
@@ -132,18 +144,6 @@
     "date": "2026-12-04T19:09:34+01:00",
     "author": "nimmsel23",
     "subject": "Cutover: dashboard engine in vitalos-org (#130)"
-   },
-   {
-    "sha": "55634c65",
-    "date": "2026-12-04T18:47:59+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(dashboard): declare Fitness feature inventory (#167)"
-   },
-   {
-    "sha": "ea0cd185",
-    "date": "2026-12-04T14:37:55+01:00",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "fix(build): preserve Plan imports in standalone Fitness and workers (#168)"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-05",
-    "n": 17
+    "n": 19
    }
   ],
   "workflows": [
@@ -237,7 +237,7 @@
     "name": "Check (Fitness)",
     "branch": "master",
     "event": "push",
-    "status": "pending",
+    "status": "in_progress",
     "conclusion": null,
     "created_at": "2026-12-05T13:16:42Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47524119575",
