@@ -28,9 +28,10 @@
 
 import { useState, useEffect, useRef } from 'react';
 import {
-  saveSession, listSessionsForDate,
+  saveSession, listSessionsForDate, getSessionHistory,
   getCoverageGaps, getPlanSuggestion,
 } from '@db';
+import { buildWorkoutSummary } from '../../lib/db/shared/workoutSummary.js';
 import { localToday } from '@utils';
 import { normalizeSessionGate, sessionHasLoggedWorkout } from '../../lib/sessionGate.js';
 import {
@@ -102,6 +103,14 @@ export function useSession({ initialDate, initialDraft, recentDays = 7, coverage
   // lokal in SessionEditor.jsx) — genau ein Portal kann offen sein.
   // Werte: null | 'sidebar' | 'settings' | 'gate'.
   const [activeModal, setActiveModal] = useState(null);
+
+  // ── F04: optionale Workout-Zusammenfassung nach explizitem Save ──
+  // Kein Auto-Popup — das Sheet öffnet nur, wenn der User die Toast-Aktion
+  // "Zusammenfassung" antippt (keine Pflichtmodalität). Summary wird on-
+  // demand gebaut und nie persistiert → erneutes Öffnen erzeugt keine
+  // Duplikate.
+  const [workoutSummary, setWorkoutSummary] = useState(null);
+  const [showSummary, setShowSummary] = useState(false);
 
   // Drag-and-drop state for history view
   const [reDateEntry, setReDateEntry] = useState(null);
@@ -244,6 +253,20 @@ export function useSession({ initialDate, initialDraft, recentDays = 7, coverage
   });
 
   // ── Save ──────────────────────────────────────────────────────
+
+  // F04: Summary im Hintergrund bauen — der "Gespeichert ✓"-Toast kommt
+  // sofort, die Historie für die Rekord-Bewertung lädt separat (getSession-
+  // History ist nach dem Save invalidiert → frischer Fetch). Lässt sie sich
+  // offline nicht laden, erscheint das Summary trotzdem, aber ohne Rekord-
+  // -Aussagen (recordsKnown:false) — keine Schein-Rekorde.
+  function buildSummaryInBackground(sessData, savedDate, savedSessionId, syncState) {
+    setWorkoutSummary(null);
+    const args = { session: sessData, date: savedDate, sessionId: savedSessionId, syncState, today: localToday() };
+    getSessionHistory(120)
+      .then((history) => setWorkoutSummary(buildWorkoutSummary({ ...args, history })))
+      .catch(() => setWorkoutSummary(buildWorkoutSummary({ ...args, history: null })));
+  }
+
   function buildSessionPayload(overrides = {}) {
     const nextSessionMode = overrides.sessionMode ?? sessionMode;
     const nextActivity = overrides.activity ?? activity;
@@ -293,8 +316,13 @@ export function useSession({ initialDate, initialDraft, recentDays = 7, coverage
         // geworfen) — sqliteSync:false meldet nur eine verzögerte SQLite-
         // Spiegelung (Python-Backend kurzzeitig nicht erreichbar), kein
         // Datenverlust. Kein Fehler-Toast, nur ein schwächerer Hinweis.
-        if (result?.queued || result?.offline) showToast('Offline gespeichert ✓ · Sync ausstehend');
-        else showToast(result?.sqliteSync === false ? 'Gespeichert ✓ (Sync verzögert)' : 'Gespeichert ✓');
+        const syncState = (result?.queued || result?.offline) ? 'local' : 'confirmed';
+        showToast(
+          syncState === 'local' ? 'Offline gespeichert ✓ · Sync ausstehend'
+            : result?.sqliteSync === false ? 'Gespeichert ✓ (Sync verzögert)' : 'Gespeichert ✓',
+          { label: 'Zusammenfassung', onClick: () => setShowSummary(true) },
+        );
+        buildSummaryInBackground(sessData, savedDate, result?.id ?? savedSessionId ?? null, syncState);
       }
     } catch (e) {
       // Silent Auto-Saves zeigten bislang gar keine Fehlermeldung — ein
@@ -465,6 +493,8 @@ export function useSession({ initialDate, initialDraft, recentDays = 7, coverage
     dirty,
     showMap, setShowMap,
     activeModal, setActiveModal,
+    // F04: Workout-Zusammenfassung (nur nach explizitem Save, Toast-Aktion)
+    workoutSummary, showSummary, setShowSummary,
     reDateEntry, setReDateEntry,
     draggedDate, setDraggedDate,
     dragOverDate, setDragOverDate,
