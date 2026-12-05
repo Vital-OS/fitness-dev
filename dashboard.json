@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T00:04:45+00:00",
+  "generated_at": "2026-12-05T00:05:37+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-05T00:04:25Z",
+   "pushed_at": "2026-12-05T00:04:58Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "bd077af5 2026-12-05T01:04:22+01:00"
+   "master_head": "ae12d613 2026-12-05T01:04:55+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "bd077af5b6802786bd4e642cdc0c476829ac48a2"
+   "sha": "ae12d61341b221743470443dd6bd47304b76cc99"
   },
   "commits": [
+   {
+    "sha": "ae12d613",
+    "date": "2026-12-05T01:04:55+01:00",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "fix(export): #158 — CSV exportiert alle Sessions pro Tag und jeden Satz einzeln (#178)"
+   },
+   {
+    "sha": "dd76427c",
+    "date": "2026-12-05T01:04:43+01:00",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "feat(session): F01a — Satztypen editierbar + optionales RIR pro Satz (#176)"
+   },
    {
     "sha": "bd077af5",
     "date": "2026-12-05T01:04:22+01:00",
@@ -132,18 +144,6 @@
     "date": "2026-12-01T11:18:45+01:00",
     "author": "Alpha",
     "subject": "fix(media): load shared exercise video worker in Fitness builds"
-   },
-   {
-    "sha": "6a11fca7",
-    "date": "2026-12-01T11:18:15+01:00",
-    "author": "Alpha",
-    "subject": "fix(pwa): sync canonical auth navigation safeguards"
-   },
-   {
-    "sha": "91bb2273",
-    "date": "2026-12-01T11:18:05+01:00",
-    "author": "Alpha",
-    "subject": "fix(video-control): apply exact trimming to new uploads too"
    }
   ],
   "activity": [
@@ -229,39 +229,39 @@
    },
    {
     "day": "2026-12-05",
-    "n": 1
+    "n": 3
    }
   ],
   "workflows": [
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "pending",
+    "conclusion": null,
+    "created_at": "2026-12-05T00:04:59Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47451722433",
+    "sha": "ae12d61"
+   },
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "pending",
+    "conclusion": null,
+    "created_at": "2026-12-05T00:04:59Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47451722143",
+    "sha": "ae12d61"
+   },
    {
     "name": "Check (Fitness)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T00:04:26Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47451655896",
-    "sha": "bd077af"
-   },
-   {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-05T00:04:26Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47451655804",
-    "sha": "bd077af"
-   },
-   {
-    "name": "Live Deploy (Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "queued",
-    "conclusion": null,
-    "created_at": "2026-12-05T00:04:26Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47451655794",
-    "sha": "bd077af"
+    "created_at": "2026-12-05T00:04:59Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47451722086",
+    "sha": "ae12d61"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -532,16 +532,6 @@
     "created_at": "2026-12-04T16:42:44Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47379015446",
     "sha": "ecbf88f"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/fix-training-standalone-build",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-04T13:36:17Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47345399632",
-    "sha": "6789801"
    }
   ],
   "issues": [
@@ -611,30 +601,12 @@
     "author": "nimmsel23"
    },
    {
-    "number": 161,
-    "title": "F01a – Satztypen und optionales tatsächliches RIR im Trainingsjournal",
-    "created_at": "2026-12-04T03:07:33Z",
-    "updated_at": "2026-12-04T23:26:15Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fitness-dev/issues/161",
-    "author": "nimmsel23"
-   },
-   {
     "number": 159,
     "title": "Vorwerte: variable Sätze korrekt zusammenfassen und mit letzter Einheit vergleichen",
     "created_at": "2026-12-04T03:05:46Z",
     "updated_at": "2026-12-04T23:46:57Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/fitness-dev/issues/159",
-    "author": "nimmsel23"
-   },
-   {
-    "number": 158,
-    "title": "CSV-Export: Zusatzsessions und einzelne Sätze vollständig exportieren",
-    "created_at": "2026-12-04T03:05:45Z",
-    "updated_at": "2026-12-04T23:55:25Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fitness-dev/issues/158",
     "author": "nimmsel23"
    },
    {
@@ -675,18 +647,6 @@
    }
   ],
   "pulls": [
-   {
-    "number": 178,
-    "title": "fix(export): #158 — CSV exportiert alle Sessions pro Tag und jeden Satz einzeln",
-    "created_at": "2026-12-04T23:55:07Z",
-    "updated_at": "2026-12-04T23:56:27Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fitness-dev/pull/178",
-    "author": "vitalos-org-bot[bot]",
-    "head": "vibe/f-csv-export",
-    "base": "master",
-    "draft": false
-   },
    {
     "number": 177,
     "title": "fix(session): F01b/#159 — Vorwert-Zusammenfassung ehrlich bei variablen Sätzen",
