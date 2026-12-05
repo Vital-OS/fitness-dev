@@ -56,6 +56,16 @@
               "value": "public, max-age=3600"
             }
           ]
+        },
+        {
+          "_note": "CSP (#183): connect-src ist die einzige echte Whitelist — sie pinnt die Analytics auf die PostHog-EU-Origin und alle im Code belegten Laufzeit-Endpoints (Evidenzliste + Test: src/lib/analytics/csp.test.mjs). Inhalte (img/media/frame) bewusst breit (https:), damit Daten-URLs aus Übung-DBs und Nachbar-Bundles nichts brechen. script-src braucht 'unsafe-inline' für das Theme-Bootstrap in index.html — der Header ist Exfil-Pin, kein XSS-Schutz.",
+          "source": "**",
+          "headers": [
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https://eu.i.posthog.com https://*.googleapis.com https://api.github.com https://raw.githubusercontent.com https://cdn.jsdelivr.net https://nominatim.openstreetmap.org https://overpass-api.de https://tile.openstreetmap.org; frame-src https:; worker-src 'self' blob: data:; object-src 'none'; base-uri 'self'"
+            }
+          ]
         }
       ]
     },

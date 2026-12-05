@@ -27,6 +27,8 @@
  */
 
 import { useState, useEffect, useRef } from 'react';
+import { track } from '../../lib/analytics/posthog.js';
+import { EVENTS } from '../../lib/analytics/events.js';
 import {
   saveSession, listSessionsForDate, getSessionHistory,
   getCoverageGaps, getPlanSuggestion,
@@ -322,6 +324,7 @@ export function useSession({ initialDate, initialDraft, recentDays = 7, coverage
             : result?.sqliteSync === false ? 'Gespeichert ✓ (Sync verzögert)' : 'Gespeichert ✓',
           { label: 'Zusammenfassung', onClick: () => setShowSummary(true) },
         );
+        track(EVENTS.session_saved, { offline: syncState === 'local' });
         buildSummaryInBackground(sessData, savedDate, result?.id ?? savedSessionId ?? null, syncState);
       }
     } catch (e) {

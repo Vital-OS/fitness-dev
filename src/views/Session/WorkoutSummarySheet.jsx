@@ -1,8 +1,11 @@
 import { X, Trophy, Clock, Flame } from 'lucide-react';
+import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useEscapeKey } from '../../hooks/useEscapeKey.js';
 import { translateMuscle } from '../../lib/kb/muscles.js';
 import { fmtNum } from '../Logbuch/logbookStats.js';
+import { track } from '../../lib/analytics/posthog.js';
+import { EVENTS } from '../../lib/analytics/events.js';
 
 const SYNC_BADGES = {
   confirmed: { label: 'Gespeichert ✓', color: 'var(--accent)' },
@@ -21,6 +24,10 @@ const SYNC_BADGES = {
  */
 export default function WorkoutSummarySheet({ summary, loading = false, onClose, muscleLanguage = 'de', taxonomy = null }) {
   useEscapeKey(onClose, !!summary || loading);
+
+  // Anonyme Analytics (#183): Sheet ist bedingt gemountet (SessionEditor:
+  // showSummary && …), d.h. Mount = wirklich geöffnet.
+  useEffect(() => { track(EVENTS.workout_summary_opened) }, []);
 
   if (!summary && !loading) return null;
 
