@@ -1,3 +1,5 @@
+import { isWorkSet } from '../../lib/db/shared/setTypes.js';
+
 export const BLOCK_COLORS = {
   push: "#f472b6", pull: "#34d399", legs: "#fb923c",
   upper: "#38bdf8", lower: "#a78bfa", full: "#fbbf24",
@@ -148,6 +150,44 @@ export const num = (v) => {
   const n = Number(s);
   return Number.isFinite(n) ? n : null;
 };
+
+/**
+ * F01b/#159: Kompakte Vorwert-Zusammenfassung für die eingeklappte History.
+ * Gleiche Sätze → NxM ("3×10 @ 60kg"); variable Sätze → ehrliche Liste
+ * ("10@60, 8@65, 6@70") statt irreführendem NxM. Aufwärmsätze werden
+ * ausgeklammert und nur als "+n Warmup" ausgewiesen; Körpergewicht/fehlendes
+ * Gewicht als "bw". Legacy-Altformat (sets/reps/weight) → NxM.
+ */
+export function formatPrevSummary(prev) {
+  if (!prev) return '';
+  let sets;
+  if (Array.isArray(prev.setsArray) && prev.setsArray.length) {
+    sets = prev.setsArray;
+  } else {
+    const n = Math.min(parseInt(prev.sets, 10) || 0, 20);
+    if (!n || !prev.reps) return '';
+    sets = Array.from({ length: n }, () => ({ reps: prev.reps, weight: prev.weight ?? '' }));
+  }
+  const work = sets.filter((s) => isWorkSet(s) && (String(s.reps ?? '').trim() || String(s.weight ?? '').trim()));
+  const warmups = sets.length - work.length;
+  if (!work.length) return warmups ? `${warmups} Warmup` : '';
+
+  const fmt = (s) => {
+    const r = String(s.reps ?? '').trim();
+    const w = String(s.weight ?? '').trim();
+    return w ? `${r}@${w}` : `${r}×bw`;
+  };
+  const allSame = work.every((s) => String(s.reps ?? '') === String(work[0].reps ?? '') && String(s.weight ?? '') === String(work[0].weight ?? ''));
+  let summary;
+  if (allSame) {
+    const r = String(work[0].reps ?? '').trim();
+    const w = String(work[0].weight ?? '').trim();
+    summary = w ? `${work.length}×${r} @ ${w}kg` : `${work.length}×${r} (bw)`;
+  } else {
+    summary = work.map(fmt).join(', ');
+  }
+  return warmups ? `${summary} · +${warmups} Warmup` : summary;
+}
 
 // Satzliste der letzten Session einer Übung (prevMap-Eintrag aus
 // useSessionHistory) als `[{ reps, weight }]` — neues `setsArray`-Format

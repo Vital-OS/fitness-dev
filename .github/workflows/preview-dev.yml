@@ -61,9 +61,9 @@ jobs:
           git submodule sync
           git submodule update --init
 
-      - name: fitness-app auf den ausgelösten Commit setzen
+      - name: apps/fitness auf den ausgelösten Commit setzen
         run: |
-          cd fitness-app
+          cd apps/fitness
           SHA="${{ github.event.pull_request.head.sha || github.sha }}"
           git fetch origin "$SHA"
           git checkout "$SHA"
@@ -75,7 +75,7 @@ jobs:
       - name: Geschwister skills/6pack/plan auf master
         run: |
           set -euo pipefail
-          for app in plan-app; do
+          for app in apps/plan; do
             git -C "$app" fetch -q origin master
             git -C "$app" checkout -q --detach FETCH_HEAD
             echo "$app @ master $(git -C "$app" rev-parse --short HEAD)"
@@ -84,7 +84,7 @@ jobs:
       - name: Checkout fitness KB (SOT)
         uses: actions/checkout@v7
         with:
-          repository: nimmsel23/fitness
+          repository: Vital-OS/fitness
           ref: main
           path: fitness-kb
           submodules: recursive
@@ -92,9 +92,9 @@ jobs:
       - name: KB einhängen
         run: |
           set -euo pipefail
-          mkdir -p fitness-app/fitness/catalog
-          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" fitness-app/fitness/catalog/kb
-          test -d fitness-app/fitness/catalog/kb/exercises/6pack
+          mkdir -p apps/fitness/fitness/catalog
+          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" apps/fitness/fitness/catalog/kb
+          test -d apps/fitness/fitness/catalog/kb/exercises/6pack
           echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
 
       - uses: pnpm/action-setup@v6
@@ -107,7 +107,7 @@ jobs:
           cache: pnpm
 
       # Bewusst NICHT --frozen-lockfile: dieser Workflow nutzt das Lockfile von
-      # vitalos (master), setzt aber fitness-app auf den PR-Commit. Die
+      # vitalos (master), setzt aber apps/fitness auf den PR-Commit. Die
       # package.json des PR-Commits weicht gewollt ab (@vos/cross-app-aliases als
       # link:../vitalos/... statt workspace:*, siehe c524f9b), das Preview-
       # Lockfile kann also nie exakt passen. Prod (deploy-vitalos.yml) bleibt
@@ -115,18 +115,18 @@ jobs:
       - name: Install (Workspaces)
         run: pnpm install --no-frozen-lockfile
 
-      - name: Firebase config bereitstellen (fitness-app/firebase.config.js ist gitignored)
+      - name: Firebase config bereitstellen (apps/fitness/firebase.config.js ist gitignored)
         run: |
           if [ -n "$FIREBASE_CONFIG" ]; then
-            echo "$FIREBASE_CONFIG" > fitness-app/firebase.config.js
-          elif [ ! -f fitness-app/firebase.config.js ]; then
-            cp firebase.config.js fitness-app/firebase.config.js
+            echo "$FIREBASE_CONFIG" > apps/fitness/firebase.config.js
+          elif [ ! -f apps/fitness/firebase.config.js ]; then
+            cp firebase.config.js apps/fitness/firebase.config.js
           fi
         env:
           FIREBASE_CONFIG: ${{ secrets.FIREBASE_CONFIG }}
 
       - name: Build Fitness
-        run: pnpm --filter ./fitness-app run build:firebase
+        run: pnpm --filter ./apps/fitness run build:firebase
         env:
           KB_DATA_SKIP_PLAN: "1"
 
@@ -137,7 +137,7 @@ jobs:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS || secrets.FIREBASE_SERVICE_ACCOUNT }}
           projectId: fitness-aos
-          entryPoint: fitness-app
+          entryPoint: apps/fitness
           target: client
           # Leer = PR-Channel der Action. Kein fester Kanal „dev“.
           channelId: ''

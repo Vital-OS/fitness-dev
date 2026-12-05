@@ -21,6 +21,7 @@ import ActivityAddon from './ActivityAddon';
 import ActivityAddonHistory from './ActivityAddonHistory.jsx';
 import SessionToast from './SessionToast.jsx';
 import SessionSaveFab from './SessionSaveFab.jsx';
+import WorkoutSummarySheet from './WorkoutSummarySheet.jsx';
 import SessionSidebar from './SessionSidebar';
 import { normalizeSessionGate, sessionGateTimeToHHMM, buildManualSessionGate, estimateDurationMinutes } from '../../lib/sessionGate.js';
 import { inferBlockFromExercises } from './utils';
@@ -50,6 +51,7 @@ export default function SessionEditor({
   prevMap,
   daySessions, sessionId,
   activeModal, setActiveModal,
+  workoutSummary, showSummary, setShowSummary,
   rollingDays,
   toast, toastAction,
   // Handlers
@@ -350,6 +352,16 @@ export default function SessionEditor({
 
       {/* Toast */}
       <SessionToast toast={toast} toastAction={toastAction} />
+
+      {/* F04: optionale Zusammenfassung nach explizitem Save — öffnet nur
+          über die Toast-Aktion, keine Pflichtmodalität. */}
+      {showSummary && (
+        <WorkoutSummarySheet
+          summary={workoutSummary}
+          loading={!workoutSummary}
+          onClose={() => setShowSummary(false)}
+        />
+      )}
 
       {/* Floating save FAB (mobile) */}
       <SessionSaveFab dirty={dirty} autoSaveLabel={autoSaveLabel} saving={saving} onSave={save} />

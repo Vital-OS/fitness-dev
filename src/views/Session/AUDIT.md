@@ -162,3 +162,25 @@ Kein Zeit-Debounce mehr. `scheduleAutoSave()` setzt nur das `dirty`-Flag; gespei
 
 ## Auffälligkeiten
 - `coachFeedback` wird geladen und an SidebarSheet übergeben — unklar ob dort editierbar
+
+## F01a (2026-12-04) — Satztypen + RIR im Satzraster
+- `SetGridEditor.jsx`: Satztyp-Chip pro Zeile (Klick zyklisch normal → warmup → drop → failure, Farben in SET_TYPE_STYLE), RIR-Spalte rechts vom kg-Feld; Enter-Navigation reps → kg → RIR → nächste Zeile
+- Kanonische Satztyp-Logik zentral in `src/lib/db/shared/setTypes.js` (`SET_TYPES`, `nextSetType`, `isWorkSet`, `normalizeRir`); `muscleSetVolume.js` zählt über `isWorkSet` (failure = voller Arbeitssatz, warmup/drop nicht, reiner Drop-Block = 1)
+- `normalizeGhostSet` (local + firestore) persistiert `rir` (0 gültig, null = unbekannt)
+
+## F01b (2026-12-04) — ehrliche Vorwert-Zusammenfassung (#159)
+- `utils.js`: `formatPrevSummary(prev)` — gleiche Sätze als NxM, variable als Liste (10@60, 8@65, 6@70), Warmups separat ("+n Warmup"), bw bei fehlendem Gewicht, Legacy als NxM
+- `ExerciseHistoryCollapse.jsx`: eingeklappt nutzt formatPrevSummary; aufgeklappt mit RIR + Satztyp pro Satz; Datum der Quell-Session bleibt sichtbar ("Zuletzt · <date>")
+
+## F04 (2026-12-05) — Optionale Workout-Zusammenfassung nach dem Save
+- `WorkoutSummarySheet.jsx` (neu): Zusammenfassung nach dem EXPLIZITEN Save — öffnet nur über die Toast-Aktion „Zusammenfassung" (keine Pflichtmodalität, kein Auto-Popup, kein Timer, kein Social Feed). Nicht-persistiert → erneutes Öffnen erzeugt keine Duplikate.
+- Inhalt: Sync-Badge (F07: „lokal gespeichert · Sync ausstehend" vs. „Gespeichert ✓", nie falsche Erfolgsmeldung), Dauer (Stoppuhr-Gate > manuelle Angabe > „keine Angabe"), Sätze/Volumen/RPE (fehlende Werte als „keine Angabe" markiert), Übungen mit Top-Satz + Rekord-Badge (Erstbesteigung / Rekord +x %), Muskelregionen (translateMuscle), Activity (Cardio/HIT-Finisher), Notiz/Location.
+- Reine Builder-Logik in `src/lib/db/shared/workoutSummary.js` (`buildWorkoutSummary`): nutzt die Logbuch-Aggregation (`buildLogbook`, gleicher e1RM-Score + RECORD_MIN_GAIN) — Rekorde relativ zur Historie VOR dieser Session, das eigene Doc wird per Session-ID ausgeschlossen (auch bei mehreren Einheiten am Tag; kanonisches Tagesdoc hat id null). `history: null` (offline nicht ladbar) → Summary ohne Rekord-Aussagen (`recordsKnown: false`, keine Schein-Rekorde).
+- Verdrahtung: `useSession.js` `save()` hängt die Toast-Aktion an und baut das Summary im Hintergrund (frischer `getSessionHistory(120)`-Fetch); State `workoutSummary`/`showSummary`, per `{...session}`-Spread an `SessionEditor.jsx` durchgereicht. Tests: `workoutSummary.test.mjs` (Strength/Rekorde, Cardio, HIT, Offline, fehlende Daten, Gate-Dauer, Sync-Durchreichung).
+
+## F09 (2026-12-05) — Mobiles Nachtragen: Satzraster ohne Eingabeverlust
+- `SetGridEditor.jsx`: Eingabefelder und Aktionen haben jetzt eindeutige ARIA-Labels inkl. Übung + Satz + Einheit (neue Prop `exerciseName` aus `ExerciseCard.jsx`) — Reps/kg/RIR, Stepper-Richtungen, Satztyp-Chip, Satz-entfernen, Satz-hinzufügen. Fokus bleibt sichtbar (focus:ring auf allen Inputs).
+- Kein erzwungenes horizontales Scrollen mehr bei schmalen Viewports (320/375/430 px): `min-w-0` auf den Grid-Zellen-Containern und den Inputs — 1fr-Tracks schrumpfen jetzt unter die intrinsische Eingabe-Mindestbreite, statt das Grid überlaufen zu lassen.
+- Fokus-Erhalt bei Satz hinzufügen/entfernen: neuer Folgefokus (Reps der Zielzeile) nur, wenn der Fokus ohnehin im Grid liegt (Tastatur-/Screenreader-Flow) — mobiler Button-Tap öffnet die Tastatur nicht unerwünscht. Enter-Pfad (RIR → neue Zeile) unverändert.
+- Enter-/Pfeilnavigation, NxM-Pattern (`5×5`), Vorwert-Platzhalter und Dezimalkomma-Stepper (stepWeight ersetzt `,` → `.`) unverändert übernommen und geprüft — keine belegte Reibung dort, nichts geändert.
+- Ausgangsmessung/Ergebnis mit denselben Aufgaben: hier nur statische Analyse + Fix, keine Zeitmessung am echten Viewport durchgeführt (kein Browser-Zugriff in der Agenten-Session) — keine Zeitgewinne behauptet; Messung mit synthetischer Einheit (3 Übungen, variable Sätze) bleibt der Abnahme #172 vorbehalten.

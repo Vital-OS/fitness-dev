@@ -26,6 +26,7 @@ import ExerciseCardHeader from './ExerciseCardHeader.jsx';
 import ExerciseHistoryCollapse from './ExerciseHistoryCollapse.jsx';
 import SetGridEditor from './SetGridEditor.jsx';
 import { prevSetsFromHistory, progressSets } from './utils.js';
+import { nextSetType } from '../../lib/db/shared/setTypes.js';
 
 const NXM_PATTERN = /^\s*(\d{1,2})\s*[xX×*]\s*(\d{1,3})\s*$/;
 
@@ -95,6 +96,12 @@ export default function ExerciseCard({
     const next = Math.max(0, Math.round(((parseFloat(raw) || 0) + delta) * 100) / 100);
     updateEx(i, 'weight', String(next), sIdx);
     flash(sIdx, 'weight', delta);
+  };
+
+  // ── Satztyp wechseln (F01a: normal → warmup → drop → failure) ──
+  const cycleSetType = (exIdx, sIdx) => {
+    const current = ex.setsArray?.[sIdx]?.setType || 'normal';
+    updateEx(exIdx, 'setType', nextSetType(current), sIdx);
   };
 
   // ── Pattern / Drop-set detection ─────────────────────────────
@@ -230,6 +237,7 @@ export default function ExerciseCard({
         updateEx={updateEx}
         removeSet={removeSet}
         addSet={addSet}
+        cycleSetType={cycleSetType}
         expandHint={expandHint}
         patternSummary={patternSummary}
         isDropSet={isDropSet}
@@ -238,6 +246,7 @@ export default function ExerciseCard({
         stepReps={stepReps}
         stepWeight={stepWeight}
         prevSets={prevSets}
+        exerciseName={ex.name || ''}
       />
 
       {/* Note footer */}

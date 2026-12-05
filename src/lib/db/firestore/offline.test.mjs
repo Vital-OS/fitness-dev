@@ -64,3 +64,48 @@ test("addDoc: Referenz sofort (clientseitige ID), batch.commit nicht blockierend
   assert.deepEqual(written, [["neu", { x: 1 }]]);
   await o.writeBatch("db").commit();
 });
+
+// ── F07: writeTracked — Server-Bestätigung vs. lokale Queue-Annahme ────────────
+
+test("writeTracked: schnelle Server-Bestätigung → confirmed:true", async () => {
+  const o = createOfflineFirestore({ setDoc: async () => undefined }, T);
+  const r = await o.setDocTracked("r", { a: 1 });
+  assert.equal(r.confirmed, true);
+});
+
+test("writeTracked: Server bestätigt nie (offline) → confirmed:false nach WRITE_ACCEPT", async () => {
+  const o = createOfflineFirestore({ setDoc: never }, T);
+  const t0 = Date.now();
+  const r = await o.setDocTracked("r", { a: 1 });
+  assert.equal(r.confirmed, false);
+  assert.ok(Date.now() - t0 < 200);
+});
+
+test("writeTracked: spätes permission-denied nach lokaler Annahme → onLateError, kein Reject", async () => {
+  const late = [];
+  const o = createOfflineFirestore({
+    setDoc: () => new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error("denied"), { code: "permission-denied" })), 60)),
+  }, T);
+  const r = await o.setDocTracked("r", {}, undefined, (err) => late.push(err.code));
+  assert.equal(r.confirmed, false);
+  await new Promise((res) => setTimeout(res, 90));
+  assert.deepEqual(late, ["permission-denied"]);
+});
+
+test("writeTracked: schneller Fehler rejectet weiterhin (nie lokal angenommen)", async () => {
+  const o = createOfflineFirestore({ setDoc: async () => { throw new Error("sofort kaputt"); } }, T);
+  await assert.rejects(o.setDocTracked("r", {}), /sofort kaputt/);
+});
+
+test("writeTracked: Timeout dann Server-Reconnect mit Erfolg → nächster Write confirmed:true", async () => {
+  let hang = true;
+  const o = createOfflineFirestore({ setDoc: () => (hang ? never() : Promise.resolve()) }, T);
+  assert.equal((await o.setDocTracked("r", {})).confirmed, false);
+  hang = false; // Netzwerk wieder da
+  assert.equal((await o.setDocTracked("r", {})).confirmed, true);
+});
+
+test("deleteDocTracked: offline → confirmed:false", async () => {
+  const o = createOfflineFirestore({ deleteDoc: never }, T);
+  assert.equal((await o.deleteDocTracked("r")).confirmed, false);
+});

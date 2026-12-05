@@ -45,6 +45,10 @@ export async function parseFitFile(file) {
   return {
     source: 'fit',
     date,
+    // F06b: stabile Importreferenz (FIT-Session-Startzeit), Original-
+    // Zeitstempel unkonvertiert in startIso (Zeitzone erhalten).
+    activityId: session.start_time || null,
+    startIso: session.start_time || null,
     distanceKm: distanceKm != null ? round2(distanceKm) : null,
     durationMin,
     avgSpeedKmh,

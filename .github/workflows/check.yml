@@ -53,9 +53,9 @@ jobs:
           git submodule sync
           git submodule update --init
 
-      - name: fitness-app auf den geprüften Commit setzen
+      - name: apps/fitness auf den geprüften Commit setzen
         run: |
-          cd fitness-app
+          cd apps/fitness
           SHA="${{ github.event.pull_request.head.sha || github.sha }}"
           git fetch origin "$SHA"
           git checkout "$SHA"
@@ -71,17 +71,17 @@ jobs:
       - name: Geschwister skills/6pack/plan auf master
         run: |
           set -euo pipefail
-          for app in plan-app; do
+          for app in apps/plan; do
             git -C "$app" fetch -q origin master
             git -C "$app" checkout -q --detach FETCH_HEAD
             echo "$app @ master $(git -C "$app" rev-parse --short HEAD)"
           done
 
-      # KB-SOT ist nimmsel23/fitness (in coach-dev nur als Submodul fitness/catalog/kb).
+      # KB-SOT ist Vital-OS/fitness (in coach-dev nur als Submodul fitness/catalog/kb).
       - name: Checkout fitness KB (SOT)
         uses: actions/checkout@v7
         with:
-          repository: nimmsel23/fitness
+          repository: Vital-OS/fitness
           ref: main
           path: fitness-kb
           submodules: recursive
@@ -89,9 +89,9 @@ jobs:
       - name: KB einhängen
         run: |
           set -euo pipefail
-          mkdir -p fitness-app/fitness/catalog
-          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" fitness-app/fitness/catalog/kb
-          test -d fitness-app/fitness/catalog/kb/exercises/6pack
+          mkdir -p apps/fitness/fitness/catalog
+          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" apps/fitness/fitness/catalog/kb
+          test -d apps/fitness/fitness/catalog/kb/exercises/6pack
           echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
 
       - uses: pnpm/action-setup@v6
@@ -104,38 +104,38 @@ jobs:
           cache: pnpm
 
       # nicht --frozen-lockfile: Lockfile kommt vom Meta-Repo, die package.json
-      # von fitness-app weicht gewollt ab (siehe Kommentar in preview-dev.yml)
+      # von apps/fitness weicht gewollt ab (siehe Kommentar in preview-dev.yml)
       - name: Install (Workspaces)
         run: pnpm install --no-frozen-lockfile
 
-      - name: Install consolidated training dependencies
-        working-directory: fitness-app/training/6pack
+      - name: Install Plan-owned training dependencies
+        working-directory: apps/plan/training/6pack
         run: pnpm install --ignore-scripts --no-frozen-lockfile
 
-      - name: Shared 6Pack and Skills regressions
-        working-directory: fitness-app
+      - name: Shared 6Pack and Skills regressions (via apps/plan)
+        working-directory: apps/fitness
         run: pnpm run test:core-apps
 
       - name: Lint
-        run: pnpm --filter ./fitness-app run lint
+        run: pnpm --filter ./apps/fitness run lint
 
       # Unit-Tests in src/ (node --test). Läuft nach dem KB-Einhängen, weil
       # exampleEntries/nonExercises-Tests KB-YML-Daten lesen.
       - name: Unit tests
-        run: pnpm --filter ./fitness-app test
+        run: pnpm --filter ./apps/fitness test
 
       - name: Shared Core Skills source resolution
-        run: node --test fitness-app/scripts/miniapp-source.test.mjs
+        run: node --test apps/fitness/scripts/miniapp-source.test.mjs
 
       - name: Tooling (Biome format scripts/)
-        run: pnpm --filter ./fitness-app run tooling:biome
+        run: pnpm --filter ./apps/fitness run tooling:biome
 
       - name: Tooling (knip report)
         continue-on-error: true
-        run: pnpm --filter ./fitness-app run tooling:knip
+        run: pnpm --filter ./apps/fitness run tooling:knip
 
       - name: Firebase config bereitstellen (gitignored, Platzhalter genügt zum Bauen)
-        run: cp firebase.config.js fitness-app/firebase.config.js
+        run: cp firebase.config.js apps/fitness/firebase.config.js
 
       # KB-Daten (generierte Dateien + Stempel). Der Stempel prüft den Inhalt der Eingaben,
       # ein veralteter Cache führt also nur zu einem Neubau, nie zu falschen Daten.
@@ -143,16 +143,16 @@ jobs:
         uses: actions/cache@v6
         with:
           path: |
-            fitness-app/.cache/kb-data
-            fitness-app/src/lib/db/firestore/*.generated.js
-            fitness-app/src/lib/db/shared/nonExercises.generated.js
-            fitness-app/src/lib/coachNotesData.generated.js
-            fitness-app/src/views/SixPack/sixpackData.generated.js
+            apps/fitness/.cache/kb-data
+            apps/fitness/src/lib/db/firestore/*.generated.js
+            apps/fitness/src/lib/db/shared/nonExercises.generated.js
+            apps/fitness/src/lib/coachNotesData.generated.js
+            apps/fitness/src/views/SixPack/sixpackData.generated.js
           key: kb-data-${{ runner.os }}-${{ hashFiles('fitness-kb/**') }}
           restore-keys: kb-data-${{ runner.os }}-
 
       - name: Build Fitness
-        run: pnpm --filter ./fitness-app run build:firebase
+        run: pnpm --filter ./apps/fitness run build:firebase
         env:
-          # plan-app-Pin im Meta kann hinter fitness-dev liegen (alte bulk-Skripte).
+          # apps/plan-Pin im Meta kann hinter fitness-dev liegen (alte bulk-Skripte).
           KB_DATA_SKIP_PLAN: "1"

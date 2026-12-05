@@ -1,4 +1,5 @@
 import { muscleToGroupIds } from './muscle.js';
+import { isWorkSet } from './setTypes.js';
 
 // VitalOS bewertet NICHT das Volumen einer Session, sondern die Erholung
 // zwischen den Sessions (One Set to Failure, Owner 2026-11-14).
@@ -33,9 +34,13 @@ function setRows(exercise) {
 export function countLoggedSets(exercise) {
   const rows = setRows(exercise);
   if (rows) {
-    const worked = rows.filter((set) => hasLoad(set) && !/warm.?up/i.test(String(set.setType || '')));
-    const normal = worked.filter((set) => !/drop/i.test(String(set.setType || ''))).length;
-    return normal || (worked.length ? 1 : 0);
+    // F01a: isWorkSet zentralisiert die Satztyp-Regel — warmup/drop zählen nicht,
+    // failure ist ein vollwertiger Arbeitssatz (One-Set-to-Failure bleibt).
+    // Fallback wie bisher: ein Block aus nur Dropsätzen (kein normal/failure
+    // davor) zählt als EIN Satz.
+    const loaded = rows.filter((set) => hasLoad(set) && !/warm.?up/i.test(String(set.setType || '')));
+    const worked = loaded.filter((set) => isWorkSet(set)).length;
+    return worked || (loaded.length ? 1 : 0);
   }
   // Altformat: eine Vorgabezeile sets/reps/weight.
   if (!positiveNumber(exercise?.reps) && !positiveNumber(exercise?.weight)) return 0;

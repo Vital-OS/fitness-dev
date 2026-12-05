@@ -13,6 +13,7 @@ Konfigurationsansicht für Appearance, Training-Präferenzen, SW-Updates, Firest
 | `UpdateSection.jsx` | App-Version Anzeige, SW-Update-Prüfung ("Auf Update prüfen") & Reload-Button | 45 |
 | `AdvancedSection.jsx` | Swipe-Navigation, Dashboard-Highlighter-Modus, Firestore-Status-Badge | 73 |
 | `LocalDevSection.jsx` | Firestore-Sync-Button, Node-API/wger/Storage-Diagnose — nur sichtbar wenn `isLocalMode()` | 64 |
+| `PrivacySection.jsx` | Anonymer Analytics-Hinweis (PostHog EU, cookieless) — rendert nur wenn `VITE_POSTHOG_KEY` gesetzt (#183) | 36 |
 
 ## Datenfluss
 
@@ -59,6 +60,7 @@ Konfigurationsansicht für Appearance, Training-Präferenzen, SW-Updates, Firest
 - **AdvancedSection nur wenn `showAdvanced`**: die ganze Section + ihre Felder sind hinter dem Toggle in TrainingSection versteckt
 - **Firestore-Status in beiden Sections**: `firestoreStatus` wird sowohl in `LocalDevSection` (mit Sync-Button) als auch in `AdvancedSection` (nur Badge) gezeigt — dieselbe Prop, unterschiedliche Darstellung
 - **`alive`-Flag in useEffect**: verhindert State-Update nach Unmount beim parallelen Fetch von health/wger/firestoreStatus
+- **PrivacySection nur mit Key** (#183): `analyticsConfig.enabled` (aus `VITE_POSTHOG_KEY`) entscheidet Rendering — ohne Key wird kein Tool benannt, das nicht lädt. Sie dokumentiert: cookieless, anonym, EU-Cloud, kein Klientenbezug; Details in `docs/ANALYTICS.md`
 
 ## Auffälligkeiten
 

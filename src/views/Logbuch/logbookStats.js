@@ -20,7 +20,7 @@ import { sessionHasLoggedWorkout } from '../../lib/sessionGate.js';
 export const DORMANT_DAYS = 42;      // so lange keine Einheit = "schläft"
 export const NEAR_PEAK_GAP = 0.10;   // bis 10 % unter dem Gipfel = "nah"
 const PEAK_EPS = 0.01;               // ≤ 1 % unter dem Gipfel gilt als am Gipfel
-const RECORD_MIN_GAIN = 0.005;       // Rekord erst ab +0,5 % (sonst Rauschen)
+export const RECORD_MIN_GAIN = 0.005; // Rekord erst ab +0,5 % (sonst Rauschen) — auch von workoutSummary.js (F04) genutzt
 const REP_CAP_FOR_E1RM = 20;         // Epley taugt nur für kleine Wdh.-Zahlen
 
 // ── Datum ──────────────────────────────────────────────────────────────────
@@ -153,13 +153,19 @@ function makeEntry(date, block, sets) {
   }
   const heaviest = weighted.reduce((m, s) => (s.weight > (m?.weight ?? -1) ? s : m), null);
   const maxReps = valid.reduce((m, s) => Math.max(m, s.reps > 0 ? s.reps : 0), 0);
+  // F03: Satz mit den meisten Wiederholungen — inkl. dessen Gewicht, damit
+  // die beste Wdh.-Zahl nie mit einer fremden Last vermischt dargestellt
+  // wird (Körpergewicht-Übung: weight 0/leer bleibt ehrlich "ohne Zusatzlast").
+  const topRepsSet = valid.reduce((m, s) => (s.reps > (m?.reps ?? 0) ? s : m), null);
   const volume = valid.reduce((a, s) => a + (s.weight > 0 && s.reps > 0 ? s.weight * s.reps : 0), 0);
   const totalReps = valid.reduce((a, s) => a + (s.reps > 0 ? s.reps : 0), 0);
   return {
     date, block, sets: valid, setCount: valid.length,
     top, // bester gewichteter Satz (null bei reinem Körpergewicht)
     heaviest: heaviest ? { weight: heaviest.weight, reps: heaviest.reps > 0 ? heaviest.reps : null } : null,
-    maxReps, volume, totalReps,
+    maxReps,
+    topReps: topRepsSet ? { reps: topRepsSet.reps, weight: topRepsSet.weight > 0 ? topRepsSet.weight : null } : null,
+    volume, totalReps,
     score: null, // erst nach Modus-Bestimmung gesetzt
   };
 }
@@ -193,6 +199,10 @@ function finishExercise(acc, today) {
   const lastScored = scored[scored.length - 1] || null;
   const peak = scored.reduce((m, e) => (!m || e.score > m.score + 1e-9 ? e : m), null);
   const heaviest = entries.reduce((m, e) => (e.heaviest && (!m || e.heaviest.weight > m.heaviest.weight) ? e : m), null);
+  // F03: beste Wiederholungszahl aller Zeiten — Entry mit dem stärksten
+  // topReps-Satz (inkl. Datum und dem Gewicht genau dieses Satzes, damit
+  // die Anzeige Körpergewicht und Zusatzlast nicht vermischt).
+  const bestRepsEntry = entries.reduce((m, e) => (e.topReps && (!m || e.topReps.reps > m.topReps.reps) ? e : m), null);
   const gap = peak && lastScored ? Math.max(0, 1 - lastScored.score / peak.score) : null;
   const prevScored = scored.length > 1 ? scored[scored.length - 2] : null;
   const daysSince = daysBetween(last.date, today);
@@ -214,6 +224,13 @@ function finishExercise(acc, today) {
     mode, entries, scored, records, mainBlock,
     count: entries.length,
     first: entries[0], last, lastScored, peak, heaviest, gap, status,
+    // F03: Metrikwahl pro Übung — heaviest (bestes Gewicht), peak.score
+    // (e1RM-Schätzung, nur aus gewichteten Sätzen), bestReps (beste Wdh.,
+    // mit dem Gewicht genau dieses Satzes; null bei Übung ohne gültige Sätze).
+    // Haltedauer/Skillstufe fehlen bewusst: Sessions führen keine Zeitfelder,
+    // erfundene Metriken gibt es nicht. Volumenlast bleibt Kennzahl, wird
+    // aber nirgends als Recovery-Score benutzt (muscleWeekly zählt Belastungen).
+    bestReps: bestRepsEntry ? { date: bestRepsEntry.date, ...bestRepsEntry.topReps } : null,
     dormant: daysSince >= DORMANT_DAYS, daysSince,
     trend: lastScored && prevScored ? lastScored.score / prevScored.score - 1 : null,
     totalVolume: entries.reduce((a, e) => a + e.volume, 0),

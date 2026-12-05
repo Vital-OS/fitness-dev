@@ -16,7 +16,7 @@ function firstExisting(root, siblings) {
 }
 
 export function miniAppSubmodulePlugin(root = __dirname) {
-  const planRoot = firstExisting(root, ['plan-app', 'plan-dev'])
+  const planRoot = firstExisting(root, ['plan', 'plan-app', 'plan-dev'])
   const sixpackRoot = resolveTrainingSixpack(root)
   const skillsRoot = sixpackRoot ? resolve(sixpackRoot, 'skills') : null
 
@@ -29,6 +29,7 @@ export function miniAppSubmodulePlugin(root = __dirname) {
       local: resolve(root, 'src/views/SixPack'),
       source: sixpackRoot,
     },
+    sixpackRoot && { local: resolve(root, 'training/6pack'), source: sixpackRoot },
     skillsRoot && {
       local: resolve(root, 'src/views/Skills'),
       source: skillsRoot,

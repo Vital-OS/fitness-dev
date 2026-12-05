@@ -93,7 +93,8 @@ export function useExerciseList({ scheduleAutoSave, showToast, saveRef, setDirty
       return prev.map((e, idx) => {
         if (idx !== existingIdx) return e;
         const last = e.setsArray[e.setsArray.length - 1] || {};
-        return { ...e, setsArray: [...e.setsArray, { reps: last.reps || '', weight: last.weight || '' }] };
+        // F01a: neuer Satz startet als Arbeitssatz (setType normal), RIR leer = unbekannt
+        return { ...e, setsArray: [...e.setsArray, { reps: last.reps || '', weight: last.weight || '', setType: 'normal', rir: '' }] };
       });
     });
     if (!merged && normalized.source !== 'expert') queueForEnrichment({ ...normalized, id, name: displayName });
@@ -211,7 +212,8 @@ export function useExerciseList({ scheduleAutoSave, showToast, saveRef, setDirty
     setExercises(prev => prev.map((ex, idx) => {
       if (idx !== i) return ex;
       const last = ex.setsArray[ex.setsArray.length - 1] || {};
-      return { ...ex, setsArray: [...ex.setsArray, { reps: last.reps || '', weight: last.weight || '' }] };
+      // F01a: neuer Satz startet als Arbeitssatz, RIR leer = unbekannt
+      return { ...ex, setsArray: [...ex.setsArray, { reps: last.reps || '', weight: last.weight || '', setType: 'normal', rir: '' }] };
     }));
     scheduleAutoSave();
   }

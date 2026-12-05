@@ -1,17 +1,19 @@
 # Plan-Quelle und Coach-Einbindung
 
-Stand: 2026-11-10.
+Stand: 2026-12-02.
 
-- `~/plan-dev` besitzt Trainingsplan-/Programmeditor und Planlogik. Änderungen
+- `~/plan-dev` besitzt Trainingsplan-/Programmeditor, Planlogik **und** die
+  Produkt-Training-Apps unter `training/6pack/` (6Pack + Skills). Änderungen
   daran werden dort implementiert; Fitness pflegt keinen zweiten Editor und
-  keine eingecheckte Kopie unter `src/views/Plan`.
-- Coach nutzt diesen Code über sein gepinntes Submodul `modules/plan`. Dort
-  werden geprüfte Plan-Commits bewusst übernommen; Rollen und Klientenwahl
-  bleiben Coach-Aufgaben.
+  keine eingecheckte Training-/Plan-Kopie unter `src/views/`.
+- Coach nutzt diesen Code über sein gepinntes Submodul `modules/plan` (inkl.
+  `training/` nach Pin-Bump). Dort werden geprüfte Plan-Commits bewusst
+  übernommen; Rollen und Klientenwahl bleiben Coach-Aufgaben. UI-Embedding von
+  6Pack/Skills in Coach ist ein eigener Folgeschritt.
 - Fitness ist ein separater Verbraucher. `vite-miniapp-submodules.mjs` sucht
-  benachbarte `plan-app`-/`plan-dev`-Checkouts (daneben analog 6Pack/Skills)
-  und mappt `src/views/Plan/…` sowie `@vos-plan/…` dorthin. Es gibt keinen
-  verschachtelten Fallback-Pfad und in diesem Checkout weder Plan-Gitlink
+  benachbarte `plan-app`-/`plan-dev`-Checkouts, mappt `src/views/Plan/…` sowie
+  `@vos-plan/…` und löst 6Pack/Skills über `plan-*/training/6pack` auf. Es gibt
+  keinen verschachtelten Fallback-Pfad und in diesem Checkout weder Plan-Gitlink
   noch `.gitmodules`. Fehlt der Nachbar (schlanke CI), wird die Mini-App
   übersprungen; Fitness-Live-Deploy klont die Nachbarn.
 - Ein Coach-Pointer-Bump aktualisiert Fitness, die eigenständige Plan-Website

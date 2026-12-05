@@ -25,6 +25,8 @@
 import { saveSession, deleteSession, exportFitnessData } from '@db';
 import { buildSessionCoachSheet } from '../../lib/exerciseInsights.js';
 import { clearSessionRuntimeDraft } from '../../lib/sessionRuntimeStore.js';
+import { track } from '../../lib/analytics/posthog.js';
+import { EVENTS } from '../../lib/analytics/events.js';
 
 export function useSessionExport({
   date, block, exercises, effort, location, duration, notes,
@@ -34,11 +36,13 @@ export function useSessionExport({
   async function exportObsidian() {
     try {
       const result = await exportFitnessData({ kind: 'session', session: { date, block, exercises, effort, location, duration, notes }, force: true });
+      track(EVENTS.session_exported, { kind: 'obsidian' });
       showToast(result?.path ? `Export: ${result.path}` : 'Exportiert');
     } catch { showToast('Export fehlgeschlagen'); }
   }
 
   function handleDownload() {
+    track(EVENTS.session_exported, { kind: 'markdown' });
     const md = buildSessionCoachSheet({ date, block, exercises, effort, location, duration, notes });
     const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
     const url = URL.createObjectURL(blob);

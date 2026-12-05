@@ -1,5 +1,32 @@
 const STORAGE_KEY = 'fitness-session-runtime-v1';
 
+// F07: Drafts sind strikt pro Nutzer getrennt. Ohne Scope läge ein Draft von
+// User A nach dem Logout/Wechsel für User B sichtbar im selben localStorage-Key.
+let scopeUid = null;
+
+export function setSessionRuntimeScope(uid) {
+  scopeUid = uid ? String(uid) : null;
+}
+
+export function getSessionRuntimeScope() {
+  return scopeUid;
+}
+
+function storageKey() {
+  return scopeUid ? `${STORAGE_KEY}::${scopeUid}` : STORAGE_KEY;
+}
+
+/** Löscht ALLE Runtime-Drafts (alle Nutzer-Scopes) — z.B. "lokale Daten löschen" in Settings. */
+export function clearAllSessionRuntimeDrafts() {
+  if (typeof window === 'undefined' || !window.localStorage) return;
+  try {
+    const ls = window.localStorage;
+    const keys = Array.from({ length: ls.length }, (_, i) => ls.key(i))
+      .filter((k) => k === STORAGE_KEY || k.startsWith(`${STORAGE_KEY}::`));
+    for (const k of keys) ls.removeItem(k);
+  } catch {}
+}
+
 function normalizeSessionId(sessionId) {
   return sessionId == null ? null : String(sessionId);
 }
@@ -12,7 +39,7 @@ function buildKey(date, sessionId = null) {
 function readStore() {
   if (typeof window === 'undefined' || !window.localStorage) return {};
   try {
-    return JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '{}') || {};
+    return JSON.parse(window.localStorage.getItem(storageKey()) || '{}') || {};
   } catch {
     return {};
   }
@@ -21,7 +48,7 @@ function readStore() {
 function writeStore(store) {
   if (typeof window === 'undefined' || !window.localStorage) return;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    window.localStorage.setItem(storageKey(), JSON.stringify(store));
   } catch {}
 }
 

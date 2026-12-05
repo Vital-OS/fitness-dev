@@ -51,3 +51,12 @@
 - [ ] Publish the scoped PWA/host corrections through the existing PR/check release flow; then repeat live installation, account round-trip and real push checks.
 
 - [ ] Dev-Dashboard-Auftrag 2026-12-04: Fitness-Views aus `src` als belegte Funktionsinventur sichtbar machen; mit Plan- und Engine-Owner abstimmen, Secret-Weitergabe und Zustandsanzeige reparieren. Details und Abnahme: `TODO.md`, Abschnitt „Dev-Dashboard-Funktionsinventur je App“.
+## 2026-12-04 — Apps-Layout-Kompatibilität
+
+- Tailwind, Vite und KB-/6Pack-Resolver akzeptieren `apps/fitness` neben `apps/plan` ohne Suffix. Historische `*-app`-/`*-dev`-Checkouts bleiben kompatibel.
+- Regression: `node --test scripts/miniapp-source.test.mjs` (5/5). Bestandteil von PR #153; Meta-Layout in Vital-OS/vitalos, Branch `refactor/apps-layout`.
+
+## 2026-12-04 — Standalone-Build nach #153
+
+- Direkte `training/6pack`-Importe und Clip-Worker verwenden denselben Plan-Resolver. Eigener Standalone-Firebase-Build (Vite8) erfolgreich; 6 Resolver-Tests grün.
+- KB-Workflows auf die vom Owner übertragene KB `Vital-OS/fitness` umgestellt. Meta-Tracking: Vital-OS/vitalos#112.

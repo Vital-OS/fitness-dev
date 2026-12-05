@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 export function resolveTrainingSixpack(root) {
-  for (const name of ['plan-app', 'plan-dev']) {
+  for (const name of ['plan', 'plan-app', 'plan-dev']) {
     const underPlan = resolve(root, '..', name, 'training/6pack')
     if (existsSync(underPlan)) return underPlan
   }
