@@ -21,7 +21,7 @@ die App ist ein dünner Android-Rahmen, der die Live-Seite im Vollbild lädt.
 | `public/.well-known/assetlinks.json` | Digital Asset Links, verknüpft Seite und APK über den SHA-256 des Signaturschlüssels |
 | `firebase.json` (Target `client`) | `ignore` enthält `**/.*` nicht mehr, sonst würde `.well-known/` beim Deploy weggelassen |
 | `twa/android.keystore` | **ignorierter Symlink** auf den Schlüssel (siehe unten) |
-| `.gitignore` | ignoriert `twa/*.apk`, `*.aab`, den Keystore-Symlink und die von Bubblewrap erzeugten Android-Projektordner |
+| `.gitignore` | ignoriert Keystore-Symlink und die von Bubblewrap erzeugten Android-Projektordner; die signierte APK/AAB sind seit 2026-12-05 **bewusst im Repo** (Owner-Entscheid — sonst verlieren Checkout-Umzüge das Verteil-Artefakt, wie am 04.11. geschehen) |
 | `twa/README.md` | Kurzfassung dieser Anleitung |
 
 Die Package-ID `app.vitalos.fitnesscentre` ist eine eigene Wahl. Der Prod-Fork wurde nicht gelesen, eine Kollision ist daher nicht
@@ -108,7 +108,7 @@ Für einen Play-Store-Bundle (`.aab`) wäre `./gradlew bundleRelease` und `jarsi
 
 ## Offen
 - [x] JDK 17 installiert und `~/.bubblewrap/config.json` gefüllt.
-- [x] `assetlinks.json` live, APK gebaut und signiert, Fingerabdruck stimmt überein.
+- [x] `assetlinks.json` live, APK gebaut und signiert, Fingerabdruck stimmt überein. Signierte APK liegt im Repo (`twa/app-release-signed.apk`, Owner-Entscheid 2026-12-05).
 - [ ] Auf einem Gerät installieren und prüfen: Vollbild ohne Browser-Leiste, Login, Push-Benachrichtigungen. Kein Gerät per adb hier — erster Realtest läuft über Klienten-Handy (Matthias, Android, 2026-12-05 angefragt).
 - [ ] Package-ID gegen den Prod-Fork abgleichen.
 - [ ] Schlüssel-Backup anlegen (`~/.android/fitness-aos-twa.jks` und `~/.env/fitness-twa.env`).
