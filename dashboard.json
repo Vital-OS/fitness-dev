@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T01:00:18+00:00",
+  "generated_at": "2026-12-05T01:26:54+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-05T00:59:56Z",
+   "pushed_at": "2026-12-05T01:26:31Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "ca83cf9f 2026-12-05T00:59:53Z"
+   "master_head": "7d5cfd6f 2026-12-05T02:26:29+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "ca83cf9f465eba01b408cff6fa62eae3f67df3ab"
+   "sha": "7d5cfd6fb73036cd67535f914f12d7ddbc620ffe"
   },
   "commits": [
+   {
+    "sha": "7d5cfd6f",
+    "date": "2026-12-05T02:26:29+01:00",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "fix(search): F10 — Übungsvarianten unterscheidbar, Quellen ehrlich erklärt (#181)"
+   },
    {
     "sha": "ca83cf9f",
     "date": "2026-12-05T00:59:53Z",
@@ -138,12 +144,6 @@
     "date": "2026-12-01T14:39:09+01:00",
     "author": "Alpha",
     "subject": "fix(ci): format training helpers and keep secretless PR checks build-only"
-   },
-   {
-    "sha": "028d51a2",
-    "date": "2026-12-01T14:24:17+01:00",
-    "author": "Alpha",
-    "subject": "refactor(training): build and deploy 6Pack and Skills from Fitness source"
    }
   ],
   "activity": [
@@ -229,10 +229,70 @@
    },
    {
     "day": "2026-12-05",
-    "n": 6
+    "n": 7
    }
   ],
   "workflows": [
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-05T01:26:32Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47461362167",
+    "sha": "7d5cfd6"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T01:26:32Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47461362162",
+    "sha": "7d5cfd6"
+   },
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T01:26:32Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47461362105",
+    "sha": "7d5cfd6"
+   },
+   {
+    "name": "Preview (Fitness dev)",
+    "branch": "vibe/f10-uebungssuche",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T01:20:38Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47460706512",
+    "sha": "4075b42"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "vibe/f10-uebungssuche",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T01:20:38Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47460706396",
+    "sha": "4075b42"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/f10-uebungssuche",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-05T01:20:37Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47460705062",
+    "sha": "4075b42"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "vibe/f09-mobile-focus",
@@ -242,36 +302,6 @@
     "created_at": "2026-12-05T01:00:00Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47458357753",
     "sha": "9ca4916"
-   },
-   {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-05T00:59:57Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47458352616",
-    "sha": "ca83cf9"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-05T00:59:57Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47458352604",
-    "sha": "ca83cf9"
-   },
-   {
-    "name": "Live Deploy (Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-05T00:59:57Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47458352587",
-    "sha": "ca83cf9"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -512,16 +542,6 @@
     "created_at": "2026-12-04T21:46:13Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47431816537",
     "sha": "f513703"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T21:37:49Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47430475722",
-    "sha": "2faaa6f"
    }
   ],
   "issues": [
@@ -538,7 +558,7 @@
     "number": 171,
     "title": "F10 – Übungssuche: Varianten eindeutig finden und fehlende Quellen erklären",
     "created_at": "2026-12-04T21:32:51Z",
-    "updated_at": "2026-12-04T21:34:07Z",
+    "updated_at": "2026-12-05T01:22:20Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/fitness-dev/issues/171",
     "author": "nimmsel23"
