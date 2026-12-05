@@ -167,3 +167,7 @@ Kein Zeit-Debounce mehr. `scheduleAutoSave()` setzt nur das `dirty`-Flag; gespei
 - `SetGridEditor.jsx`: Satztyp-Chip pro Zeile (Klick zyklisch normal → warmup → drop → failure, Farben in SET_TYPE_STYLE), RIR-Spalte rechts vom kg-Feld; Enter-Navigation reps → kg → RIR → nächste Zeile
 - Kanonische Satztyp-Logik zentral in `src/lib/db/shared/setTypes.js` (`SET_TYPES`, `nextSetType`, `isWorkSet`, `normalizeRir`); `muscleSetVolume.js` zählt über `isWorkSet` (failure = voller Arbeitssatz, warmup/drop nicht, reiner Drop-Block = 1)
 - `normalizeGhostSet` (local + firestore) persistiert `rir` (0 gültig, null = unbekannt)
+
+## F01b (2026-12-04) — ehrliche Vorwert-Zusammenfassung (#159)
+- `utils.js`: `formatPrevSummary(prev)` — gleiche Sätze als NxM, variable als Liste (10@60, 8@65, 6@70), Warmups separat ("+n Warmup"), bw bei fehlendem Gewicht, Legacy als NxM
+- `ExerciseHistoryCollapse.jsx`: eingeklappt nutzt formatPrevSummary; aufgeklappt mit RIR + Satztyp pro Satz; Datum der Quell-Session bleibt sichtbar ("Zuletzt · <date>")

@@ -6,7 +6,7 @@
  */
 
 import { TrendingUp, TrendingDown, ChevronDown, History, CornerDownLeft, ArrowUp } from 'lucide-react';
-import { PROGRESSION_KG } from './utils.js';
+import { PROGRESSION_KG, formatPrevSummary } from './utils.js';
 
 const chipStyle = {
   background: 'rgba(var(--accent-rgb,200,255,0),0.06)',
@@ -48,9 +48,7 @@ export default function ExerciseHistoryCollapse({
               className="text-[11px] font-mono font-bold"
               style={{ color: 'var(--dim)', opacity: 0.8 }}
             >
-              {prev.setsArray
-                ? `${prev.setsArray.length}×${prev.setsArray[0]?.reps}${prev.setsArray[0]?.weight ? ` @ ${prev.setsArray[0].weight}kg` : ''}`
-                : `${prev.sets}×${prev.reps}${prev.weight ? ` @ ${prev.weight}kg` : ''}`}
+              {formatPrevSummary(prev)}
             </div>
           </div>
         </div>
@@ -110,6 +108,8 @@ export default function ExerciseHistoryCollapse({
                 style={{ color: 'var(--dim)', opacity: 0.7 }}
               >
                 {s.reps} reps{s.weight ? ` @ ${s.weight}kg` : ''}
+                {s.rir != null && s.rir !== '' ? ` · RIR ${s.rir}` : ''}
+                {['warmup', 'drop', 'failure'].includes(String(s.setType || '')) ? ` · ${s.setType}` : ''}
               </span>
             </div>
           )) : (
