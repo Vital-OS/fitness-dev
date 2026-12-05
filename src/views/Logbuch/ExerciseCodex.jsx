@@ -60,6 +60,24 @@ function Dossier({ ex, today, onOpenSession, onInspectExercise }) {
           value={ex.heaviest ? `${fmtNum(ex.heaviest.heaviest.weight)} kg${ex.heaviest.heaviest.reps ? ` × ${ex.heaviest.heaviest.reps}` : ''}` : '–'}
           sub={ex.heaviest ? fmtDate(ex.heaviest.date) : null}
         />
+        {/* F03: e1RM ist eine Schätzung (Epley) — nur aus gewichteten
+            Sätzen, nie mit Körpergewicht-Übungen vermischt. */}
+        {ex.mode === 'load' && ex.peak && (
+          <Stat
+            label="e1RM ≈"
+            value={fmtScore(ex.peak.score, ex.mode)}
+            sub={ex.peak ? fmtDate(ex.peak.date) : null}
+          />
+        )}
+        {/* F03: beste Wiederholungszahl — Untertitel nennt das Gewicht
+            genau dieses Satzes ("ohne Zusatzlast" bei Körpergewicht). */}
+        {ex.bestReps && (
+          <Stat
+            label="Beste Wdh."
+            value={`${ex.bestReps.reps}`}
+            sub={`${fmtDate(ex.bestReps.date)} · ${ex.bestReps.weight ? `mit ${fmtNum(ex.bestReps.weight)} kg` : 'ohne Zusatzlast'}`}
+          />
+        )}
         <Stat label="Gesamtvolumen" value={ex.totalVolume ? `${fmtNum(ex.totalVolume / 1000, 2)} t` : '–'} sub={`${ex.records.filter((r) => r.kind === 'rekord').length} Rekorde`} accent={color} />
       </div>
 
