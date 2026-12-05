@@ -59,6 +59,8 @@ export default defineConfig(({ mode }) => {
     ],
     resolve: {
       preserveSymlinks: true,
+      // Shared Fitness stores and the Learn renderer must use one React dispatcher.
+      dedupe: ['react', 'react-dom', 'react/jsx-runtime', 'firebase'],
       alias: {
         '@learn': resolve(FITNESS_SRC),
         '@src':                resolve(__dirname, './src'),

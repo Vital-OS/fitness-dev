@@ -46,6 +46,11 @@
 
 - [ ] Wiederhergestellte Logbuch-Verwaltung angemeldet und mobil abnehmen: Haupt-/Zusatz-ID, vollständige Datumsverschiebung, belegtes Ziel, fehlende Quelle, Netzwerkfehler und Aggregate. Isoliertes Fixture ist bestanden; keine echte Session als Test gelöscht. Details: src/views/Logbuch/ARCHITECTURE.md und ~/vitalos/docs/ARBEITSSTAND-2026-11-28.md.
 
+## 2026-12-04 — PWA audit release
+
+- [ ] Publish the scoped PWA/host corrections through the existing PR/check release flow; then repeat live installation, account round-trip and real push checks.
+
+- [ ] Dev-Dashboard-Auftrag 2026-12-04: Fitness-Views aus `src` als belegte Funktionsinventur sichtbar machen; mit Plan- und Engine-Owner abstimmen, Secret-Weitergabe und Zustandsanzeige reparieren. Details und Abnahme: `TODO.md`, Abschnitt „Dev-Dashboard-Funktionsinventur je App“.
 ## 2026-12-04 — Apps-Layout-Kompatibilität
 
 - Tailwind, Vite und KB-/6Pack-Resolver akzeptieren `apps/fitness` neben `apps/plan` ohne Suffix. Historische `*-app`-/`*-dev`-Checkouts bleiben kompatibel.

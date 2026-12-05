@@ -9,6 +9,7 @@
       "sw": {
         "extra": "importScripts('./video-offline-sw.js');",
         "prefix": "fitness-",
+        "navPassthrough": ["/6pack", "/sixpack", "/skills", "/core", "/coreskills", "/learn"],
         "shell": [
           "./",
           "./index.html",
@@ -70,6 +71,7 @@
       "sw": {
         "extra": "importScripts('./video-offline-sw.js');",
         "prefix": "fitness-",
+        "navPassthrough": ["/6pack", "/sixpack", "/skills", "/core", "/coreskills", "/learn"],
         "shell": [
           "./",
           "./index.html",
