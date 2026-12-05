@@ -42,3 +42,12 @@ Badge nur, wenn Sessions geladen sind (leeres Logbuch → keine Angabe).
 - Bewusst NICHT ergänzt: Haltedauer/Skillstufe-Metriken — Sessions führen keine Zeitfelder, also werden keine erfunden. Volumenlast bleibt Kennzahl, wird nirgends als Recovery-Score benutzt (muscleWeekly zählt Belastungen, unverändert).
 - Bestehende Regeln bewahrt: Warmups raus, Drops mit `drop:true`, failure = Arbeitssatz, Gipfel/Chronik/Records unverändert, mehrere Docs am selben Tag = ein Entry.
 - Tests (5 neue in `logbookStats.test.mjs`): gemischte Satztypen, Körpergewicht ohne erfundene Last, fehlendes Gewicht (Volumen nur aus gewichteten Sätzen), Digest-Identität inkl. topReps/bestReps, mehrere Sessions am selben Tag.
+
+## #186 (2026-12-05) — Coaching-Logging: Übungen ohne Sätze als Bürger erster Klasse
+
+- Produktentscheid (Owner, aus Coaching-Praxis): Reale Einheiten haben oft keine zählbaren Sets/Reps (40 min Kreuzheben-Varianten 80–120 kg, T-Bar, Rudern). Die gespeicherte Übungs-Row ist das Log — Hevy-Style Set-Zwang ist bewusst abgelehnt.
+- `logbookStats.js`: `makeEntry` liefert für Übungen ohne gültige Sätze jetzt einen `noValues`-Entry (setCount 0, kein top/heaviest/score, kein Rekord) statt `null` — die Übung verschwindet nicht mehr aus Logbuch/Muskel-Load/F04. `muscleWeekly` zählt sie wie gehabt als eine Belastung je Hauptmuskel (der `|| 1`-Fall greift jetzt tatsächlich). `fmtTop` zeigt „keine Werte erfasst".
+- `loadRange` („80–120 kg") je Übung: Anzeige-Only, fließt in keinen Score/Volumen; `LOGBOOK_DIGEST_SCHEMA` → 4 (Digest führt `loadRange` fort, Roundtrip getestet).
+- `muscleSetVolume.js`: `isLoggedExercise` zählt identifizierte Rows (Name/ID) als Log — konsistent mit `sessionHasLoggedWorkout`, das Sessions mit Übungs-Rows ohnehin zählt. Nackte leere Objekte ohne Identität bleiben „nicht geloggt".
+- `ExerciseCodex.jsx`-Zeilen: noValues-Entry zeigt „keine Werte erfasst · <Lastbereich>" statt leerer Sätzliste.
+- Alt-Vertrag-Tests bewusst umgestellt („leere Planzeile zählt nicht" → zählt als Log): sie wachten über genau das Verhalten, das #186 per Owner-Entscheid abschafft.

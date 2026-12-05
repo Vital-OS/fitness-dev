@@ -49,7 +49,14 @@ export function countLoggedSets(exercise) {
 
 /** HIT-Einheiten haben kein Satz/Wdh-Tracking: `isHIT` oder `done` reicht als Belastung. */
 export function isLoggedExercise(exercise) {
-  return countLoggedSets(exercise) > 0 || exercise?.isHIT === true || exercise?.done === true;
+  // #186 Coaching-Logging: Eine gespeicherte Übungs-Row (Name/ID vorhanden)
+  // ist ein bewusstes „gemacht" — auch ohne erfassbare Sätze. Konsistent mit
+  // sessionHasLoggedWorkout, das Sessions mit Übungs-Rows ohnehin zählt.
+  const identified = !!(
+    exercise?.exercise_id || exercise?.id
+    || String(exercise?.name || exercise?.displayName || '').trim()
+  );
+  return identified || countLoggedSets(exercise) > 0 || exercise?.isHIT === true || exercise?.done === true;
 }
 
 /**

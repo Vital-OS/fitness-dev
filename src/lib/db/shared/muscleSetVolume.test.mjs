@@ -21,10 +21,15 @@ test('countLoggedSets: Altformat sets/reps/weight, gedeckelt auf 20', () => {
   assert.equal(countLoggedSets({ sets: 3 }), 0);
 });
 
-test('isLoggedExercise: HIT ohne Satz-Tracking zählt, leere Planzeile nicht', () => {
+test('isLoggedExercise: HIT zählt; identifizierte Row ist ein Log (#186), nackte leere Zeile nicht', () => {
   assert.equal(isLoggedExercise({ isHIT: true, sets: '', reps: '' }), true);
   assert.equal(isLoggedExercise({ done: true }), true);
-  assert.equal(isLoggedExercise({ name: 'Plan', setsArray: [row('', '')] }), false);
+  // #186 Coaching-Logging: eine gespeicherte Übungs-Row (Name vorhanden) ist
+  // ein bewusstes „gemacht" — auch ohne erfassbare Sätze (wie sessionHasLoggedWorkout).
+  assert.equal(isLoggedExercise({ name: 'Plan', setsArray: [row('', '')] }), true);
+  // Ohne Identität UND ohne Werte bleibt es kein Log.
+  assert.equal(isLoggedExercise({ setsArray: [row('', '')] }), false);
+  assert.equal(isLoggedExercise({}), false);
 });
 
 test('Belastung: ein Satz = zwei Sätze = Satz mit Dropsätzen (kurzgeschlossen)', () => {
@@ -64,8 +69,13 @@ test('Übung ohne Muskeln wird als eine Belastung gesammelt, nicht nach Sätzen'
   assert.equal(unmapped.x1.hits, 2);
 });
 
-test('ohne geloggte Arbeit nichts gezählt', () => {
+test('nacktes leeres Objekt zählt nicht; identifizierte Row ohne Muskeln landet als eine Belastung', () => {
   const unmapped = {};
-  assert.equal(addExerciseMuscleLoad({}, { name: 'Leer', setsArray: [row('', '')] }, null, unmapped), 0);
+  // Ohne Name/ID und ohne Werte: kein Log, keine Belastung.
+  assert.equal(addExerciseMuscleLoad({}, { setsArray: [row('', '')] }, null, unmapped), 0);
   assert.deepEqual(unmapped, {});
+  // #186: benannte Row ohne Werte und ohne Muskelzuordnung = eine Belastung.
+  const unmapped2 = {};
+  assert.equal(addExerciseMuscleLoad({}, { name: 'Leer', setsArray: [row('', '')] }, null, unmapped2), 1);
+  assert.equal(unmapped2.Leer.hits, 1);
 });

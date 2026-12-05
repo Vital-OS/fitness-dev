@@ -89,6 +89,9 @@ export function buildWorkoutSummary({ session, date, sessionId = null, syncState
       volume: entry?.volume ?? 0,
       top: entry?.top ?? null,
       maxReps: entry?.maxReps ?? null,
+      // #186: grober Lastbereich („80–120") — Anzeige-Only, kein Score.
+      loadRange: entry?.loadRange ?? null,
+      noValues: entry?.noValues === true,
       record,
     };
   });

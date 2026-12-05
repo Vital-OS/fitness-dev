@@ -131,10 +131,17 @@ test('Fehlende Werte klar markiert: Dauer/RPE/Notiz null statt erfunden', () => 
   assert.equal(summary.notes, null);
   assert.equal(summary.location, null);
   assert.equal(summary.block, null);
-  // Übung ohne gültige Sätze (reps/weight leer) wird von der Aggregation
-  // weggelassen — Summary zeigt 0 Sätze statt erfundener Werte.
-  assert.deepEqual(summary.exercises, []);
+  // #186 Coaching-Logging: Übung ohne gültige Sätze bleibt sichtbar —
+  // mit „keine Werte erfasst" (noValues), ohne erfundene Werte.
+  assert.equal(summary.exercises.length, 1);
+  const noVal = summary.exercises[0];
+  assert.equal(noVal.setCount, 0);
+  assert.equal(noVal.noValues, true);
+  assert.equal(noVal.top, null);
+  assert.equal(noVal.loadRange, null);
+  assert.equal(noVal.record, null);
   assert.equal(summary.totalSets, 0);
+  assert.equal(summary.hasWorkout, true);
 });
 
 test('Dauer aus Session-Gate (Stoppuhr) gewinnt über manuelle Angabe', () => {
