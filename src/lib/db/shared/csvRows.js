@@ -55,6 +55,24 @@ export function sessionToCsvRows(date, session) {
       });
     }
   }
+  // Activity-only-Session (Cardio/Radtour, exercises leer): eine ehrliche
+  // Zeile statt Complete-Ausfall — Typ als Übung, Dauer/Distanz in der Notiz
+  // (reps/weight-Spalten bleiben frei, keine Spaltensemantik verbiegen).
+  if (rows.length === 0 && session?.activity?.type) {
+    const parts = [];
+    if (session.activity.duration) parts.push(`${session.activity.duration} min`);
+    if (session.activity.distanceKm) parts.push(`${session.activity.distanceKm} km`);
+    rows.push({
+      ...base,
+      exercise: session.activity.type,
+      set_index: 1,
+      set_type: "normal",
+      rir: "",
+      reps: "",
+      weight: "",
+      note: parts.join(" · "),
+    });
+  }
   return rows;
 }
 
