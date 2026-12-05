@@ -20,7 +20,7 @@ import { sessionHasLoggedWorkout } from '../../lib/sessionGate.js';
 export const DORMANT_DAYS = 42;      // so lange keine Einheit = "schläft"
 export const NEAR_PEAK_GAP = 0.10;   // bis 10 % unter dem Gipfel = "nah"
 const PEAK_EPS = 0.01;               // ≤ 1 % unter dem Gipfel gilt als am Gipfel
-const RECORD_MIN_GAIN = 0.005;       // Rekord erst ab +0,5 % (sonst Rauschen)
+export const RECORD_MIN_GAIN = 0.005; // Rekord erst ab +0,5 % (sonst Rauschen) — auch von workoutSummary.js (F04) genutzt
 const REP_CAP_FOR_E1RM = 20;         // Epley taugt nur für kleine Wdh.-Zahlen
 
 // ── Datum ──────────────────────────────────────────────────────────────────
