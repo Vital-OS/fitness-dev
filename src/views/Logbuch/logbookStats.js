@@ -70,7 +70,7 @@ function rawSets(ex) {
 }
 
 // ── Digest (Monats-Rollup in Firestore) ────────────────────────────────────
-export const LOGBOOK_DIGEST_SCHEMA = 3; // 3: Dropsätze tragen `drop: true`
+export const LOGBOOK_DIGEST_SCHEMA = 4; // 4: loadRange je Übung (#186); 3: Dropsätze tragen `drop: true`
 
 /**
  * Verdichtet ein Session-Doc auf genau die Felder, die buildLogbook liest
@@ -91,6 +91,7 @@ export function sessionToDigest(s) {
     if (name) out.name = name;
     if (Array.isArray(ex?.primaryMuscles) && ex.primaryMuscles.length) out.primaryMuscles = ex.primaryMuscles;
     out.setsArray = rawSets(ex);
+    if (ex?.loadRange) out.loadRange = String(ex.loadRange).trim();
     return out;
   });
   const digest = { date: s.date, exercises };
@@ -140,9 +141,22 @@ function mergeDocsByDate(sessions) {
   return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
 
-function makeEntry(date, block, sets) {
+function makeEntry(date, block, sets, meta = {}) {
   const valid = sets.filter(validSet);
-  if (!valid.length) return null;
+  // #186 Coaching-Logging: Eine gespeicherte Übungs-Row ist ein bewusstes
+  // „hab ich gemacht" — ohne gültige Sätze wird sie als Belastung geführt
+  // (noValues), statt die Übung aus Logbuch/Muskel-Load verschwinden zu
+  // lassen. Kein e1RM, kein Score, keine Volumen-Erfindung.
+  if (!valid.length) {
+    return {
+      date, block, sets: [], setCount: 0,
+      top: null, heaviest: null, maxReps: 0, topReps: null,
+      volume: 0, totalReps: 0,
+      noValues: true,
+      loadRange: String(meta.loadRange || '').trim() || null,
+      score: null,
+    };
+  }
   const weighted = valid.filter((s) => s.weight > 0);
   let top = null;
   for (const s of weighted) {
@@ -166,6 +180,8 @@ function makeEntry(date, block, sets) {
     maxReps,
     topReps: topRepsSet ? { reps: topRepsSet.reps, weight: topRepsSet.weight > 0 ? topRepsSet.weight : null } : null,
     volume, totalReps,
+    noValues: false,
+    loadRange: String(meta.loadRange || '').trim() || null,
     score: null, // erst nach Modus-Bestimmung gesetzt
   };
 }
@@ -253,13 +269,16 @@ export function buildLogbook(sessions, today) {
       const name = String(ex?.name || ex?.displayName || '').trim();
       if (!name && !ex?.exercise_id && !ex?.id) continue;
       const key = exerciseKey(ex);
-      const cur = perKey.get(key) || { ex, sets: [] };
+      const cur = perKey.get(key) || { ex, sets: [], loadRange: null };
       cur.sets.push(...rawSets(ex));
+      // #186: Lastbereich (z. B. „80–120") ist Anzeige-Only — erster
+      // gefüllter Wert mehrerer Rows desselben Tages gewinnt.
+      if (!cur.loadRange && ex?.loadRange) cur.loadRange = String(ex.loadRange).trim();
       perKey.set(key, cur);
     }
     const lifts = [];
-    for (const [key, { ex, sets }] of perKey) {
-      const entry = makeEntry(day.date, day.block, sets);
+    for (const [key, { ex, sets, loadRange }] of perKey) {
+      const entry = makeEntry(day.date, day.block, sets, { loadRange });
       if (!entry) continue;
       let a = acc.get(key);
       if (!a) {
@@ -388,6 +407,9 @@ export function fmtNum(v, digits = 1) {
 }
 export function fmtTop(entry, mode) {
   if (!entry) return '–';
+  // #186: geloggte Übung ohne erfasste Werte — ehrlich benennen statt
+  // „0 Wdh." oder Striche, die wie fehlende Daten wirken.
+  if (entry.noValues) return 'keine Werte erfasst';
   if (mode === 'reps') return `${entry.maxReps} Wdh.`;
   if (!entry.top) return '–';
   return entry.top.reps ? `${fmtNum(entry.top.weight)} kg × ${entry.top.reps}` : `${fmtNum(entry.top.weight)} kg`;

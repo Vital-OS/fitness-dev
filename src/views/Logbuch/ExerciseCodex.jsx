@@ -101,7 +101,11 @@ function Dossier({ ex, today, onOpenSession, onInspectExercise }) {
               >
                 <span className="text-[10px] font-bold font-mono" style={dim(0.7)}>{fmtDate(e.date)}</span>
                 <span className="text-[11px] font-mono font-bold truncate" style={{ color: 'var(--ink)' }}>
-                  {e.sets.map((s) => (s.weight > 0 ? `${fmtNum(s.weight)}×${s.reps || '?'}` : `${s.reps}`)).join(' · ')}
+                  {/* #186: geloggte Übung ohne Werte ehrlich benennen; Lastbereich
+                      („80–120") ist die grobe Last, kein Satz-Ersatz. */}
+                  {e.noValues
+                    ? `keine Werte erfasst${e.loadRange ? ` · ${e.loadRange}` : ''}`
+                    : e.sets.map((s) => (s.weight > 0 ? `${fmtNum(s.weight)}×${s.reps || '?'}` : `${s.reps}`)).join(' · ')}
                 </span>
                 <span className="flex items-center gap-1.5 justify-end text-[11px] font-black font-mono" style={{ color: isPeak ? color : 'var(--ink)' }}>
                   {e.score != null ? fmtScore(e.score, ex.mode) : '–'}

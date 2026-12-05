@@ -18,7 +18,7 @@
 import { adoptLastSets } from '../Plan/lib/sessionDraft.js';
 import { useState, useEffect, useMemo } from 'react';
 import { getProgressTrend } from '@db';
-import { Info } from 'lucide-react';
+import { Info, Dumbbell } from 'lucide-react';
 import {
   formatMuscleDetail, loadMuscleDetail, MUSCLE_DETAIL_KEY, splitMuscleEntries,
 } from '../../lib/kb/muscles.js';
@@ -254,22 +254,41 @@ export default function ExerciseCard({
         className="px-3 pb-3"
         style={{ borderTop: setsArr.length > 0 ? '1px solid var(--line)' : 'none', marginTop: setsArr.length > 0 ? 0 : undefined, paddingTop: setsArr.length > 0 ? '10px' : 0 }}
       >
-        <div className="relative">
-          <Info size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--dim)', opacity: 0.3 }} />
-          <input
-            type="text"
-            placeholder="Notiz…"
-            value={ex.note || ''}
-            onChange={e => updateEx(i, 'note', e.target.value)}
-            className="w-full pl-8 pr-3 py-2 text-[11px] font-medium rounded-lg outline-none transition-all"
-            style={{
-              background: 'transparent',
-              border: '1px solid transparent',
-              color: 'var(--dim)',
-            }}
-            onFocus={e => { e.currentTarget.style.background = 'var(--bg2)'; e.currentTarget.style.borderColor = 'var(--line)'; }}
-            onBlur={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = 'transparent'; }}
-          />
+        <div className="grid grid-cols-[minmax(0,120px)_1fr] gap-2">
+          {/* #186 Coaching-Logging: grober Lastbereich („80–120") ohne Set-Zwang —
+              Anzeige-Only, fließt in keinen Score. */}
+          <div className="relative">
+            <Dumbbell size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--dim)', opacity: 0.3 }} />
+            <input
+              type="text"
+              inputMode="text"
+              placeholder="Last z. B. 80–120"
+              aria-label={`Lastbereich für ${ex.name || 'Übung'}`}
+              value={ex.loadRange || ''}
+              onChange={e => updateEx(i, 'loadRange', e.target.value)}
+              className="w-full pl-8 pr-2 py-2 text-[11px] font-medium rounded-lg outline-none transition-all"
+              style={{ background: 'transparent', border: '1px solid transparent', color: 'var(--dim)' }}
+              onFocus={e => { e.currentTarget.style.background = 'var(--bg2)'; e.currentTarget.style.borderColor = 'var(--line)'; }}
+              onBlur={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = 'transparent'; }}
+            />
+          </div>
+          <div className="relative">
+            <Info size={12} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--dim)', opacity: 0.3 }} />
+            <input
+              type="text"
+              placeholder="Notiz…"
+              value={ex.note || ''}
+              onChange={e => updateEx(i, 'note', e.target.value)}
+              className="w-full pl-8 pr-3 py-2 text-[11px] font-medium rounded-lg outline-none transition-all"
+              style={{
+                background: 'transparent',
+                border: '1px solid transparent',
+                color: 'var(--dim)',
+              }}
+              onFocus={e => { e.currentTarget.style.background = 'var(--bg2)'; e.currentTarget.style.borderColor = 'var(--line)'; }}
+              onBlur={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = 'transparent'; }}
+            />
+          </div>
         </div>
       </div>
     </div>

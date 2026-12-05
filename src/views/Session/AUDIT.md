@@ -184,3 +184,8 @@ Kein Zeit-Debounce mehr. `scheduleAutoSave()` setzt nur das `dirty`-Flag; gespei
 - Fokus-Erhalt bei Satz hinzufügen/entfernen: neuer Folgefokus (Reps der Zielzeile) nur, wenn der Fokus ohnehin im Grid liegt (Tastatur-/Screenreader-Flow) — mobiler Button-Tap öffnet die Tastatur nicht unerwünscht. Enter-Pfad (RIR → neue Zeile) unverändert.
 - Enter-/Pfeilnavigation, NxM-Pattern (`5×5`), Vorwert-Platzhalter und Dezimalkomma-Stepper (stepWeight ersetzt `,` → `.`) unverändert übernommen und geprüft — keine belegte Reibung dort, nichts geändert.
 - Ausgangsmessung/Ergebnis mit denselben Aufgaben: hier nur statische Analyse + Fix, keine Zeitmessung am echten Viewport durchgeführt (kein Browser-Zugriff in der Agenten-Session) — keine Zeitgewinne behauptet; Messung mit synthetischer Einheit (3 Übungen, variable Sätze) bleibt der Abnahme #172 vorbehalten.
+
+## #186 (2026-12-05) — Lastbereich-Feld ohne Set-Zwang
+
+- `ExerciseCard.jsx`: Footer ist jetzt zweispaltig — „Last z. B. 80–120" (`updateEx(i, 'loadRange', …)`) neben der Notiz. Anzeige-Only, kein Score-Pfad, kein Nudge Richtung Sätze: Übungskarte ohne erfasste Sätze ist ein normales Log (Kerninsicht des Issues).
+- `WorkoutSummarySheet.jsx` (F04): zeigt `loadRange` je Übung; der „keine Werte erfasst"-Fall greift jetzt real, weil `buildLogbook` noValues-Übungen nicht mehr fallen lässt.

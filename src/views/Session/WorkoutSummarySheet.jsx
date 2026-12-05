@@ -125,6 +125,7 @@ export default function WorkoutSummarySheet({ summary, loading = false, onClose,
                     {ex.top ? ` · Top ${fmtNum(ex.top.weight)} kg${ex.top.reps ? ` × ${ex.top.reps}` : ''}` : ''}
                     {!ex.top && ex.maxReps ? ` · max ${ex.maxReps} Wdh.` : ''}
                     {ex.volume > 0 ? ` · ${fmtNum(ex.volume, 0)} kg` : ''}
+                    {ex.loadRange ? ` · ${ex.loadRange}` : ''}
                     {!ex.top && !ex.maxReps && ex.setCount === 0 ? ' · keine Werte erfasst' : ''}
                   </div>
                 </div>

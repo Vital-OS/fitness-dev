@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildLogbook, sessionToDigest, muscleWeekly, weekWindow, weeklyIntensity, mondayOf, isoWeekNumber, fmtTop, fmtAgo,
+  LOGBOOK_DIGEST_SCHEMA,
 } from './logbookStats.js';
 
 const bench = (date, sets, extra = {}) => ({
@@ -242,4 +243,63 @@ test('F03: mehrere Sessions am selben Tag — bestReps über den zusammengelegte
   assert.equal(ex.entries[0].setCount, 2);
   assert.equal(ex.bestReps.reps, 9);
   assert.equal(ex.bestReps.weight, 60);
+});
+
+// ── #186 Coaching-Logging: Übungen ohne Sätze/Ranges als Bürger erster Klasse ──
+
+test('#186: Coaching-Einheit ohne Sets/Reps — Übungen bleiben sichtbar und zählen als Belastung', () => {
+  // Matthias-Szenario (04.12.2026): 40 min Kreuzheben in Varianten 80–120 kg,
+  // T-Bar Rudern 20 kg, Langhantelrudern ohne Werte, Cable Flys 10 kg.
+  // Weder Sets noch Reps sind erfasst — die Rows sind das Log.
+  const session = {
+    date: '2026-12-04', block: 'Pull', duration: 40,
+    exercises: [
+      { exercise_id: 'deadlift', name: 'Kreuzheben (Varianten)', primaryMuscles: ['erector_spinae', 'gluteus_maximus'], weight: '80-120', loadRange: '80–120 kg' },
+      { exercise_id: 'tbar', name: 'T-Bar Rudern', primaryMuscles: ['latissimus_dorsi'], weight: '20' },
+      { exercise_id: 'lhtt', name: 'Langhantelrudern (Obergriff)', primaryMuscles: ['latissimus_dorsi', 'trapezius'] },
+      { exercise_id: 'cablefly', name: 'Cable Flys einarmig', primaryMuscles: ['deltoideus_posterior'], weight: '10' },
+    ],
+  };
+  const book = buildLogbook([session], '2026-12-05');
+  assert.equal(book.exercises.length, 4, 'keine Übung verschwindet mehr');
+  const dl = book.byKey.get('id:deadlift');
+  assert.equal(dl.count, 1);
+  assert.equal(dl.last.noValues, true);
+  assert.equal(dl.last.setCount, 0);
+  assert.equal(dl.last.loadRange, '80–120 kg');
+  assert.equal(dl.last.score, null, 'kein erfundener Score');
+  assert.equal(dl.records.length, 0, 'kein Rekord aus Nichts');
+  assert.equal(fmtTop(dl.last, dl.mode), 'keine Werte erfasst');
+  // Nur-Gewicht-Übungen zählen weiterhin als gültige Sätze (Bestand vor #186).
+  const tbar = book.byKey.get('id:tbar');
+  assert.equal(tbar.last.noValues, false);
+  assert.equal(tbar.last.setCount, 1);
+  assert.equal(tbar.last.heaviest.weight, 20);
+  // Belastung je Hauptmuskel: noValues-Entry zählt wie ein Satz.
+  const weeks = weekWindow('2026-12-05', 8);
+  const rows = muscleWeekly(book.exercises, weeks);
+  const hits = Object.fromEntries(rows.map((r) => [r.muscle, r.total]));
+  assert.equal(hits['latissimus_dorsi'], 2, 'T-Bar (mit Werten) + Langhantelrudern (ohne Werte)');
+  assert.equal(hits['erector_spinae'], 1);
+  assert.equal(book.dayRows[0].hasWorkout, true, 'Trainingstag bleibt sichtbar');
+});
+
+test('#186: Digest führt loadRange und noValues weiter (Schema 4)', () => {
+  const full = [bench('2026-12-04', [], { loadRange: '80–120 kg', weight: '80-120' })];
+  const digests = full.map(sessionToDigest);
+  assert.equal(LOGBOOK_DIGEST_SCHEMA, 4);
+  assert.equal(digests[0].exercises[0].loadRange, '80–120 kg');
+  const fromDigest = buildLogbook(digests, '2026-12-05').byKey.get('id:bench');
+  assert.equal(fromDigest.last.noValues, true);
+  assert.equal(fromDigest.last.loadRange, '80–120 kg');
+});
+
+test('#186: warmup-only Übung wird als noValues geloggt, nicht weggeworfen', () => {
+  const book = buildLogbook([
+    bench('2026-12-04', [{ reps: '10', weight: '40', setType: 'warmup' }]),
+  ], '2026-12-05');
+  const ex = book.byKey.get('id:bench');
+  assert.equal(ex.count, 1);
+  assert.equal(ex.last.noValues, true);
+  assert.equal(ex.last.setCount, 0, 'Warmup bleibt kein Arbeitssatz');
 });
