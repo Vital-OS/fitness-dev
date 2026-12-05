@@ -43,12 +43,21 @@ export default function TourImportPanel({ onImportParsed }) {
     setToast(null);
     try {
       const tours = await adapter.fetchTours();
-      let ok = 0;
+      const statuses = [];
       for (const tour of tours) {
-        await onImportParsed(tour);
-        ok += 1;
+        statuses.push(await onImportParsed(tour));
       }
-      setToast({ ok: true, message: ok > 0 ? `${ok} Tour${ok > 1 ? 'en' : ''} von ${adapter.label} importiert.` : `Keine neuen Touren bei ${adapter.label} gefunden.` });
+      const imported = statuses.filter((s) => s === 'imported').length;
+      const dups = statuses.filter((s) => s === 'duplicate').length;
+      const skipped = statuses.filter((s) => s === 'skipped').length;
+      const parts = [];
+      if (imported) parts.push(`${imported} importiert`);
+      if (dups) parts.push(`${dups} bereits vorhanden`);
+      if (skipped) parts.push(`${skipped} übersprungen`);
+      setToast({
+        ok: true,
+        message: parts.length ? `${parts.join(', ')} (${adapter.label}).` : `Keine neuen Touren bei ${adapter.label} gefunden.`,
+      });
     } catch (err) {
       setToast({ ok: false, message: `${adapter.label}: ${err?.message || 'Import fehlgeschlagen'}` });
     } finally {
@@ -62,7 +71,9 @@ export default function TourImportPanel({ onImportParsed }) {
     if (files.length === 0) return;
     setBusy(true);
     setToast(null);
-    let ok = 0;
+    let imported = 0;
+    let dups = 0;
+    let skipped = 0;
     let failed = [];
     for (const file of files) {
       const adapter = findFileAdapterFor(file.name);
@@ -72,17 +83,23 @@ export default function TourImportPanel({ onImportParsed }) {
       }
       try {
         const tour = await adapter.parse(file);
-        await onImportParsed(tour);
-        ok += 1;
+        const status = await onImportParsed(tour);
+        if (status === 'duplicate') dups += 1;
+        else if (status === 'skipped') skipped += 1;
+        else imported += 1;
       } catch (err) {
         failed.push(`${file.name}: ${err?.message || 'Import fehlgeschlagen'}`);
       }
     }
     setBusy(false);
-    if (ok > 0 && failed.length === 0) {
-      setToast({ ok: true, message: `${ok} Tour${ok > 1 ? 'en' : ''} importiert.` });
-    } else if (ok > 0) {
-      setToast({ ok: true, message: `${ok} importiert, ${failed.length} fehlgeschlagen: ${failed.join('; ')}` });
+    const parts = [];
+    if (imported) parts.push(`${imported} importiert`);
+    if (dups) parts.push(`${dups} bereits vorhanden`);
+    if (skipped) parts.push(`${skipped} übersprungen`);
+    if (imported > 0 && failed.length === 0) {
+      setToast({ ok: true, message: `${parts.join(', ')}.` });
+    } else if (imported > 0 || dups > 0 || skipped > 0) {
+      setToast({ ok: true, message: `${parts.join(', ') || 'Nichts Neues'}${failed.length ? `, ${failed.length} fehlgeschlagen: ${failed.join('; ')}` : ''}` });
     } else {
       setToast({ ok: false, message: failed.join('; ') || 'Import fehlgeschlagen.' });
     }

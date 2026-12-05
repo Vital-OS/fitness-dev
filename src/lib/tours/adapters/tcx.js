@@ -86,6 +86,10 @@ export async function parseTcxFile(file) {
   return {
     source: 'tcx',
     date,
+    // F06b: stabile Importreferenz (Lap-Startzeit), Original-Zeitstempel
+    // unkonvertiert in startIso (Zeitzone erhalten).
+    activityId: startTime,
+    startIso: startTime,
     distanceKm: distanceKm != null ? round2(distanceKm) : null,
     durationMin,
     avgSpeedKmh,
