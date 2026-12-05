@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T20:54:53+00:00",
+  "generated_at": "2026-12-05T23:18:08+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-05T20:54:34Z",
+   "pushed_at": "2026-12-05T23:17:49Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "3b6d1819 2026-12-05T20:54:32Z"
+   "master_head": "0f7026ee 2026-12-06T00:17:35+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "3b6d1819bcdf62265168f0250d8e79d0f781644f"
+   "sha": "0f7026ee1ff17be16945401cc4c4cfe752738f0e"
   },
   "commits": [
+   {
+    "sha": "0f7026ee",
+    "date": "2026-12-06T00:17:35+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(twa): npm-Aliase auf zentrales twa-apk.sh im Meta-Repo"
+   },
    {
     "sha": "3b6d1819",
     "date": "2026-12-05T20:54:32Z",
@@ -138,12 +144,6 @@
     "date": "2026-12-05T00:59:53Z",
     "author": "vitalos-org-bot[bot]",
     "subject": "fix(session): F09 — Satzraster mobil ohne Eingabeverlust (#180)"
-   },
-   {
-    "sha": "00965b07",
-    "date": "2026-12-05T01:38:57+01:00",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "feat(session): F04 — optionale Workout-Zusammenfassung nach dem expliziten Save (#179)"
    }
   ],
   "activity": [
@@ -234,24 +234,14 @@
   ],
   "workflows": [
    {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "claude/session-tab-iphone-spacing-2jxfx7",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-05T20:54:39Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47568128765",
-    "sha": "b9b047d"
-   },
-   {
-    "name": "Live Deploy (Mini-Apps je Tab)",
+    "name": "Live Deploy (Fitness master)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T20:54:35Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47568123518",
-    "sha": "3b6d181"
+    "created_at": "2026-12-05T23:17:51Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47581646292",
+    "sha": "0f7026e"
    },
    {
     "name": "Check (Fitness)",
@@ -259,19 +249,49 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T20:54:35Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47568123432",
-    "sha": "3b6d181"
+    "created_at": "2026-12-05T23:17:51Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47581646249",
+    "sha": "0f7026e"
    },
    {
-    "name": "Live Deploy (Fitness master)",
+    "name": "Live Deploy (Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
+    "status": "queued",
     "conclusion": null,
-    "created_at": "2026-12-05T20:54:35Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47568123419",
-    "sha": "3b6d181"
+    "created_at": "2026-12-05T23:17:51Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47581646188",
+    "sha": "0f7026e"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "claude/session-tab-iphone-spacing-2jxfx7",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T22:29:11Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47577148798",
+    "sha": "876fdb2"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "claude/session-tab-iphone-spacing-2jxfx7",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-05T22:29:09Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47577146943",
+    "sha": "876fdb2"
+   },
+   {
+    "name": "Preview (Fitness dev)",
+    "branch": "claude/session-tab-iphone-spacing-2jxfx7",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T22:06:43Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47574990467",
+    "sha": "b9b047d"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -302,26 +322,6 @@
     "created_at": "2026-12-05T20:20:37Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47564840300",
     "sha": "9cdfa80"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "claude/session-tab-iphone-spacing-2jxfx7",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T18:29:35Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47554022789",
-    "sha": "b9b047d"
-   },
-   {
-    "name": "Preview (Fitness dev)",
-    "branch": "claude/session-tab-iphone-spacing-2jxfx7",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T18:29:35Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47554022691",
-    "sha": "b9b047d"
    },
    {
     "name": "Check (Fitness)",
@@ -532,36 +532,6 @@
     "created_at": "2026-12-05T11:21:47Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47514078825",
     "sha": "6650112"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "vibe/f06b-import-idempotent",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-05T10:54:11Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47511715203",
-    "sha": "05c2008"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "vibe/f06b-import-idempotent",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T10:54:11Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47511715138",
-    "sha": "05c2008"
-   },
-   {
-    "name": "Preview (Fitness dev)",
-    "branch": "vibe/f06b-import-idempotent",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T10:54:11Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47511715134",
-    "sha": "05c2008"
    }
   ],
   "issues": [
@@ -648,6 +618,18 @@
    }
   ],
   "pulls": [
+   {
+    "number": 197,
+    "title": "Session-Tab: Satz-Grid auf iPhone kompakt (Gewicht 120 sichtbar)",
+    "created_at": "2026-12-05T22:06:40Z",
+    "updated_at": "2026-12-05T22:29:07Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fitness-dev/pull/197",
+    "author": "vitalos-org-bot[bot]",
+    "head": "claude/session-tab-iphone-spacing-2jxfx7",
+    "base": "master",
+    "draft": false
+   },
    {
     "number": 190,
     "title": "deps: bump the minor-and-patch group across 2 directories with 11 updates",
