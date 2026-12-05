@@ -19,7 +19,7 @@ export default function ExerciseCardHeader({
     <div className="flex items-start gap-2">
 
       {/* Move handles */}
-      <div className="flex flex-col gap-0.5 shrink-0 mt-0.5 opacity-20 hover:opacity-60 transition-opacity">
+      <div className="hidden sm:flex flex-col gap-0.5 shrink-0 mt-0.5 opacity-20 hover:opacity-60 transition-opacity">
         <button
           onClick={() => moveEx(i, -1)}
           disabled={isFirst}

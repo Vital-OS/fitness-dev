@@ -42,7 +42,7 @@ function SortableExerciseRow({ ex, containerId, children }) {
       <button
         {...attributes}
         {...listeners}
-        className="shrink-0 mt-3.5 w-5 h-8 flex items-center justify-center text-fit-dim/40 hover:text-fit-dim cursor-grab active:cursor-grabbing touch-none"
+        className="shrink-0 mt-3 w-4 sm:w-5 h-8 -ml-1 sm:ml-0 flex items-center justify-center text-fit-dim/40 hover:text-fit-dim cursor-grab active:cursor-grabbing touch-none"
         aria-label="Übung verschieben"
       >
         <GripVertical size={14} />

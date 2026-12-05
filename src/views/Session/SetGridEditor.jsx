@@ -22,7 +22,7 @@ const SET_TYPE_STYLE = {
   failure: { color: 'var(--accent)', opacity: 1, label: 'F' },
 };
 
-const GRID_COLS = 'grid-cols-[28px_1fr_auto_1fr_40px_28px]';
+const GRID_COLS = 'grid-cols-[24px_1fr_auto_1fr_44px_24px] sm:grid-cols-[28px_1fr_auto_1fr_40px_28px]';
 
 export default function SetGridEditor({
   i, setsArr, updateEx, removeSet, addSet, cycleSetType,
@@ -129,7 +129,7 @@ export default function SetGridEditor({
   if (setsArr.length === 0) return null;
 
   return (
-    <div className="px-3 pb-3" ref={containerRef}>
+    <div className="px-2 sm:px-3 pb-2 sm:pb-3" ref={containerRef}>
       {/* Pattern / Drop-set banner */}
       {(expandHint || patternSummary || isDropSet) && (
         <div
@@ -217,7 +217,7 @@ export default function SetGridEditor({
                   type="button"
                   onClick={() => stepReps(sIdx, -1)}
                   aria-label={`${exLabel}, Satz ${sIdx + 1}: Wiederholungen verringern`}
-                  className="absolute left-0 top-0 bottom-0 w-9 flex items-center justify-center transition-all z-10 rounded-l-xl"
+                  className="absolute left-0 top-0 bottom-0 w-9 hidden sm:flex items-center justify-center transition-all z-10 rounded-l-xl"
                   style={{ color: 'var(--dim)', opacity: 0.5 }}
                   onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--accent)'; }}
                   onMouseLeave={e => { e.currentTarget.style.opacity = '0.5'; e.currentTarget.style.color = 'var(--dim)'; }}
@@ -238,7 +238,7 @@ export default function SetGridEditor({
                     if (e.key === 'Enter') handleRepsEnter(e, sIdx);
                     else handleVerticalNav(e, sIdx, 'reps');
                   }}
-                  className="min-w-0 w-full text-center font-mono font-black py-2.5 px-9 rounded-xl text-sm outline-none transition-all focus:ring-2 focus:ring-[var(--accent)]"
+                  className="min-w-0 w-full text-center font-mono font-black py-2.5 px-1.5 sm:px-9 rounded-xl text-base sm:text-sm outline-none transition-all focus:ring-2 focus:ring-[var(--accent)]"
                   style={{
                     background: flashReps ? 'rgba(var(--accent-rgb,200,255,0),0.08)' : 'var(--bg2)',
                     border: flashReps ? '1.5px solid var(--accent)' : '1.5px solid var(--line)',
@@ -249,7 +249,7 @@ export default function SetGridEditor({
                   type="button"
                   onClick={() => stepReps(sIdx, +1)}
                   aria-label={`${exLabel}, Satz ${sIdx + 1}: Wiederholungen erhöhen`}
-                  className="absolute right-0 top-0 bottom-0 w-9 flex items-center justify-center transition-all z-10 rounded-r-xl"
+                  className="absolute right-0 top-0 bottom-0 w-9 hidden sm:flex items-center justify-center transition-all z-10 rounded-r-xl"
                   style={{ color: 'var(--dim)', opacity: 0.5 }}
                   onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--accent)'; }}
                   onMouseLeave={e => { e.currentTarget.style.opacity = '0.5'; e.currentTarget.style.color = 'var(--dim)'; }}
@@ -279,7 +279,7 @@ export default function SetGridEditor({
                   type="button"
                   onClick={() => stepWeight(sIdx, -2.5)}
                   aria-label={`${exLabel}, Satz ${sIdx + 1}: Gewicht verringern`}
-                  className="absolute left-0 top-0 bottom-0 w-9 flex items-center justify-center transition-all z-10 rounded-l-xl"
+                  className="absolute left-0 top-0 bottom-0 w-9 hidden sm:flex items-center justify-center transition-all z-10 rounded-l-xl"
                   style={{ color: 'var(--dim)', opacity: 0.5 }}
                   onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--accent)'; }}
                   onMouseLeave={e => { e.currentTarget.style.opacity = '0.5'; e.currentTarget.style.color = 'var(--dim)'; }}
@@ -299,7 +299,7 @@ export default function SetGridEditor({
                     if (e.key === 'Enter') handleWeightEnter(e, sIdx);
                     else handleVerticalNav(e, sIdx, 'weight');
                   }}
-                  className="min-w-0 w-full text-center font-mono font-black py-2.5 px-9 rounded-xl text-sm outline-none transition-all focus:ring-2 focus:ring-[var(--accent)]"
+                  className="min-w-0 w-full text-center font-mono font-black py-2.5 px-1.5 sm:px-9 rounded-xl text-base sm:text-sm outline-none transition-all focus:ring-2 focus:ring-[var(--accent)]"
                   style={{
                     background: flashWeight ? 'rgba(var(--accent-rgb,200,255,0),0.08)' : 'var(--bg2)',
                     border: flashWeight ? '1.5px solid var(--accent)' : '1.5px solid var(--line)',
@@ -310,7 +310,7 @@ export default function SetGridEditor({
                   type="button"
                   onClick={() => stepWeight(sIdx, +2.5)}
                   aria-label={`${exLabel}, Satz ${sIdx + 1}: Gewicht erhöhen`}
-                  className="absolute right-0 top-0 bottom-0 w-9 flex items-center justify-center transition-all z-10 rounded-r-xl"
+                  className="absolute right-0 top-0 bottom-0 w-9 hidden sm:flex items-center justify-center transition-all z-10 rounded-r-xl"
                   style={{ color: 'var(--dim)', opacity: 0.5 }}
                   onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--accent)'; }}
                   onMouseLeave={e => { e.currentTarget.style.opacity = '0.5'; e.currentTarget.style.color = 'var(--dim)'; }}
@@ -341,7 +341,7 @@ export default function SetGridEditor({
                   if (e.key === 'Enter') handleRirEnter(e, sIdx);
                   else handleVerticalNav(e, sIdx, 'rir');
                 }}
-                className="min-w-0 w-full text-center font-mono font-black py-2.5 px-1 rounded-xl text-xs outline-none transition-all focus:ring-2 focus:ring-[var(--accent)]"
+                className="min-w-0 w-full text-center font-mono font-black py-2.5 px-1 rounded-xl text-base sm:text-xs outline-none transition-all focus:ring-2 focus:ring-[var(--accent)]"
                 style={{
                   background: 'var(--bg2)',
                   border: '1.5px solid var(--line)',
@@ -369,7 +369,7 @@ export default function SetGridEditor({
       <button
         onClick={handleAddSet}
         aria-label={`${exLabel}: Satz ${setsArr.length + 1} hinzufügen`}
-        className="w-full mt-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-[0.2em] flex items-center justify-center gap-1.5 transition-all"
+        className="w-full mt-2 sm:mt-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-[0.2em] flex items-center justify-center gap-1.5 transition-all"
         style={{
           background: 'rgba(var(--accent-rgb,200,255,0),0.04)',
           border: '1.5px dashed rgba(var(--accent-rgb,200,255,0),0.2)',
