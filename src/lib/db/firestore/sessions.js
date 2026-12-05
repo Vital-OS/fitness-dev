@@ -122,6 +122,7 @@ function normalizeGhostSet(set = {}, index = 0) {
   return {
     setIndex: set.setIndex ?? index + 1,
     setType: set.setType || "normal",
+    rir: set.rir ?? null, // F01a: optional, 0 ist gültig, null = unbekannt
     reps: set.reps ?? null,
     weight: set.weight ?? null,
     distance: set.distance ?? null,
