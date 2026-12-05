@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T10:58:18+00:00",
+  "generated_at": "2026-12-05T11:28:13+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-05T10:57:57Z",
+   "pushed_at": "2026-12-05T11:27:53Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "2ea2ab0b 2026-12-05T11:57:55+01:00"
+   "master_head": "1d9a7eb2 2026-12-05T12:27:51+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "2ea2ab0becd96fc322001a7198d31424a4582c9d"
+   "sha": "1d9a7eb2d0ed99301251e9cb9906a373c94d0e7b"
   },
   "commits": [
+   {
+    "sha": "1d9a7eb2",
+    "date": "2026-12-05T12:27:51+01:00",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "test(benchmark): F11 — Abnahmeszenario als Datenfluss-Test + Protokoll (#188)"
+   },
    {
     "sha": "2ea2ab0b",
     "date": "2026-12-05T11:57:55+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-01T16:41:40Z",
     "author": "vitalos-org-bot[bot]",
     "subject": "fix(ci): format training scripts and lift cross-spawn 7.1 (#145)"
-   },
-   {
-    "sha": "56ed2a27",
-    "date": "2026-12-01T16:41:27Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "fix(ci): ignore Dependabot updates for migrated functions lockfile (#146)"
    }
   ],
   "activity": [
@@ -229,29 +229,19 @@
    },
    {
     "day": "2026-12-05",
-    "n": 10
+    "n": 11
    }
   ],
   "workflows": [
-   {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-05T10:57:59Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47512015846",
-    "sha": "2ea2ab0"
-   },
    {
     "name": "Live Deploy (Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
     "status": "queued",
     "conclusion": null,
-    "created_at": "2026-12-05T10:57:58Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47512015754",
-    "sha": "2ea2ab0"
+    "created_at": "2026-12-05T11:27:54Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47514595497",
+    "sha": "1d9a7eb"
    },
    {
     "name": "Check (Fitness)",
@@ -259,9 +249,49 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T10:57:58Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47512015750",
-    "sha": "2ea2ab0"
+    "created_at": "2026-12-05T11:27:54Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47514595456",
+    "sha": "1d9a7eb"
+   },
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T11:27:54Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47514595415",
+    "sha": "1d9a7eb"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/f11-abnahme",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-05T11:21:47Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47514078830",
+    "sha": "6650112"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "vibe/f11-abnahme",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T11:21:47Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47514078826",
+    "sha": "6650112"
+   },
+   {
+    "name": "Preview (Fitness dev)",
+    "branch": "vibe/f11-abnahme",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T11:21:47Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47514078825",
+    "sha": "6650112"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -532,56 +562,6 @@
     "created_at": "2026-12-04T23:55:10Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47450483836",
     "sha": "4eefe1f"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "vibe/f07-offline-trust",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T23:27:02Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47446829911",
-    "sha": "9a6a711"
-   },
-   {
-    "name": "Preview (Fitness dev)",
-    "branch": "vibe/f07-offline-trust",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T23:27:02Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47446829079",
-    "sha": "9a6a711"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "vibe/f07-offline-trust",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-04T23:27:00Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47446825122",
-    "sha": "9a6a711"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "vibe/f01a-satztypen-rir",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T23:26:00Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47446692835",
-    "sha": "128b96a"
-   },
-   {
-    "name": "Preview (Fitness dev)",
-    "branch": "vibe/f01a-satztypen-rir",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T23:26:00Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47446692616",
-    "sha": "128b96a"
    }
   ],
   "issues": [
