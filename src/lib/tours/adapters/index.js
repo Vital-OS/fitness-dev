@@ -10,10 +10,13 @@ import { googleFitAdapter } from './live/googleFit.js';
 import { garminAdapter } from './live/garmin.js';
 import { appleHealthAdapter } from './live/appleHealth.js';
 import { huaweiAdapter } from './live/huawei.js';
-// @tours-strava: Vite-Alias (vite.config.js), löst je nach Build-Modus auf
-// ./strava.js (Dev/Node-Backend, server.mjs) oder ./strava.firestore.js
-// (Firebase-Build, Cloud Functions) — analog zum bestehenden @db-Muster.
-import { stravaAdapter } from '@tours-strava';
+
+// Strava ist GEPARKT (Owner-Entscheidung 2026-12-05): der zugehörige
+// Server (server.mjs/Cloud Functions) ist obsolet — der Adapter zeigte
+// einen toten OAuth-Pfad als nutzbares Feature an. Dateien (live/strava.js,
+// live/strava.firestore.js) und der @tours-strava-Alias bleiben liegen,
+// der Adapter ist nur aus der Registry genommen, bis es einen echten,
+// lebenden Server-SOT gibt.
 
 export const FILE_ADAPTERS = [
   { id: 'gpx', label: 'GPX', extensions: ['.gpx'], parse: parseGpxFile },
@@ -21,10 +24,9 @@ export const FILE_ADAPTERS = [
   { id: 'fit', label: 'FIT', extensions: ['.fit'], parse: parseFitFile },
 ];
 
-// Strava zuerst: einziger Adapter mit echtem Code-Pfad (Self-Service-OAuth),
-// die anderen drei bleiben ehrliche Stubs (Partner-Approval/kein API nötig).
+// Alle Live-Adapter bleiben ehrliche Stubs (configured: false) — kein
+// toter OAuth-Pfad mehr im Touren-Tab.
 export const LIVE_ADAPTERS = [
-  stravaAdapter,
   googleFitAdapter,
   garminAdapter,
   appleHealthAdapter,
