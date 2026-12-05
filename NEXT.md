@@ -49,3 +49,5 @@
 ## 2026-12-04 — PWA audit release
 
 - [ ] Publish the scoped PWA/host corrections through the existing PR/check release flow; then repeat live installation, account round-trip and real push checks.
+
+- [ ] Dev-Dashboard-Auftrag 2026-12-04: Fitness-Views aus `src` als belegte Funktionsinventur sichtbar machen; mit Plan- und Engine-Owner abstimmen, Secret-Weitergabe und Zustandsanzeige reparieren. Details und Abnahme: `TODO.md`, Abschnitt „Dev-Dashboard-Funktionsinventur je App“.
