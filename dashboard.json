@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T13:17:32+00:00",
+  "generated_at": "2026-12-05T13:18:50+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-05T13:16:52Z",
+   "pushed_at": "2026-12-05T13:18:33Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "599f7847 2026-12-05T14:16:37+01:00"
+   "master_head": "90c76b77 2026-12-05T14:18:31+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "599f78478c1b79b196207d1d1378e9a23be5e2e2"
+   "sha": "90c76b7746a9938a1c34baeaeccf8801b8e8f6bc"
   },
   "commits": [
+   {
+    "sha": "90c76b77",
+    "date": "2026-12-05T14:18:31+01:00",
+    "author": "nimmsel23",
+    "subject": "docs(twa): APK neu gebaut nach Checkout-Umzug; erster Geräte-Tester angefragt (#193)"
+   },
    {
     "sha": "599f7847",
     "date": "2026-12-05T14:16:37+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-05T01:04:22+01:00",
     "author": "vitalos-org-bot[bot]",
     "subject": "fix(offline): F07 — serverseitige Bestätigung von lokaler Queue-Annahme trennen (#175)"
-   },
-   {
-    "sha": "2faaa6f3",
-    "date": "2026-12-04T19:09:34+01:00",
-    "author": "nimmsel23",
-    "subject": "Cutover: dashboard engine in vitalos-org (#130)"
    }
   ],
   "activity": [
@@ -229,29 +229,29 @@
    },
    {
     "day": "2026-12-05",
-    "n": 19
+    "n": 20
    }
   ],
   "workflows": [
-   {
-    "name": "Check (Fitness)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-05T13:16:42Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47524119575",
-    "sha": "599f784"
-   },
    {
     "name": "Live Deploy (Fitness master)",
     "branch": "master",
     "event": "push",
     "status": "pending",
     "conclusion": null,
-    "created_at": "2026-12-05T13:16:42Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47524119565",
-    "sha": "599f784"
+    "created_at": "2026-12-05T13:18:35Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47524289319",
+    "sha": "90c76b7"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T13:18:34Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47524289263",
+    "sha": "90c76b7"
    },
    {
     "name": "Live Deploy (Mini-Apps je Tab)",
@@ -688,18 +688,6 @@
    }
   ],
   "pulls": [
-   {
-    "number": 193,
-    "title": "docs(twa): APK neu gebaut (nach Checkout-Umzug), erster Geräte-Tester Matthias",
-    "created_at": "2026-12-05T13:09:09Z",
-    "updated_at": "2026-12-05T13:09:23Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fitness-dev/pull/193",
-    "author": "nimmsel23",
-    "head": "vibe/twa-rebuild-doc",
-    "base": "master",
-    "draft": false
-   },
    {
     "number": 190,
     "title": "deps: bump the minor-and-patch group across 2 directories with 11 updates",
