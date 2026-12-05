@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T00:39:24+00:00",
+  "generated_at": "2026-12-05T01:00:18+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-05T00:39:00Z",
+   "pushed_at": "2026-12-05T00:59:56Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "00965b07 2026-12-05T01:38:57+01:00"
+   "master_head": "ca83cf9f 2026-12-05T00:59:53Z"
   },
   "work": {
    "branch": "master",
-   "sha": "00965b0731333c70febadd258f79fc3477334332"
+   "sha": "ca83cf9f465eba01b408cff6fa62eae3f67df3ab"
   },
   "commits": [
+   {
+    "sha": "ca83cf9f",
+    "date": "2026-12-05T00:59:53Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "fix(session): F09 — Satzraster mobil ohne Eingabeverlust (#180)"
+   },
    {
     "sha": "00965b07",
     "date": "2026-12-05T01:38:57+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-01T14:24:17+01:00",
     "author": "Alpha",
     "subject": "refactor(training): build and deploy 6Pack and Skills from Fitness source"
-   },
-   {
-    "sha": "19f03d61",
-    "date": "2026-12-01T14:17:13+01:00",
-    "author": "Alpha",
-    "subject": "Add 'training/6pack/' from commit '1613cea4d6019121af0c6213a25e06ce8c6af539'"
    }
   ],
   "activity": [
@@ -229,19 +229,19 @@
    },
    {
     "day": "2026-12-05",
-    "n": 5
+    "n": 6
    }
   ],
   "workflows": [
    {
-    "name": "Check (Fitness)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-05T00:39:01Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47455896259",
-    "sha": "00965b0"
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/f09-mobile-focus",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-05T01:00:00Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47458357753",
+    "sha": "9ca4916"
    },
    {
     "name": "Live Deploy (Fitness master)",
@@ -249,19 +249,59 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T00:39:01Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47455896091",
-    "sha": "00965b0"
+    "created_at": "2026-12-05T00:59:57Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47458352616",
+    "sha": "ca83cf9"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T00:59:57Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47458352604",
+    "sha": "ca83cf9"
    },
    {
     "name": "Live Deploy (Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "queued",
+    "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T00:39:01Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47455896067",
+    "created_at": "2026-12-05T00:59:57Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47458352587",
+    "sha": "ca83cf9"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T00:59:39Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47458321940",
     "sha": "00965b0"
+   },
+   {
+    "name": "Preview (Fitness dev)",
+    "branch": "vibe/f09-mobile-focus",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T00:55:06Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47457803871",
+    "sha": "9ca4916"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "vibe/f09-mobile-focus",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T00:55:06Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47457803771",
+    "sha": "9ca4916"
    },
    {
     "name": "Preview (Fitness dev)",
@@ -415,16 +455,6 @@
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "repository_dispatch",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T21:59:57Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47433938973",
-    "sha": "2faaa6f"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "dependabot/npm_and_yarn/minor-and-patch-fe0130ba1c",
     "event": "pull_request_target",
     "status": "completed",
@@ -492,36 +522,6 @@
     "created_at": "2026-12-04T21:37:49Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47430475722",
     "sha": "2faaa6f"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "migration/vitalos-org-engine-cutover",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-04T18:09:34Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47394710256",
-    "sha": "41f1599"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "migration/vitalos-org-engine-cutover",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T18:05:45Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47394037735",
-    "sha": "41f1599"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/learn-installation-contract",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-04T18:02:07Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47393381934",
-    "sha": "51e2df4"
    }
   ],
   "issues": [
@@ -547,21 +547,10 @@
     "number": 170,
     "title": "F09 – Mobiles Nachtragen: Satzraster und Fokus ohne Eingabeverlust bedienen",
     "created_at": "2026-12-04T21:32:50Z",
-    "updated_at": "2026-12-04T21:34:06Z",
+    "updated_at": "2026-12-05T00:55:40Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/fitness-dev/issues/170",
     "author": "nimmsel23"
-   },
-   {
-    "number": 169,
-    "title": "Dashboard-Lage: rot",
-    "created_at": "2026-12-04T18:10:06Z",
-    "updated_at": "2026-12-04T23:15:19Z",
-    "labels": [
-     "dashboard"
-    ],
-    "url": "https://github.com/Vital-OS/fitness-dev/issues/169",
-    "author": "github-actions[bot]"
    },
    {
     "number": 164,
@@ -647,7 +636,7 @@
     "number": 166,
     "title": "fix(learn): keep a single React runtime and preserve app redirects",
     "created_at": "2026-12-04T12:37:12Z",
-    "updated_at": "2026-12-04T18:02:04Z",
+    "updated_at": "2026-12-05T01:00:05Z",
     "labels": [
      "merge:B"
     ],
