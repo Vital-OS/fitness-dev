@@ -17,7 +17,7 @@ Fitness Centre ist das Trainings-Journal- und Analysesystem des VitalOS-Ökosyst
 
 ## Positioning
 
-Fitness verbindet als einziges System Daniels reale Trainingsdaten, die kuratierte YAML-KB (Übungen, Anatomie-Teaching), Plan-Erstellung/-Übernahme und die Coach-Klienten-Kommunikation in einem Ökosystem — bei vollem Datenbesitz (lokal `~/.aos/fitness` oder eigenes Firebase). Ein generischer Workout-Tracker oder eine reine Coach-SaaS könnte einzelne Bausteine kopieren, nicht die gekoppelte Kette Log → Coverage → Anatomie → Plan → Klient.
+Fitness verbindet als einziges System Daniels reale Trainingsdaten, die kuratierte YAML-KB (Übungen, Anatomie-Teaching), Plan-Erstellung/-Übernahme und die Coach-Klienten-Kommunikation in einem Ökosystem — bei vollem Datenbesitz (lokal `~/.aos/fitness` oder eigenes Firebase). Ein generischer Workout-Tracker oder eine reine Coach-SaaS könnte einzelne Bausteine kopieren, nicht die gekoppelte Kette Log → Coverage → Anatomie → Plan → Klient. Architekturell ist Fitness die **User-Shell um plan-dev**: der Plan-Editor gehört Plan (Nachbar-Owner), Fitness konsumiert ihn (Owner-Modell 2026-12-05).
 
 ## Operating Context
 
@@ -25,6 +25,7 @@ Fitness verbindet als einziges System Daniels reale Trainingsdaten, die kuratier
 - **Ökosystem-Rollen:** dieses Repo ist die Klienten-PWA. KB-Daten-SOT: `~/dev/fitness` (YAML); Python/API: `~/dev/coach-dev` (:9150); Plan-Editor: `plan-dev` (geteilter Code); Node-Backend: `~/dev/backend`. Hier wird kein Coach-/Catalog-Python gepflegt.
 - **Zwei getrennte Deployments:** Firebase-Hosting (`fitness-vos`, client) via CI auf master-Push; lokales Produkt via `deploy.sh` (staging/prod, `/opt/fitness`, Daten in `~/.aos/fitness`). TWA-APK als Android-Wrapper derselben Web-App.
 - **Mini-App-Familie:** Solo-PWAs (Training/Logbuch/Review/Atlas/Touren) bauen aus derselben Quelle (`VITE_SOLO_TAB`); Learn/Plan/6Pack/Skills haben eigene Sites. Strategisch ist die Mono-App das Herz, die Mini-Apps sind Auszüge (Owner-Entscheid 2026-12-05).
+- **Schichtenmodell (Owner 2026-12-05):** journal-dev und vitalos/shell bilden die gemeinsame Grundlage aller User-Apps („smartes Logging"); Fitness ist darauf die **tägliche Fitness-Notiz als Logger/Tracker** — wie Fuel die Ernährungs-Notiz und Relax die Relax-Notiz. coach-dev ist Daniels Backdoor-Shell: täglicher Zugang zu allen User-Daten und Bedienung der C-Suites.
 - **Klienten-Kommunikation:** Inbox/Coach-Konversation fest an die Firebase-Auth-UID gebunden; neue Regeln brauchen vor Veröffentlichung die VitalOS-Owner-Freigabe; keine offenen Fallback-Regeln, keine zweite Klienten-Registry.
 - **Ausbildungs-Rahmen:** Pflichtaufgaben-Exporte (CSV), Anatomie-Teaching-Layer, 12 Trainingsprinzipien (Grosser/Weineck/Gottlob) als Fundament der Übungs- und Planlogik.
 - Deutschsprachige UI.
