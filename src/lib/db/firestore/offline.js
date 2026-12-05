@@ -83,6 +83,35 @@ export function createOfflineFirestore(fs, { readTimeoutMs = READ_TIMEOUT_MS, wr
     });
   }
 
+  /**
+   * Wie acceptLocally, aber das Ergebnis unterscheidet Server-Bestätigung von
+   * lokaler Queue-Annahme: `{ confirmed: true, value }` vs. `{ confirmed: false }`.
+   * Schnelle Fehler rejecten weiterhin; späte Fehler (nach lokaler Annahme, z.B.
+   * permission-denied vom Server) rejecten NICHT mehr, sondern feuern onLateError —
+   * sonst wäre der Fehler für Caller unsichtbar (F07: verspätete Ablehnung sichtbar/retrybar).
+   */
+  function writeTracked(promise, ms = writeAcceptMs, onLateError) {
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      const timer = setTimeout(() => { settled = true; resolve({ confirmed: false }); }, ms);
+      promise.then(
+        (value) => { clearTimeout(timer); if (!settled) { settled = true; resolve({ confirmed: true, value }); } },
+        (error) => {
+          clearTimeout(timer);
+          if (settled) {
+            console.warn("[offline] verzögerter Schreibfehler (lokal bereits angenommen):", error);
+            try { onLateError?.(error); } catch { /* Listener-Fehler schlucken */ }
+          } else { settled = true; reject(error); }
+        },
+      );
+    });
+  }
+
+  const setDocTracked = (ref, data, options, onLateError) =>
+    writeTracked(options === undefined ? fs.setDoc(ref, data) : fs.setDoc(ref, data, options), writeAcceptMs, onLateError);
+  const updateDocTracked = (ref, onLateError, ...args) => writeTracked(fs.updateDoc(ref, ...args), writeAcceptMs, onLateError);
+  const deleteDocTracked = (ref, onLateError) => writeTracked(fs.deleteDoc(ref), writeAcceptMs, onLateError);
+
   const setDoc = (ref, data, options) => acceptLocally(options === undefined ? fs.setDoc(ref, data) : fs.setDoc(ref, data, options));
   const updateDoc = (ref, ...args) => acceptLocally(fs.updateDoc(ref, ...args));
   const deleteDoc = (ref) => acceptLocally(fs.deleteDoc(ref));
@@ -101,11 +130,11 @@ export function createOfflineFirestore(fs, { readTimeoutMs = READ_TIMEOUT_MS, wr
     return batch;
   }
 
-  return { getDoc, getDocs, setDoc, updateDoc, deleteDoc, addDoc, writeBatch, acceptLocally, isNetworkSlow };
+  return { getDoc, getDocs, setDoc, updateDoc, deleteDoc, addDoc, writeBatch, acceptLocally, writeTracked, setDocTracked, updateDocTracked, deleteDocTracked, isNetworkSlow };
 }
 
 const real = createOfflineFirestore(fs);
-export const { getDoc, getDocs, setDoc, updateDoc, deleteDoc, addDoc, writeBatch, acceptLocally, isNetworkSlow } = real;
+export const { getDoc, getDocs, setDoc, updateDoc, deleteDoc, addDoc, writeBatch, acceptLocally, writeTracked, setDocTracked, updateDocTracked, deleteDocTracked, isNetworkSlow } = real;
 
 // ── Start im Hintergrund ─────────────────────────────────────────────────────
 

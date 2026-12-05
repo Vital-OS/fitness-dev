@@ -12,7 +12,8 @@ import {
   limit,
   serverTimestamp,
 } from "firebase/firestore";
-import { setDoc, getDoc, getDocs, deleteDoc } from "./offline.js";
+import { setDoc, getDoc, getDocs, deleteDoc, setDocTracked, deleteDocTracked } from "./offline.js";
+import { saveSessionRuntimeDraft } from "../../sessionRuntimeStore.js";
 
 import { db } from "../../../firebase.js";
 import { todayISO } from "../shared/utils.js";
@@ -156,11 +157,16 @@ export async function saveSession(date = todayISO(), sessionData, id = null) {
       ? canonicalSnap.data() || {}
       : { ...sessionData, exercises: [] };
     const merged = mergeActivityAddon(base, sessionData, id);
-    await setDoc(canonicalRef, {
+    // F07: tracked write — confirmed:false heißt "nur lokal in der Firestore-Queue",
+    // NICHT serverseitig bestätigt. Späte Server-Ablehnung setzt den Draft auf 'error'.
+    const write = await setDocTracked(canonicalRef, {
       ...merged,
       date,
       session_id: null,
       saved_at: serverTimestamp(),
+    }, undefined, (err) => {
+      console.warn("[sessions] serverseitige Ablehnung nach lokaler Annahme:", err);
+      saveSessionRuntimeDraft(date, merged, id, { syncState: 'error' });
     });
     if (id) {
       await deleteDoc(doc(db, "fitness", getUid(), "sessions", `${date}__${id}`));
@@ -172,7 +178,7 @@ export async function saveSession(date = todayISO(), sessionData, id = null) {
     updateAnalyticsDoc();
     scheduleWeeklyReportRefreshForDate(date).catch(() => {});
     clearMonthlyReportCache();
-    return { ok: true, id: null, merged: true };
+    return { ok: true, id: null, merged: true, queued: !write.confirmed };
   }
 
   // Normaler (Nicht-Merge-)Save auf die kanonische Tagesdatei (id=null):
@@ -190,12 +196,17 @@ export async function saveSession(date = todayISO(), sessionData, id = null) {
   }
 
   const targetId = id ? `${date}__${id}` : date;
-  await setDoc(doc(db, "fitness", getUid(), "sessions", targetId), {
+  // F07: tracked write — queued:true signalisiert "lokal angenommen, Server bestätigt
+  // später"; useSession hält den Runtime-Draft dann auf 'queued' statt ihn zu löschen.
+  const write = await setDocTracked(doc(db, "fitness", getUid(), "sessions", targetId), {
     ...addonCarryOver,
     ...sessionData,
     date,
     session_id: id || null,
     saved_at: serverTimestamp(),
+  }, undefined, (err) => {
+    console.warn("[sessions] serverseitige Ablehnung nach lokaler Annahme:", err);
+    saveSessionRuntimeDraft(date, sessionData, id, { syncState: 'error' });
   });
   reindex(() => indexUpsert(targetId, { ...addonCarryOver, ...sessionData, date }));
   invalidateHistoryCache();
@@ -203,7 +214,7 @@ export async function saveSession(date = todayISO(), sessionData, id = null) {
   updateAnalyticsDoc(); // fire-and-forget
   scheduleWeeklyReportRefreshForDate(date).catch(() => {});
   clearMonthlyReportCache();
-  return { ok: true, id };
+  return { ok: true, id, queued: !write.confirmed };
 }
 
 // Entfernt einen einzelnen Finisher aus activityAddons, ohne die gesamte
@@ -272,14 +283,16 @@ export async function relocateSession(oldDate, sessionId, session, newDate) {
 export async function deleteSession(date = todayISO(), id = null) {
   if (!hasAuthSession()) return deleteLocalSession(date, id);
   const targetId = id ? `${date}__${id}` : date;
-  await deleteDoc(doc(db, "fitness", getUid(), "sessions", targetId));
+  const write = await deleteDocTracked(doc(db, "fitness", getUid(), "sessions", targetId), (err) => {
+    console.warn("[sessions] serverseitige Ablehnung des Löschens nach lokaler Annahme:", err);
+  });
   reindex(() => indexRemove(targetId, date));
   invalidateHistoryCache();
   pingBridge();
   updateAnalyticsDoc();
   scheduleWeeklyReportRefreshForDate(date).catch(() => {});
   clearMonthlyReportCache();
-  return { ok: true };
+  return { ok: true, queued: !write.confirmed };
 }
 
 export async function listSessionsForDate(date = todayISO()) {
