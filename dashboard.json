@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T11:28:13+00:00",
+  "generated_at": "2026-12-05T12:31:46+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-05T11:27:53Z",
+   "pushed_at": "2026-12-05T12:31:26Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "1d9a7eb2 2026-12-05T12:27:51+01:00"
+   "master_head": "2f6ba7d7 2026-12-05T13:31:23+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "1d9a7eb2d0ed99301251e9cb9906a373c94d0e7b"
+   "sha": "2f6ba7d77a0b68e906126aada0501b3a6e634c60"
   },
   "commits": [
+   {
+    "sha": "2f6ba7d7",
+    "date": "2026-12-05T13:31:23+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(analytics): PostHog cookieless & anonym in die PWA (#183) (#189)"
+   },
    {
     "sha": "1d9a7eb2",
     "date": "2026-12-05T12:27:51+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-01T16:55:55Z",
     "author": "nimmsel23",
     "subject": "fix(ci): archive the functions lockfile so Dependabot stops fetching it (#148)"
-   },
-   {
-    "sha": "4c39a55e",
-    "date": "2026-12-01T16:41:40Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "fix(ci): format training scripts and lift cross-spawn 7.1 (#145)"
    }
   ],
   "activity": [
@@ -229,19 +229,19 @@
    },
    {
     "day": "2026-12-05",
-    "n": 11
+    "n": 12
    }
   ],
   "workflows": [
    {
-    "name": "Live Deploy (Mini-Apps je Tab)",
+    "name": "Live Deploy (Fitness master)",
     "branch": "master",
     "event": "push",
-    "status": "queued",
+    "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T11:27:54Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47514595497",
-    "sha": "1d9a7eb"
+    "created_at": "2026-12-05T12:31:27Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47520109877",
+    "sha": "2f6ba7d"
    },
    {
     "name": "Check (Fitness)",
@@ -249,18 +249,68 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T11:27:54Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47514595456",
+    "created_at": "2026-12-05T12:31:27Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47520109850",
+    "sha": "2f6ba7d"
+   },
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-05T12:31:27Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47520109849",
+    "sha": "2f6ba7d"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T12:07:04Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47517926373",
     "sha": "1d9a7eb"
    },
    {
-    "name": "Live Deploy (Fitness master)",
+    "name": "Check (Fitness)",
+    "branch": "vibe/183-posthog-analytics",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T12:06:52Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47517908298",
+    "sha": "9abfd94"
+   },
+   {
+    "name": "Preview (Fitness dev)",
+    "branch": "vibe/183-posthog-analytics",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T12:06:52Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47517908137",
+    "sha": "9abfd94"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/183-posthog-analytics",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-05T12:06:52Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47517907149",
+    "sha": "9abfd94"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-05T11:27:54Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47514595415",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T11:46:30Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47516175704",
     "sha": "1d9a7eb"
    },
    {
@@ -355,16 +405,6 @@
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T10:28:54Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47509576069",
-    "sha": "7d5cfd6"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "vibe/f03-codex-metriken",
     "event": "push",
     "status": "completed",
@@ -402,16 +442,6 @@
     "created_at": "2026-12-05T08:02:36Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47497052212",
     "sha": "15e691b"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T03:04:00Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47471136232",
-    "sha": "7d5cfd6"
    },
    {
     "name": "Preview (Fitness dev)",
@@ -532,36 +562,6 @@
     "created_at": "2026-12-05T00:06:44Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47451947845",
     "sha": "8659813"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "vibe/f-csv-export",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-04T23:55:10Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47450484070",
-    "sha": "4eefe1f"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "vibe/f-csv-export",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T23:55:10Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47450483867",
-    "sha": "4eefe1f"
-   },
-   {
-    "name": "Preview (Fitness dev)",
-    "branch": "vibe/f-csv-export",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-04T23:55:10Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47450483836",
-    "sha": "4eefe1f"
    }
   ],
   "issues": [
@@ -578,7 +578,7 @@
     "number": 183,
     "title": "PostHog (cookieless, anonym) in Fitness-PWA einbauen",
     "created_at": "2026-12-05T10:21:37Z",
-    "updated_at": "2026-12-05T10:21:37Z",
+    "updated_at": "2026-12-05T12:31:34Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/fitness-dev/issues/183",
     "author": "nimmsel23"
@@ -657,30 +657,6 @@
    }
   ],
   "pulls": [
-   {
-    "number": 174,
-    "title": "feat(session): Satzdetails und ehrliche Vorwerte (F01a/F01b)",
-    "created_at": "2026-12-04T21:49:50Z",
-    "updated_at": "2026-12-04T21:59:45Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fitness-dev/pull/174",
-    "author": "vitalos-org-bot[bot]",
-    "head": "codex/session-set-details-previous-values",
-    "base": "master",
-    "draft": true
-   },
-   {
-    "number": 173,
-    "title": "Fitness-Benchmark: Journal, mobile Eingabe und Datenportabilität – 13 Arbeitspakete",
-    "created_at": "2026-12-04T21:33:43Z",
-    "updated_at": "2026-12-04T21:46:12Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fitness-dev/pull/173",
-    "author": "nimmsel23",
-    "head": "codex/fitness-benchmark-roadmap",
-    "base": "master",
-    "draft": true
-   },
    {
     "number": 166,
     "title": "fix(learn): keep a single React runtime and preserve app redirects",
