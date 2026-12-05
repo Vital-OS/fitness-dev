@@ -170,3 +170,76 @@ test('Muskel-Belastung: Dropsätze zählen zum Satz, viele Sätze warnen', () =>
   assert.equal(four[0].cells[3].warn, true);
   assert.equal(four[0].total, 1, 'vier Sätze bleiben eine Belastung');
 });
+
+// ── F03 (#162): Metrikwahl differenzieren ───────────────────────────────────
+
+test('F03: gemischte Satztypen — warmup raus, drop/failure zählen, topReps gehört zum richtigen Satz', () => {
+  const ex = buildLogbook([
+    bench('2026-09-08', [
+      { reps: '10', weight: '40', setType: 'warmup' },
+      { reps: '5', weight: '100', setType: 'normal' },
+      { reps: '5', weight: '100', setType: 'failure' },
+      { reps: '6', weight: '80', setType: 'drop' },
+    ]),
+  ], '2026-09-09').byKey.get('id:bench');
+  const e = ex.entries[0];
+  assert.equal(e.setCount, 3, 'Warmup zählt nicht, drop/failure zählen');
+  assert.equal(e.sets.filter((s) => s.drop).length, 1, 'Drop behält drop:true');
+  assert.equal(ex.heaviest.heaviest.weight, 100);
+  assert.equal(ex.bestReps.reps, 6, 'meiste Wdh. im Drop-Satz');
+  assert.equal(ex.bestReps.weight, 80, 'Gewicht gehört genau diesem Satz — keine Vermischung');
+  // e1RM-Schätzung nur aus dem besten gewichteten Satz: 100×5 → 116,7
+  assert.ok(Math.abs(ex.peak.score - 100 * (1 + 5 / 30)) < 1e-9);
+});
+
+test('F03: Körpergewicht-Übung — bestReps ohne Zusatzlast, kein e1RM erfunden', () => {
+  const pull = (date, sets) => ({ date, block: 'Pull', exercises: [{ name: 'Klimmzug', setsArray: sets }] });
+  const ex = buildLogbook([
+    pull('2026-09-01', [{ reps: '6', weight: '' }]),
+    pull('2026-09-08', [{ reps: '12', weight: '' }, { reps: '5', weight: '', setType: 'drop' }]),
+  ], '2026-09-09').byKey.get('n:klimmzug');
+  assert.equal(ex.mode, 'reps');
+  assert.equal(ex.bestReps.reps, 12);
+  assert.equal(ex.bestReps.weight, null, 'ohne Zusatzlast bleibt ohne — keine erfundene Last');
+  assert.equal(ex.peak.score, 12, 'Score = max Wdh., kein e1RM aus Nichts');
+});
+
+test('F03: fehlendes Gewicht bei Last-Übung — Volume nur aus gewichteten Sätzen, topReps ehrlich', () => {
+  const ex = buildLogbook([
+    bench('2026-09-08', [{ reps: '6', weight: '' }, { reps: '5', weight: '60' }]),
+  ], '2026-09-09').byKey.get('id:bench');
+  assert.equal(ex.last.setCount, 2, 'Satz ohne Gewicht zählt als Satz');
+  assert.equal(ex.last.volume, 300, 'Volumenlast nur aus gewichteten Sätzen');
+  assert.equal(ex.bestReps.reps, 6);
+  assert.equal(ex.bestReps.weight, null, 'bester Wdh.-Satz ist der ungewichtete — keine Vermischung mit der 60er-Last');
+});
+
+test('F03: Digest und Vollsession liefern identische Metriken (auch topReps/bestReps)', () => {
+  const full = [{
+    date: '2026-09-08', block: 'Push',
+    exercises: [{
+      exercise_id: 'bench', name: 'Bankdrücken', setsArray: [
+        { reps: '10', weight: '40', setType: 'warmup' },
+        { reps: '5', weight: '80' },
+        { reps: '8', weight: '60', setType: 'drop' },
+      ],
+    }],
+  }];
+  const digests = full.map(sessionToDigest);
+  const a = buildLogbook(full, '2026-09-09').byKey.get('id:bench');
+  const b = buildLogbook(digests, '2026-09-09').byKey.get('id:bench');
+  const pick = (ex) => [ex.mode, ex.peak?.score, ex.heaviest?.date, ex.totalVolume,
+    ex.bestReps?.date, ex.bestReps?.reps, ex.bestReps?.weight, ex.records.length];
+  assert.deepEqual(pick(b), pick(a), 'LOGBOOK_DIGEST_SCHEMA unverändert — neue Felder sind rein abgeleitet');
+});
+
+test('F03: mehrere Sessions am selben Tag — bestReps über den zusammengelegten Tag, nur ein Entry', () => {
+  const ex = buildLogbook([
+    bench('2026-09-08', [{ reps: '5', weight: '80' }], { note: 'Vormittag' }),
+    bench('2026-09-08', [{ reps: '9', weight: '60' }], { note: 'Nachmittag' }),
+  ], '2026-09-09').byKey.get('id:bench');
+  assert.equal(ex.count, 1, 'gleicher Tag = ein Entry (bestehende Regel bewahrt)');
+  assert.equal(ex.entries[0].setCount, 2);
+  assert.equal(ex.bestReps.reps, 9);
+  assert.equal(ex.bestReps.weight, 60);
+});

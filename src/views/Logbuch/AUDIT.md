@@ -34,3 +34,11 @@ Kopfzeile zeigt jetzt Cloud/Lokal-Badge aus `useLogbook().dataOrigin`
 Badge nur, wenn Sessions geladen sind (leeres Logbuch → keine Angabe).
 
 2026-11-28: Die bewusste Read-only-Abspaltung ist aufgehoben. SessionActions lädt vollständige Dokumente je Datum/Kennung; sessionActions.js verhindert das Zurückschreiben aggregierter Digest-Daten. Belegte Zielkennungen werden durch relocateSession abgewiesen.
+
+## F03 (2026-12-05) — Metrikwahl im Kodex-Dossier differenziert (#162)
+
+- `logbookStats.js`: `makeEntry` liefert jetzt `topReps` (Satz mit den meisten Wdh. inkl. genau dessen Gewicht), `finishExercise` daraus `bestReps: {date, reps, weight}` je Übung. Alle neuen Felder sind rein abgeleitet — `LOGBOOK_DIGEST_SCHEMA` bleibt 3, Vollsession und Digest rechnen identisch (Test pinnt das).
+- `ExerciseCodex.jsx` Dossier: neue Stat-Kacheln „e1RM ≈" (nur `mode === 'load'`, Epley-Schätzung aus gewichteten Sätzen, als Schätzung gekennzeichnet) und „Beste Wdh." (Untertitel nennt Datum + Gewicht genau dieses Satzes, „ohne Zusatzlast" bei Körpergewicht) — gleichnamige Varianten und Last-/Körpergewicht-Metrike sind so nicht vermischt darstellbar.
+- Bewusst NICHT ergänzt: Haltedauer/Skillstufe-Metriken — Sessions führen keine Zeitfelder, also werden keine erfunden. Volumenlast bleibt Kennzahl, wird nirgends als Recovery-Score benutzt (muscleWeekly zählt Belastungen, unverändert).
+- Bestehende Regeln bewahrt: Warmups raus, Drops mit `drop:true`, failure = Arbeitssatz, Gipfel/Chronik/Records unverändert, mehrere Docs am selben Tag = ein Entry.
+- Tests (5 neue in `logbookStats.test.mjs`): gemischte Satztypen, Körpergewicht ohne erfundene Last, fehlendes Gewicht (Volumen nur aus gewichteten Sätzen), Digest-Identität inkl. topReps/bestReps, mehrere Sessions am selben Tag.
