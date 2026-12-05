@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T12:55:25+00:00",
+  "generated_at": "2026-12-05T13:16:46+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-05T12:55:03Z",
+   "pushed_at": "2026-12-05T13:16:40Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "9976e82e 2026-12-05T13:55:00+01:00"
+   "master_head": "8d3b0b23 2026-12-05T14:16:25+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "9976e82e2126432fc473f95f5ac2dca4e5c5abfe"
+   "sha": "8d3b0b235dc12a8f63c31574f5736ccf0bf78ded"
   },
   "commits": [
+   {
+    "sha": "8d3b0b23",
+    "date": "2026-12-05T14:16:25+01:00",
+    "author": "nimmsel23",
+    "subject": "Merge pull request #166 from Vital-OS/codex/learn-installation-contract"
+   },
+   {
+    "sha": "19f95def",
+    "date": "2026-12-05T13:57:15+01:00",
+    "author": "nimmsel23",
+    "subject": "Merge remote-tracking branch 'origin/master' into codex/learn-installation-contract"
+   },
    {
     "sha": "9976e82e",
     "date": "2026-12-05T13:55:00+01:00",
@@ -36,6 +48,18 @@
     "date": "2026-12-05T13:31:23+01:00",
     "author": "nimmsel23",
     "subject": "feat(analytics): PostHog cookieless & anonym in die PWA (#183) (#189)"
+   },
+   {
+    "sha": "a136c679",
+    "date": "2026-12-05T13:30:47+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: record Dev-Dashboard-Funktionsinventur open item in NEXT.md"
+   },
+   {
+    "sha": "fb1d3b1b",
+    "date": "2026-12-05T13:30:47+01:00",
+    "author": "nimmsel23",
+    "subject": "docs(learn): add PRODUCT.md from impeccable init"
    },
    {
     "sha": "1d9a7eb2",
@@ -120,30 +144,6 @@
     "date": "2026-12-04T14:37:55+01:00",
     "author": "vitalos-org-bot[bot]",
     "subject": "fix(build): preserve Plan imports in standalone Fitness and workers (#168)"
-   },
-   {
-    "sha": "ce767f5b",
-    "date": "2026-12-04T14:29:49+01:00",
-    "author": "nimmsel23",
-    "subject": "refactor(training): SOT nach plan-dev, Resolver auf Nachbar (#153)"
-   },
-   {
-    "sha": "4c23a63e",
-    "date": "2026-12-03T16:38:39Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "fix(ci): raise the minimatch 11 floor to 11.0.8 (#149)"
-   },
-   {
-    "sha": "12ad63f7",
-    "date": "2026-12-03T16:38:29Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "feat(session): theme SessionGate with skills design tokens (#150)"
-   },
-   {
-    "sha": "dae8713b",
-    "date": "2026-12-03T16:28:52+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(ci): do not let Vercel commit statuses block org-bot merges (#151)"
    }
   ],
   "activity": [
@@ -225,43 +225,113 @@
    },
    {
     "day": "2026-12-04",
-    "n": 4
+    "n": 6
    },
    {
     "day": "2026-12-05",
-    "n": 13
+    "n": 17
    }
   ],
   "workflows": [
+   {
+    "name": "Check (Fitness)",
+    "branch": "master",
+    "event": "push",
+    "status": "pending",
+    "conclusion": null,
+    "created_at": "2026-12-05T13:16:42Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47524119575",
+    "sha": "599f784"
+   },
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "pending",
+    "conclusion": null,
+    "created_at": "2026-12-05T13:16:42Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47524119565",
+    "sha": "599f784"
+   },
    {
     "name": "Live Deploy (Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
     "status": "queued",
     "conclusion": null,
-    "created_at": "2026-12-05T12:55:04Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47522172856",
+    "created_at": "2026-12-05T13:16:29Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47524102226",
+    "sha": "8d3b0b2"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T13:09:20Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47523447270",
     "sha": "9976e82"
    },
    {
     "name": "Check (Fitness)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-05T12:55:04Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47522172854",
-    "sha": "9976e82"
+    "branch": "vibe/twa-rebuild-doc",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T13:09:12Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47523435442",
+    "sha": "bc2223e"
    },
    {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-05T12:55:04Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47522172842",
-    "sha": "9976e82"
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/twa-rebuild-doc",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-05T13:09:12Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47523435428",
+    "sha": "bc2223e"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/fitness-product-md",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-05T13:05:30Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47523099807",
+    "sha": "6f52614"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "vibe/fitness-product-md",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T13:05:30Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47523099662",
+    "sha": "6f52614"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "codex/learn-installation-contract",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T13:02:36Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47522831656",
+    "sha": "19f95de"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/learn-installation-contract",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-05T13:02:36Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47522831650",
+    "sha": "19f95de"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -322,16 +392,6 @@
     "created_at": "2026-12-05T12:43:05Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47521139235",
     "sha": "06b61f7"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T12:07:04Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47517926373",
-    "sha": "1d9a7eb"
    },
    {
     "name": "Check (Fitness)",
@@ -542,56 +602,6 @@
     "created_at": "2026-12-05T01:00:00Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47458357753",
     "sha": "9ca4916"
-   },
-   {
-    "name": "Preview (Fitness dev)",
-    "branch": "vibe/f09-mobile-focus",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T00:55:06Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47457803871",
-    "sha": "9ca4916"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "vibe/f09-mobile-focus",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T00:55:06Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47457803771",
-    "sha": "9ca4916"
-   },
-   {
-    "name": "Preview (Fitness dev)",
-    "branch": "vibe/f04-workout-summary",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T00:37:06Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47455672163",
-    "sha": "fca2dfa"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "vibe/f04-workout-summary",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T00:37:06Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47455672126",
-    "sha": "fca2dfa"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "vibe/f04-workout-summary",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-05T00:37:04Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47455667710",
-    "sha": "fca2dfa"
    }
   ],
   "issues": [
@@ -617,7 +627,7 @@
     "number": 172,
     "title": "F11 – Benchmark-Abnahme: Nachtragen, Wiederfinden und Datenmitnahme als Nutzerablauf messen",
     "created_at": "2026-12-04T21:32:52Z",
-    "updated_at": "2026-12-04T21:34:09Z",
+    "updated_at": "2026-12-05T13:11:48Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/fitness-dev/issues/172",
     "author": "nimmsel23"
@@ -679,6 +689,18 @@
   ],
   "pulls": [
    {
+    "number": 193,
+    "title": "docs(twa): APK neu gebaut (nach Checkout-Umzug), erster Geräte-Tester Matthias",
+    "created_at": "2026-12-05T13:09:09Z",
+    "updated_at": "2026-12-05T13:09:23Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fitness-dev/pull/193",
+    "author": "nimmsel23",
+    "head": "vibe/twa-rebuild-doc",
+    "base": "master",
+    "draft": false
+   },
+   {
     "number": 190,
     "title": "deps: bump the minor-and-patch group across 2 directories with 11 updates",
     "created_at": "2026-12-05T12:43:00Z",
@@ -690,20 +712,6 @@
     "url": "https://github.com/Vital-OS/fitness-dev/pull/190",
     "author": "dependabot[bot]",
     "head": "dependabot/npm_and_yarn/minor-and-patch-67d9806cb7",
-    "base": "master",
-    "draft": false
-   },
-   {
-    "number": 166,
-    "title": "fix(learn): keep a single React runtime and preserve app redirects",
-    "created_at": "2026-12-04T12:37:12Z",
-    "updated_at": "2026-12-05T01:00:05Z",
-    "labels": [
-     "merge:B"
-    ],
-    "url": "https://github.com/Vital-OS/fitness-dev/pull/166",
-    "author": "vitalos-org-bot[bot]",
-    "head": "codex/learn-installation-contract",
     "base": "master",
     "draft": false
    },
