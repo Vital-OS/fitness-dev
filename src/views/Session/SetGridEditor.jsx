@@ -28,6 +28,7 @@ export default function SetGridEditor({
   i, setsArr, updateEx, removeSet, addSet, cycleSetType,
   expandHint, patternSummary, isDropSet,
   flashSet, tryExpandReps, stepReps, stepWeight, prevSets = null,
+  exerciseName = '',
 }) {
   // Enter-Navigation zwischen Satz-Feldern (Tabellen-Kalkulation-artig,
   // statt Browser-Default-Tab-Reihenfolge): Reps → Weight derselben Zeile →
@@ -56,6 +57,35 @@ export default function SetGridEditor({
     if (el) el.focus();
     return !!el;
   }
+
+  // F09 — Fokus-Erhalt nur, wenn der Fokus ohnehin im Grid liegt
+  // (Tastatur-Flow): tippt man mobil auf einen Button, bleibt der Fokus wo
+  // er ist — kein unerwünschtes Aufploppen der Tastatur. Desktop-Button-
+  // Klicks landen ebenfalls im Grid (Button = activeElement), ein
+  // Bildschirmleser-Nutzer behält so einen deterministischen Folgefokus.
+  function focusWasInGrid() {
+    return !!containerRef.current?.contains(document.activeElement);
+  }
+
+  function handleRemoveSet(sIdx) {
+    if (focusWasInGrid()) {
+      const nextIdx = Math.min(sIdx, setsArr.length - 2);
+      if (nextIdx >= 0) pendingFocusRef.current = { idx: nextIdx, field: 'reps' };
+    }
+    removeSet(i, sIdx);
+  }
+
+  function handleAddSet() {
+    if (focusWasInGrid()) {
+      pendingFocusRef.current = { idx: setsArr.length, field: 'reps' };
+    }
+    addSet(i);
+  }
+
+  // Eindeutige, screenreader-taugliche Labels: Übung + Satz + Einheit —
+  // ohne sie sind die namensgleichen Felder jeder Zeile nicht unterscheidbar.
+  const exLabel = exerciseName ? `${exerciseName}` : 'Übung';
+  const setLabel = (sIdx, unit) => `${exLabel}, Satz ${sIdx + 1}${unit ? `: ${unit}` : ''}`;
 
   function handleRepsEnter(e, sIdx) {
     if (tryExpandReps(e.target.value, sIdx)) {
@@ -169,6 +199,7 @@ export default function SetGridEditor({
                 type="button"
                 onClick={() => cycleSetType?.(i, sIdx)}
                 title={`Satztyp: ${SET_TYPE_LABELS[setType]} (klicken zum Wechseln)`}
+                aria-label={`${exLabel}, Satz ${sIdx + 1}: Satztyp ${SET_TYPE_LABELS[setType]}`}
                 className="w-6 h-6 rounded-md flex items-center justify-center text-[8px] font-black transition-all"
                 style={{
                   color: typeStyle.color,
@@ -181,10 +212,11 @@ export default function SetGridEditor({
               </button>
 
               {/* Reps */}
-              <div className="relative">
+              <div className="relative min-w-0">
                 <button
                   type="button"
                   onClick={() => stepReps(sIdx, -1)}
+                  aria-label={`${exLabel}, Satz ${sIdx + 1}: Wiederholungen verringern`}
                   className="absolute left-0 top-0 bottom-0 w-9 flex items-center justify-center transition-all z-10 rounded-l-xl"
                   style={{ color: 'var(--dim)', opacity: 0.5 }}
                   onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--accent)'; }}
@@ -197,6 +229,7 @@ export default function SetGridEditor({
                   inputMode="numeric"
                   data-role="reps"
                   data-idx={sIdx}
+                  aria-label={setLabel(sIdx, 'Wiederholungen')}
                   placeholder={prevSet?.reps || (sIdx === 0 ? '5×5' : '—')}
                   value={set.reps || ''}
                   onChange={e => updateEx(i, 'reps', e.target.value, sIdx)}
@@ -205,7 +238,7 @@ export default function SetGridEditor({
                     if (e.key === 'Enter') handleRepsEnter(e, sIdx);
                     else handleVerticalNav(e, sIdx, 'reps');
                   }}
-                  className="w-full text-center font-mono font-black py-2.5 px-9 rounded-xl text-sm outline-none transition-all focus:ring-2 focus:ring-[var(--accent)]"
+                  className="min-w-0 w-full text-center font-mono font-black py-2.5 px-9 rounded-xl text-sm outline-none transition-all focus:ring-2 focus:ring-[var(--accent)]"
                   style={{
                     background: flashReps ? 'rgba(var(--accent-rgb,200,255,0),0.08)' : 'var(--bg2)',
                     border: flashReps ? '1.5px solid var(--accent)' : '1.5px solid var(--line)',
@@ -215,6 +248,7 @@ export default function SetGridEditor({
                 <button
                   type="button"
                   onClick={() => stepReps(sIdx, +1)}
+                  aria-label={`${exLabel}, Satz ${sIdx + 1}: Wiederholungen erhöhen`}
                   className="absolute right-0 top-0 bottom-0 w-9 flex items-center justify-center transition-all z-10 rounded-r-xl"
                   style={{ color: 'var(--dim)', opacity: 0.5 }}
                   onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--accent)'; }}
@@ -240,10 +274,11 @@ export default function SetGridEditor({
               </span>
 
               {/* Weight */}
-              <div className="relative">
+              <div className="relative min-w-0">
                 <button
                   type="button"
                   onClick={() => stepWeight(sIdx, -2.5)}
+                  aria-label={`${exLabel}, Satz ${sIdx + 1}: Gewicht verringern`}
                   className="absolute left-0 top-0 bottom-0 w-9 flex items-center justify-center transition-all z-10 rounded-l-xl"
                   style={{ color: 'var(--dim)', opacity: 0.5 }}
                   onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--accent)'; }}
@@ -256,6 +291,7 @@ export default function SetGridEditor({
                   inputMode="decimal"
                   data-role="weight"
                   data-idx={sIdx}
+                  aria-label={setLabel(sIdx, 'Gewicht in kg (Dezimalpunkt oder Komma)')}
                   placeholder={prevSet?.weight || 'kg'}
                   value={set.weight || ''}
                   onChange={e => updateEx(i, 'weight', e.target.value, sIdx)}
@@ -263,7 +299,7 @@ export default function SetGridEditor({
                     if (e.key === 'Enter') handleWeightEnter(e, sIdx);
                     else handleVerticalNav(e, sIdx, 'weight');
                   }}
-                  className="w-full text-center font-mono font-black py-2.5 px-9 rounded-xl text-sm outline-none transition-all focus:ring-2 focus:ring-[var(--accent)]"
+                  className="min-w-0 w-full text-center font-mono font-black py-2.5 px-9 rounded-xl text-sm outline-none transition-all focus:ring-2 focus:ring-[var(--accent)]"
                   style={{
                     background: flashWeight ? 'rgba(var(--accent-rgb,200,255,0),0.08)' : 'var(--bg2)',
                     border: flashWeight ? '1.5px solid var(--accent)' : '1.5px solid var(--line)',
@@ -273,6 +309,7 @@ export default function SetGridEditor({
                 <button
                   type="button"
                   onClick={() => stepWeight(sIdx, +2.5)}
+                  aria-label={`${exLabel}, Satz ${sIdx + 1}: Gewicht erhöhen`}
                   className="absolute right-0 top-0 bottom-0 w-9 flex items-center justify-center transition-all z-10 rounded-r-xl"
                   style={{ color: 'var(--dim)', opacity: 0.5 }}
                   onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--accent)'; }}
@@ -296,6 +333,7 @@ export default function SetGridEditor({
                 inputMode="numeric"
                 data-role="rir"
                 data-idx={sIdx}
+                aria-label={setLabel(sIdx, 'RIR – Wiederholungen in Reserve')}
                 placeholder={prevSet?.rir ?? '—'}
                 value={set.rir ?? ''}
                 onChange={e => updateEx(i, 'rir', e.target.value, sIdx)}
@@ -303,7 +341,7 @@ export default function SetGridEditor({
                   if (e.key === 'Enter') handleRirEnter(e, sIdx);
                   else handleVerticalNav(e, sIdx, 'rir');
                 }}
-                className="w-full text-center font-mono font-black py-2.5 px-1 rounded-xl text-xs outline-none transition-all focus:ring-2 focus:ring-[var(--accent)]"
+                className="min-w-0 w-full text-center font-mono font-black py-2.5 px-1 rounded-xl text-xs outline-none transition-all focus:ring-2 focus:ring-[var(--accent)]"
                 style={{
                   background: 'var(--bg2)',
                   border: '1.5px solid var(--line)',
@@ -313,7 +351,8 @@ export default function SetGridEditor({
 
               {/* Remove set */}
               <button
-                onClick={() => removeSet(i, sIdx)}
+                onClick={() => handleRemoveSet(sIdx)}
+                aria-label={`${exLabel}, Satz ${sIdx + 1} entfernen`}
                 className="w-6 h-6 rounded-lg flex items-center justify-center transition-all"
                 style={{ color: 'var(--dim)', opacity: 0.3 }}
                 onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--red)'; e.currentTarget.style.background = 'rgba(255,80,80,0.08)'; }}
@@ -328,7 +367,8 @@ export default function SetGridEditor({
 
       {/* Add set */}
       <button
-        onClick={() => addSet(i)}
+        onClick={handleAddSet}
+        aria-label={`${exLabel}: Satz ${setsArr.length + 1} hinzufügen`}
         className="w-full mt-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-[0.2em] flex items-center justify-center gap-1.5 transition-all"
         style={{
           background: 'rgba(var(--accent-rgb,200,255,0),0.04)',

@@ -246,6 +246,7 @@ export default function ExerciseCard({
         stepReps={stepReps}
         stepWeight={stepWeight}
         prevSets={prevSets}
+        exerciseName={ex.name || ''}
       />
 
       {/* Note footer */}
