@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T10:47:59+00:00",
+  "generated_at": "2026-12-05T10:48:53+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-05T10:47:44Z",
+   "pushed_at": "2026-12-05T10:48:05Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "a469c2ef 2026-12-05T11:47:37+01:00"
+   "master_head": "a4d62a1a 2026-12-05T11:47:42+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "a469c2ef1cb486c7d13cfd05230194ec39aa706b"
+   "sha": "a4d62a1a3af7a40521b4785105483fe1ea81fd08"
   },
   "commits": [
+   {
+    "sha": "a4d62a1a",
+    "date": "2026-12-05T11:47:42+01:00",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "chore(touren): Strava-Adapter parken — toter Server-SOT ist kein Feature (#185)"
+   },
    {
     "sha": "a469c2ef",
     "date": "2026-12-05T11:47:37+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-01T15:31:57+01:00",
     "author": "Alpha",
     "subject": "docs: use concise Vercel training project names"
-   },
-   {
-    "sha": "d387f8d2",
-    "date": "2026-12-01T15:05:06+01:00",
-    "author": "Alpha",
-    "subject": "docs: record completed training release cutover and Vercel projects"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-05",
-    "n": 8
+    "n": 9
    }
   ],
   "workflows": [
