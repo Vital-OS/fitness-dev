@@ -52,16 +52,20 @@ export default function ExerciseSearchOverlay({ onSelect, onClose, date }) {
     // Focus input on mount
     inputRef.current?.focus()
     
-    // Load Recents
+    // Load Recents — F10: Dedupe über die stabile ID, nicht den Namen:
+    // gleichnamige Varianten (gleicher Name, verschiedene exercise_id) sind
+    // verschiedene Übungen und bleiben beide erreichbar.
     getSessionHistory(30).then(sessions => {
       const seen = new Set()
       const uniqueEx = []
       sessions.forEach(s => {
         (s.exercises || []).forEach(ex => {
-          if (ex.name && !seen.has(ex.name)) {
-            seen.add(ex.name)
+          const exId = ex.id || ex.exercise_id
+          const dedupeKey = exId || ex.name
+          if (ex.name && !seen.has(dedupeKey)) {
+            seen.add(dedupeKey)
             uniqueEx.push({
-              id: ex.id || ex.exercise_id,
+              id: exId,
               name: ex.name,
               primaryMuscles: ex.primaryMuscles || [],
               source: ex.source || 'recent'
@@ -266,9 +270,18 @@ export default function ExerciseSearchOverlay({ onSelect, onClose, date }) {
                 <div className="space-y-1.5">
                   {results.map((ex, idx) => {
                     const active = selectedIndex === idx
+                    // F10: Varianten unterscheidbar machen — Equipment +
+                    // Zielmuskel als Untertitel, gleichnamige Übungen sind so
+                    // gezielt wählbar. Key über ID+Quelle+Index statt Name
+                    // (gleiche Namen mit verschiedenen IDs kollidieren sonst).
+                    const equipment = [].concat(ex.equipment || []).filter(Boolean)
+                    const variantInfo = [
+                      equipment.slice(0, 2).join(' · '),
+                      (ex.primaryMuscles || ex.primary_muscles || [])[0],
+                    ].filter(Boolean).join(' · ')
                     return (
                       <button
-                        key={ex.id || ex.name}
+                        key={`${ex.source || 'x'}:${ex.id || ex.exercise_id || ex.name}:${idx}`}
                         onClick={() => pick(ex)}
                         onMouseEnter={() => setSelectedIndex(idx)}
                         style={{ animationDelay: `${Math.min(idx, 14) * 12}ms` }}
@@ -286,8 +299,15 @@ export default function ExerciseSearchOverlay({ onSelect, onClose, date }) {
                         <span className={`shrink-0 font-mono text-[10px] tabular-nums w-5 text-right ${active ? 'text-fit-accent' : 'text-fit-dim/40'}`}>
                           {String(idx + 1).padStart(2, '0')}
                         </span>
-                        <span className={`flex-1 min-w-0 truncate text-[13px] ${active ? 'font-semibold text-fit-ink' : 'font-medium text-fit-dim'}`}>
-                          {ex.name}
+                        <span className="flex-1 min-w-0">
+                          <span className={`block truncate text-[13px] ${active ? 'font-semibold text-fit-ink' : 'font-medium text-fit-dim'}`}>
+                            {ex.name}
+                          </span>
+                          {variantInfo && (
+                            <span className="block truncate text-[9px] font-bold uppercase tracking-widest text-fit-dim/40">
+                              {variantInfo}
+                            </span>
+                          )}
                         </span>
                         <span className={`shrink-0 rounded-full px-1.5 py-0.5 text-[8px] font-black uppercase tracking-widest ${
                           active ? 'bg-fit-accent/10 text-fit-accent' : 'bg-fit-bg2 text-fit-dim/60'
@@ -315,11 +335,26 @@ export default function ExerciseSearchOverlay({ onSelect, onClose, date }) {
                     <Search size={32} />
                   </div>
                   <p className="text-sm font-black uppercase tracking-widest text-fit-dim">Keine Übungen gefunden</p>
+                  {/* F10: 0 Treffer erklären — deaktivierte Quellen sind vom
+                      fehlenden Mirror zu unterscheiden, lokale Treffer
+                      bleiben offline nutzbar (Mirror = IndexedDB, Katalog =
+                      gebündelte Daten). */}
+                  {(() => {
+                    let sources = {}
+                    try { sources = JSON.parse(localStorage.getItem(SOURCE_STORAGE_KEY) || '{}') || {} } catch { /* keine Quelle konfiguriert */ }
+                    const disabled = Object.entries(sources).filter(([, v]) => v === false).map(([k]) => SOURCE_LABELS[k] || k)
+                    if (disabled.length === 0) return null
+                    return (
+                      <p className="text-[10px] font-bold uppercase tracking-widest text-fit-dim/50 max-w-xs leading-relaxed">
+                        {`Ausgeschlossen: ${disabled.join(', ')} — in den Quellen-Einstellungen wieder aktivierbar.`}
+                      </p>
+                    )
+                  })()}
                   <button
                     onClick={() => pick({ name: query, isNew: true })}
                     className="mt-2 btn btn-primary px-8"
                   >
-                    "{query}" als neue Übung hinzufügen
+                    &quot;{query}&quot; als neue Übung hinzufügen
                   </button>
                 </div>
               )}
