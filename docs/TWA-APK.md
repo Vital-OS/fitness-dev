@@ -1,6 +1,6 @@
 # TWA-APK: Fitness Centre als Android-App (ohne Play Store)
 
-Stand 2026-11-04. **Gebaut und signiert** (`twa/app-release-signed.apk`, ~1 MB, Package `app.vitalos.fitnesscentre`, Version 1.0.0). Auf einem Gerät noch nicht installiert und geprüft (siehe „Offen“).
+Stand 2026-12-05. **Neu gebaut und signiert** nach dem Checkout-Umzug (`twa/app-release-signed.apk`, ~1 MB, Package `app.vitalos.fitnesscentre`, Version 1.0.0/VersionCode 1; Signatur-SHA-256 unverändert `8B:6F:…:58:0D`, stimmt mit `assetlinks.json` überein). Die APK vom 04.11. ging beim Umzug verloren (Build-Artefakte sind ignoriert). Noch auf keinem Gerät installiert und geprüft (siehe „Offen“) — erster Geräte-Tester: Klient mit Android-Handy (Matthias, abgestimmt 2026-12-05).
 
 ## Zweck
 Die klassische App `https://fitness-aos.web.app` (Fitness Centre, Build `build:firebase`, Hosting-Target `client`) soll sich als
@@ -109,7 +109,7 @@ Für einen Play-Store-Bundle (`.aab`) wäre `./gradlew bundleRelease` und `jarsi
 ## Offen
 - [x] JDK 17 installiert und `~/.bubblewrap/config.json` gefüllt.
 - [x] `assetlinks.json` live, APK gebaut und signiert, Fingerabdruck stimmt überein.
-- [ ] Auf einem Gerät installieren und prüfen: Vollbild ohne Browser-Leiste, Login, Push-Benachrichtigungen. Aktuell ist kein Gerät per adb verbunden.
+- [ ] Auf einem Gerät installieren und prüfen: Vollbild ohne Browser-Leiste, Login, Push-Benachrichtigungen. Kein Gerät per adb hier — erster Realtest läuft über Klienten-Handy (Matthias, Android, 2026-12-05 angefragt).
 - [ ] Package-ID gegen den Prod-Fork abgleichen.
 - [ ] Schlüssel-Backup anlegen (`~/.android/fitness-aos-twa.jks` und `~/.env/fitness-twa.env`).
 - [ ] Bei Bedarf `.aab` für den Play Store bauen.
