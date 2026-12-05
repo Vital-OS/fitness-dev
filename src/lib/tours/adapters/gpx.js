@@ -55,6 +55,10 @@ export async function parseGpxFile(file) {
   return {
     source: 'gpx',
     date,
+    // F06b: stabile Importreferenz — Track-Startzeit als Activity-ID,
+    // Original-Zeitstempel unkonvertiert in startIso (Zeitzone erhalten).
+    activityId: startTime,
+    startIso: startTime,
     distanceKm: distanceKm != null ? round2(distanceKm) : null,
     durationMin,
     avgSpeedKmh,

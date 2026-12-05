@@ -41,12 +41,31 @@ export default function Touren({ onOpenSession }) {
   useEffect(() => { reload(); }, [reload]);
   useEffect(() => { getSettings().then(setSettings).catch(() => setSettings({})); }, []);
 
-  async function handleImportParsed(tour) {
+  /**
+   * F06b: Import ist idempotent — saveCyclingTour prüft gegen die vorhandenen
+   * Touren und liefert { skipped, reason, existing }. Rückgabe-Status:
+   * 'imported' | 'duplicate' (bereits vorhanden, still übersprungen) |
+   * 'skipped' (Konflikt vom Nutzer weggeklickt). Ein 'confirm'-Konflikt wird
+   * dem Nutzer vorgelegt — nie wird still überschrieben oder still angelegt.
+   */
+  async function handleImportParsed(tour, { force = false } = {}) {
     if (tour.distanceKm == null && tour.durationMin == null) {
       throw new Error('Keine verwertbaren Kennzahlen in dieser Datei gefunden.');
     }
-    await saveCyclingTour(tour);
+    const res = await saveCyclingTour(tour, { force });
+    if (res?.skipped) {
+      if (res.reason === 'confirm' && !force) {
+        const ex = res.existing || {};
+        const ok = window.confirm(
+          `Am ${ex.date} existiert bereits eine ähnliche Tour (${ex.distanceKm ?? '?'} km, Quelle: ${ex.source}).\n\nTrotzdem als eigene Tour importieren?`
+        );
+        if (!ok) return 'skipped';
+        return handleImportParsed(tour, { force: true });
+      }
+      return 'duplicate';
+    }
     await reload();
+    return 'imported';
   }
 
   async function handleDelete(tour) {
