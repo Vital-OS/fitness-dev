@@ -19,7 +19,7 @@
   "dependencies": {
     "body-muscles": "^1.0.0",
     "firebase": "^13.4.0",
-    "lucide-react": "^1.77.0",
+    "lucide-react": "^1.78.0",
     "react": ">=18",
     "react-body-highlighter": "^2.0.5",
     "react-dom": ">=18",
