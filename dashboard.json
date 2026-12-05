@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-05T10:48:53+00:00",
+  "generated_at": "2026-12-05T10:58:18+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-05T10:48:05Z",
+   "pushed_at": "2026-12-05T10:57:57Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "a4d62a1a 2026-12-05T11:47:42+01:00"
+   "master_head": "2ea2ab0b 2026-12-05T11:57:55+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "a4d62a1a3af7a40521b4785105483fe1ea81fd08"
+   "sha": "2ea2ab0becd96fc322001a7198d31424a4582c9d"
   },
   "commits": [
+   {
+    "sha": "2ea2ab0b",
+    "date": "2026-12-05T11:57:55+01:00",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "feat(touren): F06b — Importe idempotent über kanonische Importreferenz (#187)"
+   },
    {
     "sha": "a4d62a1a",
     "date": "2026-12-05T11:47:42+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-01T16:41:27Z",
     "author": "vitalos-org-bot[bot]",
     "subject": "fix(ci): ignore Dependabot updates for migrated functions lockfile (#146)"
-   },
-   {
-    "sha": "183d36ed",
-    "date": "2026-12-01T15:31:57+01:00",
-    "author": "Alpha",
-    "subject": "docs: use concise Vercel training project names"
    }
   ],
   "activity": [
@@ -229,39 +229,69 @@
    },
    {
     "day": "2026-12-05",
-    "n": 9
+    "n": 10
    }
   ],
   "workflows": [
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T10:57:59Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47512015846",
+    "sha": "2ea2ab0"
+   },
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-05T10:57:58Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47512015754",
+    "sha": "2ea2ab0"
+   },
    {
     "name": "Check (Fitness)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-05T10:47:46Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47511185207",
-    "sha": "a4d62a1"
+    "created_at": "2026-12-05T10:57:58Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47512015750",
+    "sha": "2ea2ab0"
    },
    {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "pending",
-    "conclusion": null,
-    "created_at": "2026-12-05T10:47:46Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47511185205",
-    "sha": "a4d62a1"
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/f06b-import-idempotent",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-05T10:54:11Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47511715203",
+    "sha": "05c2008"
    },
    {
-    "name": "Live Deploy (Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "pending",
-    "conclusion": null,
-    "created_at": "2026-12-05T10:47:46Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47511185154",
-    "sha": "a4d62a1"
+    "name": "Check (Fitness)",
+    "branch": "vibe/f06b-import-idempotent",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T10:54:11Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47511715138",
+    "sha": "05c2008"
+   },
+   {
+    "name": "Preview (Fitness dev)",
+    "branch": "vibe/f06b-import-idempotent",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-05T10:54:11Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47511715134",
+    "sha": "05c2008"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -552,16 +582,6 @@
     "created_at": "2026-12-04T23:26:00Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47446692616",
     "sha": "128b96a"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "vibe/f01a-satztypen-rir",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-04T23:25:59Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47446689173",
-    "sha": "128b96a"
    }
   ],
   "issues": [
@@ -617,15 +637,6 @@
     "updated_at": "2026-12-05T00:55:40Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/fitness-dev/issues/170",
-    "author": "nimmsel23"
-   },
-   {
-    "number": 164,
-    "title": "F06b – Bestehende FIT/GPX/TCX/Strava-Importe idempotent machen",
-    "created_at": "2026-12-04T03:07:44Z",
-    "updated_at": "2026-12-04T21:45:40Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fitness-dev/issues/164",
     "author": "nimmsel23"
    },
    {
