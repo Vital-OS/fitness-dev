@@ -199,7 +199,7 @@ export default function ExerciseCard({
       />
 
       {/* Header */}
-      <div className="pl-4 pr-3 pt-4 pb-3">
+      <div className="pl-3 sm:pl-4 pr-3 pt-3 sm:pt-4 pb-2 sm:pb-3">
         <ExerciseCardHeader
           ex={ex}
           i={i}
@@ -251,7 +251,7 @@ export default function ExerciseCard({
 
       {/* Note footer */}
       <div
-        className="px-3 pb-3"
+        className="px-2 sm:px-3 pb-2 sm:pb-3"
         style={{ borderTop: setsArr.length > 0 ? '1px solid var(--line)' : 'none', marginTop: setsArr.length > 0 ? 0 : undefined, paddingTop: setsArr.length > 0 ? '10px' : 0 }}
       >
         <div className="grid grid-cols-[minmax(0,120px)_1fr] gap-2">
