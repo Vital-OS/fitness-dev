@@ -57,9 +57,10 @@ TODO.md
 NEXT.md
 .cache/
 
-# TWA (Android): Build-Artefakte und Schlüssel-Symlink
-twa/*.apk
-twa/*.aab
+# TWA (Android): Signierte APK/AAB sind die Verteil-Artefakte für Klienten —
+# bewusst IM Repo (Owner 2026-12-05: "muss man die gitignoren? glaube nicht"),
+# sonst gehen sie wie am 04.11. beim Checkout-Umzug verloren. Schlüssel und
+# generiertes Android-Projekt bleiben ignoriert (regenerierbar/geheim).
 twa/android.keystore
 twa/app/
 twa/build/
