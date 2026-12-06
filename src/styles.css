@@ -158,16 +158,31 @@ html {
     calc(0.75rem + var(--safe-bottom)) max(0.5rem, var(--safe-left));
 }
 
-/* Expand a 24px icon button to a 44px tap without changing the grid. */
+/* Satz-Spalten bleiben 24px, damit das Gewicht lesbar bleibt. Eine zentrierte
+   44px-Fläche kreuzt die 4px-Lücke und liegt auf Reps bzw. RIR. Deshalb nur
+   in der Höhe wachsen, innerhalb der eigenen Spalte. */
 .touch-hit { position: relative; }
 .touch-hit::before {
   content: "";
   position: absolute;
-  left: 50%;
+  left: 0;
+  right: 0;
   top: 50%;
-  width: 44px;
   height: 44px;
-  transform: translate(-50%, -50%);
+  transform: translateY(-50%);
+}
+
+.set-remove {
+  color: var(--dim);
+  background: transparent;
+  opacity: 0.7;
+}
+@media (hover: hover) and (pointer: fine) {
+  .set-remove:hover {
+    color: var(--red);
+    background: rgba(255, 80, 80, 0.08);
+    opacity: 1;
+  }
 }
 
 @media (max-width: 1023px) {

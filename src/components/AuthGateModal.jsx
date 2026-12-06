@@ -82,7 +82,13 @@ export default function AuthGateModal({
 
   return (
     <div
-      className="fixed inset-0 z-[120] flex items-center justify-center overflow-y-auto bg-fit-scrim px-[max(1rem,env(safe-area-inset-right))] py-[max(2rem,env(safe-area-inset-top))] backdrop-blur-xs"
+      className="fixed inset-0 z-[120] flex items-center justify-center overflow-y-auto bg-fit-scrim backdrop-blur-xs"
+      style={{
+        paddingTop: 'max(2rem, env(safe-area-inset-top))',
+        paddingRight: 'max(1rem, env(safe-area-inset-right))',
+        paddingBottom: 'max(2rem, env(safe-area-inset-bottom))',
+        paddingLeft: 'max(1rem, env(safe-area-inset-left))',
+      }}
       onClick={onClose}
       role="presentation"
     >

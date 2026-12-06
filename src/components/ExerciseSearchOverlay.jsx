@@ -152,7 +152,15 @@ export default function ExerciseSearchOverlay({ onSelect, onClose, date }) {
   }
 
   return createPortal(
-    <div className="search-overlay-backdrop fixed inset-0 z-[200] flex flex-col bg-fit-bg/95 backdrop-blur-xl pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]">
+    <div
+      className="search-overlay-backdrop fixed inset-0 z-[200] flex flex-col bg-fit-bg/95 backdrop-blur-xl"
+      style={{
+        paddingTop: 'env(safe-area-inset-top)',
+        paddingRight: 'env(safe-area-inset-right)',
+        paddingBottom: 'env(safe-area-inset-bottom)',
+        paddingLeft: 'env(safe-area-inset-left)',
+      }}
+    >
       {/* Header / Search Bar */}
       <div className="search-overlay-panel sticky top-0 z-10 border-b border-fit-line/50 bg-fit-card/50 p-3 sm:p-4">
         <div className="mx-auto flex max-w-2xl items-center gap-2 sm:gap-4">

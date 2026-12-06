@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
 import { Download } from 'lucide-react';
 
 export function InstallPromptHandler() {
@@ -60,11 +59,8 @@ export function InstallPromptHandler() {
     return null;
   }
 
-  return createPortal(
-    <div
-      className="fixed inset-x-3 z-50 animate-in fade-in slide-in-from-bottom-4 duration-300"
-      style={{ bottom: 'calc(9.75rem + env(safe-area-inset-bottom))' }}
-    >
+  return (
+    <div className="mb-3 animate-in fade-in slide-in-from-bottom-4 duration-300">
       <div className="flex flex-col gap-3 rounded-2xl border border-fit-accent/20 bg-fit-card/95 p-3 shadow-lg backdrop-blur-md sm:flex-row sm:items-center sm:gap-4 sm:p-4">
         <div className="flex min-w-0 items-start gap-3">
           <Download size={20} className="mt-0.5 shrink-0 text-fit-accent" />
@@ -88,7 +84,6 @@ export function InstallPromptHandler() {
           </button>
         </div>
       </div>
-    </div>,
-    document.body
+    </div>
   );
 }

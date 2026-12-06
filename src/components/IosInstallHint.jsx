@@ -22,10 +22,7 @@ export function IosInstallHint() {
   }
 
   return (
-    <div
-      className="fixed inset-x-3 z-50 flex items-center justify-between gap-3 rounded-2xl bg-blue-600 p-3 text-sm text-white"
-      style={{ bottom: 'calc(9.75rem + env(safe-area-inset-bottom))' }}
-    >
+    <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl bg-blue-600 p-3 text-sm text-white">
       <div className="flex-1">
         <p className="font-medium">App installieren</p>
         <p className="text-blue-100 text-xs mt-0.5">

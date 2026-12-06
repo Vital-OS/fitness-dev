@@ -353,10 +353,7 @@ export default function SetGridEditor({
               <button
                 onClick={() => handleRemoveSet(sIdx)}
                 aria-label={`${exLabel}, Satz ${sIdx + 1} entfernen`}
-                className="touch-hit flex h-6 w-6 items-center justify-center rounded-lg transition-all"
-                style={{ color: 'var(--dim)', opacity: 0.7 }}
-                onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--red)'; e.currentTarget.style.background = 'rgba(255,80,80,0.08)'; }}
-                onMouseLeave={e => { e.currentTarget.style.opacity = '0.3'; e.currentTarget.style.color = 'var(--dim)'; e.currentTarget.style.background = 'transparent'; }}
+                className="set-remove touch-hit flex h-6 w-6 items-center justify-center rounded-lg transition-all"
               >
                 <X size={12} />
               </button>
