@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-06T10:33:18+00:00",
+  "generated_at": "2026-12-06T11:23:50+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-06T10:32:58Z",
+   "pushed_at": "2026-12-06T11:23:29Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "5734ecce 2026-12-06T11:32:56+01:00"
+   "master_head": "e13412f6 2026-12-06T12:23:27+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "5734ecce73768c36d17275656f7c9e5dbdf5ff95"
+   "sha": "e13412f638fc044cf6cc8421e9707b3bab5e6513"
   },
   "commits": [
+   {
+    "sha": "e13412f6",
+    "date": "2026-12-06T12:23:27+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(org-bot): classify-Skript auf vos-Vorlagenstand"
+   },
    {
     "sha": "5734ecce",
     "date": "2026-12-06T11:32:56+01:00",
@@ -138,18 +144,12 @@
     "date": "2026-12-05T11:47:42+01:00",
     "author": "vitalos-org-bot[bot]",
     "subject": "chore(touren): Strava-Adapter parken — toter Server-SOT ist kein Feature (#185)"
-   },
-   {
-    "sha": "a469c2ef",
-    "date": "2026-12-05T11:47:37+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(logbuch): F03 — Kodex-Metriken differenziert: e1RM-Schätzung und beste Wdh. ehrlich getrennt (#184)"
    }
   ],
   "activity": [
    {
     "day": "2026-11-16",
-    "n": 8
+    "n": 6
    },
    {
     "day": "2026-11-17",
@@ -229,29 +229,19 @@
    },
    {
     "day": "2026-12-06",
-    "n": 3
+    "n": 4
    }
   ],
   "workflows": [
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-12-06T10:33:07Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47639044250",
-    "sha": "5734ecc"
-   },
    {
     "name": "Check (Fitness)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-06T10:33:00Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47639033354",
-    "sha": "5734ecc"
+    "created_at": "2026-12-06T11:23:32Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47643565609",
+    "sha": "e13412f"
    },
    {
     "name": "Live Deploy (Fitness master)",
@@ -259,8 +249,18 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-06T10:33:00Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47639033230",
+    "created_at": "2026-12-06T11:23:32Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47643565578",
+    "sha": "e13412f"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T11:15:39Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47642847038",
     "sha": "5734ecc"
    },
    {
@@ -462,16 +462,6 @@
     "created_at": "2026-12-05T12:43:05Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47521139293",
     "sha": "06b61f7"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-67d9806cb7",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T12:43:05Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47521139235",
-    "sha": "06b61f7"
    }
   ],
   "issues": [
@@ -559,21 +549,6 @@
   ],
   "pulls": [
    {
-    "number": 190,
-    "title": "deps: bump the minor-and-patch group across 2 directories with 11 updates",
-    "created_at": "2026-12-05T12:43:00Z",
-    "updated_at": "2026-12-06T10:33:03Z",
-    "labels": [
-     "dependencies",
-     "javascript"
-    ],
-    "url": "https://github.com/Vital-OS/fitness-dev/pull/190",
-    "author": "dependabot[bot]",
-    "head": "dependabot/npm_and_yarn/minor-and-patch-67d9806cb7",
-    "base": "master",
-    "draft": false
-   },
-   {
     "number": 152,
     "title": "feat(6pack): Video verschieben, Hash-Routen, Fitness-Kalender anlegen",
     "created_at": "2026-12-02T00:32:23Z",
@@ -582,21 +557,6 @@
     "url": "https://github.com/Vital-OS/fitness-dev/pull/152",
     "author": "nimmsel23",
     "head": "codex/6pack-video-move-calendar",
-    "base": "master",
-    "draft": false
-   },
-   {
-    "number": 141,
-    "title": "deps: bump the minor-and-patch group across 3 directories with 5 updates",
-    "created_at": "2026-12-01T00:34:53Z",
-    "updated_at": "2026-12-06T10:33:03Z",
-    "labels": [
-     "dependencies",
-     "javascript"
-    ],
-    "url": "https://github.com/Vital-OS/fitness-dev/pull/141",
-    "author": "dependabot[bot]",
-    "head": "dependabot/npm_and_yarn/minor-and-patch-fe0130ba1c",
     "base": "master",
     "draft": false
    }
