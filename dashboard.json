@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-06T00:08:50+00:00",
+  "generated_at": "2026-12-06T10:33:18+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-06T00:08:29Z",
+   "pushed_at": "2026-12-06T10:32:58Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "ea29f424 2026-12-06T00:08:27Z"
+   "master_head": "5734ecce 2026-12-06T11:32:56+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "ea29f424e398a0ce72cf947129f181cfcbb99c55"
+   "sha": "5734ecce73768c36d17275656f7c9e5dbdf5ff95"
   },
   "commits": [
+   {
+    "sha": "5734ecce",
+    "date": "2026-12-06T11:32:56+01:00",
+    "author": "nimmsel23",
+    "subject": "ci(dependabot): Fuel-Politik — monthly, minor/patch-Sammel-PR, Majors manuell"
+   },
    {
     "sha": "ea29f424",
     "date": "2026-12-06T00:08:27Z",
@@ -138,18 +144,12 @@
     "date": "2026-12-05T11:47:37+01:00",
     "author": "nimmsel23",
     "subject": "feat(logbuch): F03 — Kodex-Metriken differenziert: e1RM-Schätzung und beste Wdh. ehrlich getrennt (#184)"
-   },
-   {
-    "sha": "7d5cfd6f",
-    "date": "2026-12-05T02:26:29+01:00",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "fix(search): F10 — Übungsvarianten unterscheidbar, Quellen ehrlich erklärt (#181)"
    }
   ],
   "activity": [
    {
     "day": "2026-11-16",
-    "n": 21
+    "n": 8
    },
    {
     "day": "2026-11-17",
@@ -229,10 +229,60 @@
    },
    {
     "day": "2026-12-06",
-    "n": 2
+    "n": 3
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-06T10:33:07Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47639044250",
+    "sha": "5734ecc"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-06T10:33:00Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47639033354",
+    "sha": "5734ecc"
+   },
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-06T10:33:00Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47639033230",
+    "sha": "5734ecc"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-06T10:13:24Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47637282901",
+    "sha": "ea29f42"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "dependabot/npm_and_yarn/minor-and-patch-67d9806cb7",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "startup_failure",
+    "created_at": "2026-12-06T02:17:27Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47597447936",
+    "sha": "06b61f7"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "claude/session-tab-iphone-spacing-2jxfx7",
@@ -242,36 +292,6 @@
     "created_at": "2026-12-06T00:08:34Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47586155573",
     "sha": "876fdb2"
-   },
-   {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-06T00:08:30Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47586151050",
-    "sha": "ea29f42"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-06T00:08:30Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47586150947",
-    "sha": "ea29f42"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T00:08:15Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47586129427",
-    "sha": "0f7026e"
    },
    {
     "name": "Live Deploy (Mini-Apps je Tab)",
@@ -302,26 +322,6 @@
     "created_at": "2026-12-05T22:06:43Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47574990467",
     "sha": "b9b047d"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "dependabot/npm_and_yarn/minor-and-patch-67d9806cb7",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-05T20:54:15Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47568093894",
-    "sha": "06b61f7"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T20:20:37Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47564840300",
-    "sha": "9cdfa80"
    },
    {
     "name": "Check (Fitness)",
@@ -472,36 +472,6 @@
     "created_at": "2026-12-05T12:43:05Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47521139235",
     "sha": "06b61f7"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "vibe/183-posthog-analytics",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T12:06:52Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47517908298",
-    "sha": "9abfd94"
-   },
-   {
-    "name": "Preview (Fitness dev)",
-    "branch": "vibe/183-posthog-analytics",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T12:06:52Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47517908137",
-    "sha": "9abfd94"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "vibe/183-posthog-analytics",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-05T12:06:52Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47517907149",
-    "sha": "9abfd94"
    }
   ],
   "issues": [
@@ -592,7 +562,7 @@
     "number": 190,
     "title": "deps: bump the minor-and-patch group across 2 directories with 11 updates",
     "created_at": "2026-12-05T12:43:00Z",
-    "updated_at": "2026-12-05T20:54:13Z",
+    "updated_at": "2026-12-06T10:33:03Z",
     "labels": [
      "dependencies",
      "javascript"
@@ -619,7 +589,7 @@
     "number": 141,
     "title": "deps: bump the minor-and-patch group across 3 directories with 5 updates",
     "created_at": "2026-12-01T00:34:53Z",
-    "updated_at": "2026-12-05T08:02:34Z",
+    "updated_at": "2026-12-06T10:33:03Z",
     "labels": [
      "dependencies",
      "javascript"
