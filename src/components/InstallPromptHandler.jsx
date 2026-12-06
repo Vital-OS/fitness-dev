@@ -61,23 +61,28 @@ export function InstallPromptHandler() {
   }
 
   return createPortal(
-    <div className="fixed top-20 left-4 right-4 z-50 animate-in fade-in slide-in-from-top-4 duration-300">
-      <div className="bg-fit-accent/10 border border-fit-accent/20 rounded-2xl p-4 flex items-center gap-4 shadow-lg backdrop-blur-xs">
-        <Download size={20} className="text-fit-accent flex-shrink-0" />
-        <div className="flex-1 min-w-0">
-          <p className="text-sm font-bold text-fit-ink">App installieren?</p>
-          <p className="text-xs text-fit-dim mt-1">Direkter Zugriff vom Home-Bildschirm</p>
+    <div
+      className="fixed inset-x-3 z-50 animate-in fade-in slide-in-from-bottom-4 duration-300"
+      style={{ bottom: 'calc(9.75rem + env(safe-area-inset-bottom))' }}
+    >
+      <div className="flex flex-col gap-3 rounded-2xl border border-fit-accent/20 bg-fit-card/95 p-3 shadow-lg backdrop-blur-md sm:flex-row sm:items-center sm:gap-4 sm:p-4">
+        <div className="flex min-w-0 items-start gap-3">
+          <Download size={20} className="mt-0.5 shrink-0 text-fit-accent" />
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-bold text-fit-ink">App installieren?</p>
+            <p className="mt-0.5 text-xs text-fit-dim">Direkter Zugriff vom Home-Bildschirm</p>
+          </div>
         </div>
-        <div className="flex gap-2 flex-shrink-0">
+        <div className="flex gap-2">
           <button
             onClick={handleInstall}
-            className="px-4 py-2 bg-fit-accent text-white rounded-lg font-bold text-xs uppercase active:scale-95 transition-transform"
+            className="min-h-11 flex-1 rounded-xl bg-fit-accent px-4 text-sm font-bold text-black active:scale-95 transition-transform sm:flex-none"
           >
             Ja
           </button>
           <button
             onClick={handleDismiss}
-            className="px-4 py-2 bg-fit-bg2 text-fit-dim rounded-lg font-bold text-xs uppercase active:scale-95 transition-transform border border-fit-line"
+            className="min-h-11 flex-1 rounded-xl border border-fit-line bg-fit-bg2 px-4 text-sm font-bold text-fit-dim active:scale-95 transition-transform sm:flex-none"
           >
             Nein
           </button>

@@ -50,7 +50,7 @@ export default function SessionModeAndPills({
               <button
                 key={s.id ?? 'main'}
                 onClick={() => selectSession(s.id)}
-                className="px-2.5 py-1 rounded-full text-[10px] font-semibold transition-all"
+                className="min-h-11 rounded-full px-3.5 text-xs font-semibold transition-all"
                 style={isSelected
                   ? { background: color + '22', color, border: `1px solid ${color}55` }
                   : { color: 'var(--dim)', border: '1px solid transparent' }}
@@ -59,11 +59,11 @@ export default function SessionModeAndPills({
               </button>
             );
           })}
-          <button onClick={onNew} className="w-6 h-6 rounded-full flex items-center justify-center" style={{ color: 'var(--dim)' }} title="Neues Workout">
+          <button onClick={onNew} className="flex h-11 w-11 items-center justify-center rounded-full" style={{ color: 'var(--dim)' }} title="Neues Workout" aria-label="Neues Workout">
             <Plus size={12} />
           </button>
           {daySessions.some(s => s.id === sessionId) && (
-            <button onClick={onDelete} className="w-6 h-6 rounded-full flex items-center justify-center" style={{ color: 'var(--dim)', opacity: 0.5 }} title="Löschen">
+            <button onClick={onDelete} className="flex h-11 w-11 items-center justify-center rounded-full" style={{ color: 'var(--dim)', opacity: 0.7 }} title="Löschen" aria-label="Workout löschen">
               <X size={12} />
             </button>
           )}

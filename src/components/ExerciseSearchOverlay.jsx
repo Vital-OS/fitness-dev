@@ -152,10 +152,10 @@ export default function ExerciseSearchOverlay({ onSelect, onClose, date }) {
   }
 
   return createPortal(
-    <div className="search-overlay-backdrop fixed inset-0 z-[200] flex flex-col bg-fit-bg/95 backdrop-blur-xl">
+    <div className="search-overlay-backdrop fixed inset-0 z-[200] flex flex-col bg-fit-bg/95 backdrop-blur-xl pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]">
       {/* Header / Search Bar */}
-      <div className="search-overlay-panel p-4 border-b border-fit-line/50 bg-fit-card/50 sticky top-0 z-10">
-        <div className="max-w-2xl mx-auto flex items-center gap-4">
+      <div className="search-overlay-panel sticky top-0 z-10 border-b border-fit-line/50 bg-fit-card/50 p-3 sm:p-4">
+        <div className="mx-auto flex max-w-2xl items-center gap-2 sm:gap-4">
           <div className="relative flex-1 group">
             <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-fit-dim group-focus-within:text-fit-accent transition-colors" />
             <input
@@ -165,7 +165,7 @@ export default function ExerciseSearchOverlay({ onSelect, onClose, date }) {
               onChange={e => setQuery(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="Übung suchen…"
-              className="w-full pl-12 pr-12 py-4 bg-fit-bg2 border border-fit-line rounded-2xl text-lg font-bold text-fit-ink outline-none focus:border-fit-accent focus:ring-4 focus:ring-fit-accent/10 transition-all shadow-xl tracking-tight"
+              className="w-full rounded-2xl border border-fit-line bg-fit-bg2 py-4 pl-12 pr-14 text-lg font-bold tracking-tight text-fit-ink shadow-xl outline-none transition-all focus:border-fit-accent focus:ring-4 focus:ring-fit-accent/10"
             />
             {loading && (
               <div className="absolute right-14 top-1/2 -translate-y-1/2">
@@ -175,7 +175,7 @@ export default function ExerciseSearchOverlay({ onSelect, onClose, date }) {
             {query && !loading && (
               <button
                 onClick={() => setQuery('')}
-                className="absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-fit-line/20 flex items-center justify-center text-fit-dim hover:text-fit-ink hover:bg-fit-line/40 transition-all"
+                className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-fit-line/20 text-fit-dim transition-all hover:bg-fit-line/40 hover:text-fit-ink"
               >
                 <X size={16} />
               </button>
@@ -244,7 +244,7 @@ export default function ExerciseSearchOverlay({ onSelect, onClose, date }) {
               )}
 
               {/* Info / Quick Tips */}
-              <div className="p-8 rounded-[40px] bg-fit-bg2/50 border border-fit-line border-dashed flex flex-col items-center text-center gap-4 opacity-50">
+              <div className="flex flex-col items-center gap-4 rounded-[32px] border border-dashed border-fit-line bg-fit-bg2/50 p-5 text-center opacity-70 sm:p-8">
                 <Dumbbell size={32} className="text-fit-dim" />
                 <p className="text-xs font-bold text-fit-dim max-w-xs leading-relaxed uppercase tracking-widest">
                   Tippe mindestens 2 Buchstaben um die clientseitige Exercise-Suche zu starten.

@@ -119,7 +119,7 @@ export default function ExerciseCardHeader({
           {/* Delete */}
           <button
             onClick={() => removeEx(i)}
-            className="w-8 h-8 rounded-lg flex items-center justify-center transition-all shrink-0"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg transition-all"
             style={{ color: 'var(--dim)' }}
             onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,80,80,0.08)'; e.currentTarget.style.color = 'var(--red)'; }}
             onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--dim)'; }}

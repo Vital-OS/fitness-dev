@@ -654,7 +654,7 @@ export default function App() {
               {/* Foreground Sheet (or normal Tab content) */}
               <div 
                 className={`
-                  ${navMode === 'home' ? 'app-home-sheet fixed inset-0 z-30 overflow-x-hidden transform transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]' : 'p-4 sm:p-10 lg:p-16 max-w-[1600px] mx-auto'}
+                  ${navMode === 'home' ? 'app-home-sheet fixed inset-0 z-30 overflow-x-hidden transform transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]' : 'mx-auto max-w-[1600px] px-3 py-3 sm:p-10 lg:p-16'}
                   ${navMode === 'home' && tab === 'gate' ? 'translate-y-full pointer-events-none' : 'translate-y-0'}
                 `}
               >

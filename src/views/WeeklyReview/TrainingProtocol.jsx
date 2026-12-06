@@ -97,32 +97,32 @@ export default function TrainingProtocol() {
           <div className="flex gap-2">
             {[['before', 'Vorherige Einheiten'], ['after', 'Folgende Einheiten']].map(([v, l]) => (
               <button key={v} onClick={() => setDirection(v)}
-                className={`rounded-full px-3 py-1.5 text-sm font-semibold transition ${direction === v ? 'bg-fit-accent text-black' : 'border border-fit-line text-fit-dim hover:text-ink'}`}>
+                className={`min-h-11 rounded-full px-4 text-sm font-semibold transition ${direction === v ? 'bg-fit-accent text-black' : 'border border-fit-line text-fit-dim hover:text-ink'}`}>
                 {l}
               </button>
             ))}
           </div>
           <label className="grid gap-1 text-xs text-fit-dim">{direction === 'before' ? 'Bis Datum (inkl.)' : 'Ab Datum (inkl.)'}
             <input type="date" value={anchorIso} onChange={(e) => setAnchorIso(e.target.value)}
-              className="rounded-2xl border border-fit-line bg-transparent px-3 py-2 text-sm text-ink" />
+              className="min-h-12 w-full rounded-2xl border border-fit-line bg-transparent px-3 text-base text-ink" />
           </label>
           <label className="grid gap-1 text-xs text-fit-dim">Einheiten
             <input type="number" min={1} max={500} value={count} onChange={(e) => setCount(e.target.value)}
-              className="w-24 rounded-2xl border border-fit-line bg-transparent px-3 py-2 text-sm text-ink" />
+              className="min-h-12 w-28 rounded-2xl border border-fit-line bg-transparent px-3 text-base text-ink" />
           </label>
-          <label className="grid gap-1 text-xs text-fit-dim flex-1 min-w-[200px]">Name (auf dem Protokoll)
+          <label className="grid min-w-0 flex-1 basis-full gap-1 text-xs text-fit-dim sm:basis-auto sm:min-w-[200px]">Name (auf dem Protokoll)
             <input type="text" value={name} placeholder="Vor- und Nachname" onChange={(e) => changeName(e.target.value)}
-              className="rounded-2xl border border-fit-line bg-transparent px-3 py-2 text-sm text-ink" />
+              className="min-h-12 w-full rounded-2xl border border-fit-line bg-transparent px-3 text-base text-ink" />
           </label>
           <button onClick={() => window.print()}
-            className="inline-flex items-center gap-2 rounded-full bg-fit-accent px-5 py-2.5 text-sm font-semibold text-black">
+            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-fit-accent px-5 text-sm font-semibold text-black">
             <Printer className="h-4 w-4" /> Drucken / als PDF
           </button>
         </div>
         <p className="text-xs text-fit-dim">{summary.days} von {Math.max(1, Math.floor(Number(count)) || 40)} gewünschten Einheiten gefunden (1 Trainingstag = 1 Einheit).</p>
       </div>
 
-      <div className="report-sheet mx-auto max-w-[820px] rounded-2xl p-10">
+      <div className="report-sheet mx-auto max-w-[820px] overflow-x-auto rounded-2xl p-4 sm:p-8 md:p-10">
         {sessions === null ? (
           <p style={{ fontStyle: 'italic', color: '#6b7280' }}>Daten werden geladen…</p>
         ) : (

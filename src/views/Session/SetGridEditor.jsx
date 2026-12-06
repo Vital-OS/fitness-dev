@@ -200,7 +200,7 @@ export default function SetGridEditor({
                 onClick={() => cycleSetType?.(i, sIdx)}
                 title={`Satztyp: ${SET_TYPE_LABELS[setType]} (klicken zum Wechseln)`}
                 aria-label={`${exLabel}, Satz ${sIdx + 1}: Satztyp ${SET_TYPE_LABELS[setType]}`}
-                className="w-6 h-6 rounded-md flex items-center justify-center text-[8px] font-black transition-all"
+                className="touch-hit flex h-6 w-6 items-center justify-center rounded-md text-[10px] font-black transition-all"
                 style={{
                   color: typeStyle.color,
                   opacity: typeStyle.opacity,
@@ -353,8 +353,8 @@ export default function SetGridEditor({
               <button
                 onClick={() => handleRemoveSet(sIdx)}
                 aria-label={`${exLabel}, Satz ${sIdx + 1} entfernen`}
-                className="w-6 h-6 rounded-lg flex items-center justify-center transition-all"
-                style={{ color: 'var(--dim)', opacity: 0.3 }}
+                className="touch-hit flex h-6 w-6 items-center justify-center rounded-lg transition-all"
+                style={{ color: 'var(--dim)', opacity: 0.7 }}
                 onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--red)'; e.currentTarget.style.background = 'rgba(255,80,80,0.08)'; }}
                 onMouseLeave={e => { e.currentTarget.style.opacity = '0.3'; e.currentTarget.style.color = 'var(--dim)'; e.currentTarget.style.background = 'transparent'; }}
               >
@@ -369,7 +369,7 @@ export default function SetGridEditor({
       <button
         onClick={handleAddSet}
         aria-label={`${exLabel}: Satz ${setsArr.length + 1} hinzufügen`}
-        className="w-full mt-2 sm:mt-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-[0.2em] flex items-center justify-center gap-1.5 transition-all"
+        className="mt-2 flex min-h-12 w-full items-center justify-center gap-1.5 rounded-xl text-xs font-bold tracking-wide transition-all sm:mt-3"
         style={{
           background: 'rgba(var(--accent-rgb,200,255,0),0.04)',
           border: '1.5px dashed rgba(var(--accent-rgb,200,255,0),0.2)',

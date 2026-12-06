@@ -51,6 +51,17 @@
   white-space: nowrap;
   transition: background .2s, color .2s, border-color .2s, transform .15s;
 }
+@media (max-width: 1023px) {
+  .xa-count { font-size: clamp(52px, 18vw, 88px); }
+  .xa-chip {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .xa-sheet {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+  }
+}
 .xa-chip:hover { border-color: var(--accent-border, var(--accent)); color: var(--ink); }
 .xa-chip:active { transform: scale(.96); }
 .xa-chip[data-on="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 700; }
@@ -113,7 +124,16 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 @media (max-width: 640px) {
-  .xa-sheet { inset: 8% 0 0 0; width: 100%; border-left: 0; border-top: 1px solid var(--line); border-radius: 26px 26px 0 0; animation-name: xa-sheet-up; }
+  .xa-sheet {
+    inset: auto 0 0 0;
+    top: max(8%, env(safe-area-inset-top, 0px));
+    width: 100%;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 26px 26px 0 0;
+    animation-name: xa-sheet-up;
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--mobile-nav-height, 4.5rem));
+  }
 }
 @keyframes xa-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes xa-slide { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }

@@ -93,7 +93,7 @@ export default function MobileNav({ tab, subTab, navigate, navigateSub, swipeHin
       aria-label="Hauptnavigation"
       onTouchStart={onOpenSheet ? onDragStart : undefined}
       onTouchEnd={onOpenSheet ? onDragEnd : undefined}
-      className="mobile-nav lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-fit-card/90 backdrop-blur-2xl border-t border-fit-line/40"
+      className={`mobile-nav lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-fit-card/90 backdrop-blur-2xl border-t border-fit-line/40 ${showMore ? 'mobile-nav-more' : ''}`}
     >
       {onOpenSheet && (
         <button
@@ -117,20 +117,20 @@ export default function MobileNav({ tab, subTab, navigate, navigateSub, swipeHin
       <div
         className="mobile-nav-inner"
       >
-        <div className="flex flex-wrap items-end justify-around">
+        <div className={showMore ? 'grid grid-cols-4 gap-y-1' : 'flex flex-nowrap items-end justify-around'}>
           {rowItems.map(({ id, label, Icon, isActive, onClick }) => (
             <button
               key={id}
               onClick={onClick}
               aria-current={isActive ? 'page' : undefined}
-              className="min-h-12 flex flex-1 flex-col items-center justify-center gap-[5px] px-1 active:scale-90 transition-transform duration-150 min-w-[44px]"
+              className={`min-h-12 min-w-0 flex flex-col items-center justify-center gap-1 px-0.5 active:scale-95 transition-transform duration-150 ${showMore ? 'w-full' : 'flex-1'}`}
             >
               <div className={`flex items-center justify-center rounded-2xl transition-all duration-300 ${
                 isActive ? 'bg-fit-accent w-12 h-8 shadow-lg shadow-fit-accent/30' : 'w-10 h-8'
               }`}>
                 <Icon size={isActive ? 17 : 19} className={isActive ? 'text-black stroke-[2.5]' : 'text-fit-dim stroke-[1.8]'} />
               </div>
-              <span className={`text-[10px] font-bold leading-tight transition-all duration-300 ${
+              <span className={`max-w-full truncate text-[11px] font-bold leading-tight transition-all duration-300 ${
                 isActive ? 'text-fit-accent' : 'text-fit-dim'
               }`}>
                 {label}{id === 'inbox' && <UnreadBadge value={inboxUnread} />}
@@ -142,7 +142,7 @@ export default function MobileNav({ tab, subTab, navigate, navigateSub, swipeHin
             onClick={() => setShowMore((v) => !v)}
             aria-expanded={showMore}
             aria-label={showMore ? 'Zurück zur Hauptnavigation' : 'Weitere Bereiche anzeigen'}
-            className="min-h-12 flex flex-1 flex-col items-center justify-center gap-[5px] px-1 active:scale-90 transition-transform duration-150 min-w-[44px]"
+            className={`min-h-12 min-w-0 flex flex-col items-center justify-center gap-1 px-0.5 active:scale-95 transition-transform duration-150 ${showMore ? 'w-full' : 'flex-1'}`}
           >
             <div className={`flex items-center justify-center rounded-2xl transition-all duration-300 ${
               showMore || isOnOtherTab ? 'bg-fit-accent w-12 h-8 shadow-lg shadow-fit-accent/30' : 'w-10 h-8'
@@ -151,7 +151,7 @@ export default function MobileNav({ tab, subTab, navigate, navigateSub, swipeHin
                 ? <ChevronLeft size={17} className="text-black stroke-[2.5]" />
                 : <MoreHorizontal size={isOnOtherTab ? 17 : 19} className={isOnOtherTab ? 'text-black stroke-[2.5]' : 'text-fit-dim stroke-[1.8]'} />}
             </div>
-            <span className={`text-[10px] font-bold leading-tight transition-all duration-300 ${
+            <span className={`max-w-full truncate text-[11px] font-bold leading-tight transition-all duration-300 ${
               showMore || isOnOtherTab ? 'text-fit-accent' : 'text-fit-dim'
             }`}>
               {showMore ? 'Zurück' : <>Mehr <UnreadBadge value={inboxUnread} /></>}

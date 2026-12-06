@@ -73,7 +73,7 @@ export default function AuthGateModal({
   };
 
   const inputClass =
-    'gb-input w-full bg-transparent border-2 rounded-[3px] px-2.5 py-2 text-[12px] font-bold font-mono tracking-wider outline-none';
+    'gb-input min-h-12 w-full rounded-[3px] border-2 bg-transparent px-3 py-2.5 text-base font-bold font-mono tracking-wide outline-none';
   const inputStyle = {
     borderColor: GB.inkMid,
     color: GB.ink,
@@ -82,7 +82,7 @@ export default function AuthGateModal({
 
   return (
     <div
-      className="fixed inset-0 z-[120] flex items-center justify-center bg-fit-scrim px-4 py-8 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 z-[120] flex items-center justify-center overflow-y-auto bg-fit-scrim px-[max(1rem,env(safe-area-inset-right))] py-[max(2rem,env(safe-area-inset-top))] backdrop-blur-xs"
       onClick={onClose}
       role="presentation"
     >
