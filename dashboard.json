@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-07T16:13:37+00:00",
+  "generated_at": "2026-12-07T16:23:41+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-07T04:28:00Z",
+   "pushed_at": "2026-12-07T16:23:18Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "ed7ebbd3 2026-12-07T04:18:10Z"
+   "master_head": "10390185 2026-12-07T16:23:15Z"
   },
   "work": {
    "branch": "master",
-   "sha": "ed7ebbd3e2d5137da2f4b8b2f2c269511fc62cdd"
+   "sha": "10390185a766e82663cc64072ac72843e33050d4"
   },
   "commits": [
+   {
+    "sha": "10390185",
+    "date": "2026-12-07T16:23:15Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "fix(deps): hebe minimatch auf 11.0.10 und websocket-driver auf 0.8.3 (#200)"
+   },
    {
     "sha": "ed7ebbd3",
     "date": "2026-12-07T04:18:10Z",
@@ -138,12 +144,6 @@
     "date": "2026-12-05T12:27:51+01:00",
     "author": "vitalos-org-bot[bot]",
     "subject": "test(benchmark): F11 — Abnahmeszenario als Datenfluss-Test + Protokoll (#188)"
-   },
-   {
-    "sha": "2ea2ab0b",
-    "date": "2026-12-05T11:57:55+01:00",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "feat(touren): F06b — Importe idempotent über kanonische Importreferenz (#187)"
    }
   ],
   "activity": [
@@ -229,10 +229,60 @@
    },
    {
     "day": "2026-12-07",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-fitness-dev-minimatch-wsdriver",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T16:23:24Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47865823077",
+    "sha": "36077db"
+   },
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-07T16:23:19Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47865804576",
+    "sha": "1039018"
+   },
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-07T16:23:19Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47865804415",
+    "sha": "1039018"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-07T16:23:19Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47865804403",
+    "sha": "1039018"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T16:23:01Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47865741430",
+    "sha": "ed7ebbd"
+   },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
@@ -242,16 +292,6 @@
     "created_at": "2026-12-07T10:28:50Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47800552903",
     "sha": "ed7ebbd"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-fix-fitness-dev-minimatch-wsdriver",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T04:28:14Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47749491826",
-    "sha": "36077db"
    },
    {
     "name": "Check (Fitness)",
@@ -282,36 +322,6 @@
     "created_at": "2026-12-07T04:18:17Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47748317922",
     "sha": "137ea41"
-   },
-   {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T04:18:14Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47748312247",
-    "sha": "ed7ebbd"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T04:18:14Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47748311932",
-    "sha": "ed7ebbd"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T04:17:56Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47748277716",
-    "sha": "e13412f"
    },
    {
     "name": "Check (Fitness)",
@@ -374,16 +384,6 @@
     "sha": "876fdb2"
    },
    {
-    "name": "Live Deploy (Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T23:17:51Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47581646188",
-    "sha": "0f7026e"
-   },
-   {
     "name": "Check (Fitness)",
     "branch": "claude/session-tab-iphone-spacing-2jxfx7",
     "event": "pull_request",
@@ -422,26 +422,6 @@
     "created_at": "2026-12-05T13:49:39Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47527099349",
     "sha": "6dc7db9"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "vibe/twa-apk-artifact",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T13:26:40Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47525038935",
-    "sha": "9f2eebd"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "vibe/twa-apk-artifact",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "startup_failure",
-    "created_at": "2026-12-05T13:26:40Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47525038868",
-    "sha": "9f2eebd"
    }
   ],
   "issues": [
@@ -528,18 +508,6 @@
    }
   ],
   "pulls": [
-   {
-    "number": 200,
-    "title": "fix(deps): hebe minimatch auf 11.0.10 und websocket-driver auf 0.8.3",
-    "created_at": "2026-12-07T04:28:11Z",
-    "updated_at": "2026-12-07T04:29:24Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fitness-dev/pull/200",
-    "author": "vitalos-org-bot[bot]",
-    "head": "codex/ci-fix-fitness-dev-minimatch-wsdriver",
-    "base": "master",
-    "draft": false
-   },
    {
     "number": 198,
     "title": "fix(ui): Handy-Bedienung durchs Frontend",
