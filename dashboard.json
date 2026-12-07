@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-07T04:18:35+00:00",
+  "generated_at": "2026-12-07T16:13:37+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-07T04:18:12Z",
+   "pushed_at": "2026-12-07T04:28:00Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -149,7 +149,7 @@
   "activity": [
    {
     "day": "2026-11-17",
-    "n": 3
+    "n": 1
    },
    {
     "day": "2026-11-18",
@@ -234,6 +234,46 @@
   ],
   "workflows": [
    {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T10:28:50Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47800552903",
+    "sha": "ed7ebbd"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-fitness-dev-minimatch-wsdriver",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T04:28:14Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47749491826",
+    "sha": "36077db"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "codex/ci-fix-fitness-dev-minimatch-wsdriver",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T04:28:14Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47749491748",
+    "sha": "36077db"
+   },
+   {
+    "name": "Preview (Fitness dev)",
+    "branch": "codex/ci-fix-fitness-dev-minimatch-wsdriver",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T04:28:14Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47749491745",
+    "sha": "36077db"
+   },
+   {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/org-bot-pr-race",
     "event": "pull_request_target",
@@ -247,8 +287,8 @@
     "name": "Live Deploy (Fitness master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-07T04:18:14Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47748312247",
     "sha": "ed7ebbd"
@@ -257,8 +297,8 @@
     "name": "Check (Fitness)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-07T04:18:14Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47748311932",
     "sha": "ed7ebbd"
@@ -271,16 +311,6 @@
     "conclusion": "success",
     "created_at": "2026-12-07T04:17:56Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47748277716",
-    "sha": "e13412f"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T01:08:17Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47727003176",
     "sha": "e13412f"
    },
    {
@@ -499,6 +529,18 @@
   ],
   "pulls": [
    {
+    "number": 200,
+    "title": "fix(deps): hebe minimatch auf 11.0.10 und websocket-driver auf 0.8.3",
+    "created_at": "2026-12-07T04:28:11Z",
+    "updated_at": "2026-12-07T04:29:24Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fitness-dev/pull/200",
+    "author": "vitalos-org-bot[bot]",
+    "head": "codex/ci-fix-fitness-dev-minimatch-wsdriver",
+    "base": "master",
+    "draft": false
+   },
+   {
     "number": 198,
     "title": "fix(ui): Handy-Bedienung durchs Frontend",
     "created_at": "2026-12-06T22:54:02Z",
@@ -536,7 +578,11 @@
   "ai": null,
   "ai_at": null
  },
- "inventory": {},
+ "inventory": {
+  "status": "failed",
+  "attempted_at": "2026-12-07T16:13:46Z",
+  "source_sha": "ed7ebbd3"
+ },
  "product": [
   {
    "title": "",
