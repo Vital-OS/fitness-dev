@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-09T16:14:57+00:00",
+  "generated_at": "2026-12-09T18:26:11+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-09T16:14:38Z",
+   "pushed_at": "2026-12-09T17:21:58Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -234,11 +234,21 @@
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/vos-training-client",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-09T17:22:14Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48360781104",
+    "sha": "0f2a9d9"
+   },
+   {
     "name": "Live Deploy (Fitness master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-09T16:14:39Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48346524041",
     "sha": "62e7dbb"
@@ -247,8 +257,8 @@
     "name": "Live Deploy (Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "queued",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-09T16:14:39Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48346523927",
     "sha": "62e7dbb"
@@ -257,8 +267,8 @@
     "name": "Check (Fitness)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-09T16:14:39Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48346523663",
     "sha": "62e7dbb"
@@ -271,16 +281,6 @@
     "conclusion": "success",
     "created_at": "2026-12-09T16:09:44Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48345469746",
-    "sha": "3356344"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "vibe/vos-training-client",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T16:09:42Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48345462640",
     "sha": "3356344"
    },
    {
@@ -507,7 +507,20 @@
     "author": "nimmsel23"
    }
   ],
-  "pulls": [],
+  "pulls": [
+   {
+    "number": 203,
+    "title": "docs: Session-Handoff — vos-training Klienten-App LIVE",
+    "created_at": "2026-12-09T17:22:10Z",
+    "updated_at": "2026-12-09T17:22:10Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fitness-dev/pull/203",
+    "author": "vitalos-org-bot[bot]",
+    "head": "vibe/vos-training-client",
+    "base": "master",
+    "draft": false
+   }
+  ],
   "live_sites": [
    "https://fitness-aos.web.app",
    "https://learn-vos.web.app",
@@ -528,8 +541,15 @@
   }
  },
  "assessment": {
-  "status": "green",
-  "signals": [],
+  "status": "red",
+  "signals": [
+   {
+    "level": "red",
+    "key": "ci:Live Deploy (Fitness master):master",
+    "text": "„Live Deploy (Fitness master)“ auf master ist rot (failure, 62e7dbb)",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48346524041"
+   }
+  ],
   "ai": null,
   "ai_at": null
  },
