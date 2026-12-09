@@ -51,7 +51,7 @@ const screenWelcome = () => `
     <div class="hero">
       <div class="hero-mark" aria-hidden="true">${ICONS.logo}</div>
       <h1>Willkommen</h1>
-      <p>Hier findest du deinen Trainingsplan von Daniel — einfach, auf deinem Handy.</p>
+      <p>Hier findest du deinen Trainingsplan von deinem Coach — einfach, auf deinem Handy.</p>
       <div class="cta">
         <button class="btn btn-primary btn-full" data-act="signin">Mit Google anmelden</button>
         <p>Nur beim ersten Mal. Danach bleibst du angemeldet — auch offline.</p>
@@ -69,7 +69,7 @@ const screenEmpty = () => `
       <h2>${state.error ? 'Plan konnte nicht geladen werden' : 'Noch kein Plan für dich'}</h2>
       <p>${state.error
         ? 'Prüf deine Verbindung und versuch es noch einmal.'
-        : 'Daniel stellt deinen Trainingsplan bereit, sobald ihr startet — danach erscheint er hier automatisch.'}</p>
+        : 'Dein Coach stellt deinen Trainingsplan bereit, sobald ihr startet — danach erscheint er hier automatisch.'}</p>
       ${state.error ? `<div class="cta"><button class="btn btn-secondary btn-full" data-act="retry">Erneut versuchen</button></div>` : ''}
     </div>
   </main>`;
@@ -90,7 +90,7 @@ const versionChip = () => {
   return `
     <div class="note-card note-card--gold head--mb">
       <span class="tag tag-gold">Neu · Plan-Version ${v}</span>
-      <p>Daniel hat eine neue Version deines Plans bereitgestellt.</p>
+      <p>Dein Coach hat eine neue Version deines Plans bereitgestellt.</p>
       <button class="btn btn-secondary btn-full" data-act="confirm-version">Gelesen — bestätigen</button>
     </div>`;
 };
@@ -111,7 +111,7 @@ const screenToday = () => {
   if (s.state === 'none') {
     return `<main class="screen" id="main" tabindex="-1">
       <div class="hero hero--mid"><h2>Dein Plan wird gerade vorbereitet</h2>
-      <p>Daniel hat noch keine Trainingstage hinterlegt.</p></div>
+      <p>Dein Coach hat noch keine Trainingstage hinterlegt.</p></div>
     </main>${tabBar()}`;
   }
 
@@ -187,7 +187,7 @@ const screenPlan = () => {
       </div>
       ${plan?.description ? `
         <div class="note-card head--mb">
-          <p class="kicker">Hinweis von Daniel</p>
+          <p class="kicker">Hinweis von deinem Coach</p>
           <p>${esc(plan.description)}</p>
         </div>` : ''}
       <div class="stack">
@@ -231,18 +231,18 @@ const sheetEl = () => {
         <div class="sheet-row"><span>App installieren</span><span class="value">${esc(installHint)}</span></div>
         <div class="stack">
           <label class="field">
-            <span class="label">Rückmeldung an Daniel — Frage zum Plan, eine Übung, ein Termin</span>
-            <textarea class="textarea" data-input="note" maxlength="2000" placeholder="Schreib Daniel kurz, was dich beschäftigt …">${esc(state.note)}</textarea>
+            <span class="label">Rückmeldung an deinen Coach — Frage zum Plan, eine Übung, ein Termin</span>
+            <textarea class="textarea" data-input="note" maxlength="2000" placeholder="Schreib deinem Coach kurz, was dich beschäftigt …">${esc(state.note)}</textarea>
           </label>
           ${state.noteStatus === 'sent'
-            ? '<p role="status" class="tag tag-gold">Gesendet. Daniel liest es im Coaching.</p>'
+            ? '<p role="status" class="tag tag-gold">Gesendet. Dein Coach liest es im Coaching.</p>'
             : state.noteStatus === 'error'
               ? '<p class="error-line" role="alert">Konnte nicht gespeichert werden — versuch es später noch einmal (offline?).</p>'
               : ''}
           <button class="btn btn-secondary btn-full" data-act="send-note" ${state.note.trim() ? '' : 'disabled'}>Senden</button>
         </div>
         <button class="btn btn-secondary btn-full" data-act="signout">Abmelden</button>
-        <p class="foot-note">Mein Training · von Daniel Nimmrichter · VitalOS</p>
+        <p class="foot-note">Mein Training · von deinem Coach · VitalOS</p>
       </div>
     </dialog>`;
 };
