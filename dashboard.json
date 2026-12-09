@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-08T17:14:08+00:00",
+  "generated_at": "2026-12-09T02:42:51+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-08T17:13:49Z",
+   "pushed_at": "2026-12-09T02:42:29Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "89212cef 2026-12-08T17:13:47Z"
+   "master_head": "6650cec8 2026-12-09T02:42:27Z"
   },
   "work": {
    "branch": "master",
-   "sha": "89212cef87e953d22d2bacdfa7dfa97f86ab5613"
+   "sha": "6650cec817aa7d86d8346b8f4e8a4257c6367e8d"
   },
   "commits": [
+   {
+    "sha": "6650cec8",
+    "date": "2026-12-09T02:42:27Z",
+    "author": "nimmsel23",
+    "subject": "fix(ui): Handy-Bedienung durchs Frontend (#198)"
+   },
    {
     "sha": "89212cef",
     "date": "2026-12-08T17:13:47Z",
@@ -138,19 +144,9 @@
     "date": "2026-12-05T13:30:47+01:00",
     "author": "nimmsel23",
     "subject": "docs: record Dev-Dashboard-Funktionsinventur open item in NEXT.md"
-   },
-   {
-    "sha": "fb1d3b1b",
-    "date": "2026-12-05T13:30:47+01:00",
-    "author": "nimmsel23",
-    "subject": "docs(learn): add PRODUCT.md from impeccable init"
    }
   ],
   "activity": [
-   {
-    "day": "2026-11-18",
-    "n": 0
-   },
    {
     "day": "2026-11-19",
     "n": 3
@@ -230,18 +226,22 @@
    {
     "day": "2026-12-08",
     "n": 1
+   },
+   {
+    "day": "2026-12-09",
+    "n": 1
    }
   ],
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/org-bot-cursor-prefix",
+    "branch": "cursor/mobile-frontend-8327",
     "event": "pull_request_target",
-    "status": "queued",
-    "conclusion": null,
-    "created_at": "2026-12-08T17:13:56Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48115743577",
-    "sha": "f157ec3"
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-09T02:42:35Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48215239983",
+    "sha": "39e3543"
    },
    {
     "name": "Check (Fitness)",
@@ -249,9 +249,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-08T17:13:51Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48115727581",
-    "sha": "89212ce"
+    "created_at": "2026-12-09T02:42:32Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48215233512",
+    "sha": "6650cec"
    },
    {
     "name": "Live Deploy (Fitness master)",
@@ -259,9 +259,19 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-08T17:13:51Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48115727556",
-    "sha": "89212ce"
+    "created_at": "2026-12-09T02:42:31Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48215232852",
+    "sha": "6650cec"
+   },
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-09T02:42:31Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48215232779",
+    "sha": "6650cec"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -269,9 +279,9 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-08T17:13:33Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48115669696",
-    "sha": "1039018"
+    "created_at": "2026-12-09T02:42:09Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48215183462",
+    "sha": "89212ce"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -279,9 +289,19 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-08T10:48:52Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48043529646",
-    "sha": "1039018"
+    "created_at": "2026-12-08T22:19:02Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48175033397",
+    "sha": "89212ce"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/org-bot-cursor-prefix",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-08T17:13:56Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48115743577",
+    "sha": "f157ec3"
    },
    {
     "name": "Check (Fitness)",
@@ -302,16 +322,6 @@
     "created_at": "2026-12-07T16:23:24Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47865823077",
     "sha": "36077db"
-   },
-   {
-    "name": "Live Deploy (Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T16:23:19Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47865804415",
-    "sha": "1039018"
    },
    {
     "name": "Check (Fitness)",
@@ -371,16 +381,6 @@
     "conclusion": "success",
     "created_at": "2026-12-06T23:02:50Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47713763620",
-    "sha": "39e3543"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "cursor/mobile-frontend-8327",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T23:02:49Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47713761722",
     "sha": "39e3543"
    },
    {
@@ -507,20 +507,7 @@
     "author": "nimmsel23"
    }
   ],
-  "pulls": [
-   {
-    "number": 198,
-    "title": "fix(ui): Handy-Bedienung durchs Frontend",
-    "created_at": "2026-12-06T22:54:02Z",
-    "updated_at": "2026-12-06T23:04:12Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fitness-dev/pull/198",
-    "author": "nimmsel23",
-    "head": "cursor/mobile-frontend-8327",
-    "base": "master",
-    "draft": false
-   }
-  ],
+  "pulls": [],
   "live_sites": [
    "https://fitness-aos.web.app",
    "https://learn-vos.web.app",
