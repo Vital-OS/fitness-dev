@@ -100,7 +100,8 @@ const patch = (file, replacements) => {
   writeFileSync(resolve(out, file), text)
 }
 patch('index.html', [
-  ['./app.js', `./${appJs}`],
+  // Quelle referenziert ./js/main.js (vite-dev-fähig); im dist zeigt sie auf das gebündelte Hash-File.
+  ['./js/main.js', `./${appJs}`],
   ['./design/tokens.css', tokensCss],
   ['./design/kit.css', kitCss],
 ])
