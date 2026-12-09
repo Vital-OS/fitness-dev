@@ -1,4 +1,8 @@
+- [ ] vos-training Klienten-App: PR/Deploy erst nach Owner-Review (Branch `vibe/vos-training-client` gepusht, `f40ca15b`; Master-Merge = Live-Deploy über deploy-miniapps.yml; Review-Pfad: `node scripts/build-miniapp.mjs training` + `dist-training/?demo`, optional Firebase-Hosting-Preview-Kanal).
+- [ ] Klienten-App: echte Konto-Abnahme nach Deploy (Google-Login am echten Target, iOS-Safari-Install) — lokal war wegen leerer `firebase.config.js` nur Demo-Render verifizierbar; CSP-Header prüft erst das Live-Target mit.
+- [ ] Klienten-App V2 (Ideen in `client-plan/docs/DESIGN.md`): Zugang per Kurzcode via coach-api (Custom Token), Mikrozyklus-/Deload-Anzeige, mehrere aktive Pläne.
 - [x] Issue #104: Biome-Formatierung scripts/portal.mjs behoben (Check grün, dev→master Auto-Promote freigegeben)
+
 - [x] Issue #104: geschlossen (dev=master, Check & Live Deploy grün)
 - [x] #104 Wiederholungsursache: `vos-portal` kopiert `~/vitalos/scripts/vos-portal.mjs` unformatiert nach `scripts/portal.mjs` → `biome.json` nimmt die verteilte Kopie aus; Kopie = Meta-SOT `9f64107` (AL 2026-11-13).
 - ~~Vite-8 test-sixpack-selection~~: esbuild.transform statt transformWithEsbuild.
