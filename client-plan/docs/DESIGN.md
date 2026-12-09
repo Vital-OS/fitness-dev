@@ -2,7 +2,7 @@
 
 Stand: 2026-12-09 (Vibe). Erst blind entworfen (Owner-Weisung: frisch denken, weg
 vom Session-Tab-Schlammasel), danach an die bestehenden Org-Verträge angeglichen.
-Design-Kit: `../design/README.md`.
+Design-Kit: `../public/design/README.md`.
 
 ## Leitgedanke
 

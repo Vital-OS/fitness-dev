@@ -58,8 +58,8 @@ mkdirSync(resolve(out, 'icons'), { recursive: true })
 cpSync(resolve(src, 'index.html'), resolve(out, 'index.html'))
 cpSync(resolve(src, 'manifest.webmanifest'), resolve(out, 'manifest.webmanifest'))
 cpSync(resolve(src, 'sw.js'), resolve(out, 'sw.js'))
-cpSync(resolve(src, 'design', 'tokens.css'), resolve(out, 'design', 'tokens.css'))
-cpSync(resolve(src, 'design', 'kit.css'), resolve(out, 'design', 'kit.css'))
+cpSync(resolve(src, 'public', 'design', 'tokens.css'), resolve(out, 'design', 'tokens.css'))
+cpSync(resolve(src, 'public', 'design', 'kit.css'), resolve(out, 'design', 'kit.css'))
 for (const icon of readdirSync(resolve(src, 'icons'))) {
   cpSync(resolve(src, 'icons', icon), resolve(out, 'icons', icon))
 }
