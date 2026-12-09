@@ -8,7 +8,12 @@ import * as api from './data.js';
 import { demoUser, demoPlan, demoCompletions } from './demo.js';
 
 const $app = document.getElementById('app');
-const DEMO = new URLSearchParams(location.search).has('demo');
+// Deploytes Target (web.app/firebaseapp.com) = echte App mit Google-Login.
+// Alles andere (localhost, LAN-/Tailnet-IPs, jeder Dev-Server) startet OHNE Login
+// direkt in der Demo — der Login-Test gehört auf das deployte Target, nicht auf dev.
+// `?demo` erzwingt die Demo zusätzlich auch auf dem deployten Target (Review ohne Konto).
+const PROD_TARGET = /(^|\.)web\.app$/.test(location.hostname) || /(^|\.)firebaseapp\.com$/.test(location.hostname);
+const DEMO = !PROD_TARGET || new URLSearchParams(location.search).has('demo');
 
 const state = {
   user: null,
