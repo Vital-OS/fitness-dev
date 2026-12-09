@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mein Training</title>
+  <meta name="description" content="Dein Trainingsplan von Daniel — einfach auf deinem Handy.">
+  <meta name="theme-color" content="#0c1211">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Training">
+  <link rel="stylesheet" href="./design/tokens.css">
+  <link rel="stylesheet" href="./design/kit.css">
+</head>
+<body>
+  <div id="app" class="boot" aria-busy="true">
+    <p class="boot-msg">Lade…</p>
+  </div>
+  <noscript>
+    <div class="state"><p class="boot-msg">Diese App braucht JavaScript. Bitte aktiviere JavaScript und lade die Seite neu.</p></div>
+  </noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
