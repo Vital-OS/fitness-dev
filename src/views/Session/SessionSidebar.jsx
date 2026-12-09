@@ -25,7 +25,7 @@ export default function SessionSidebar({
       {onClose && (
         <div className="flex items-center justify-between px-6 pt-2 pb-4">
           <span className="text-[10px] font-black uppercase tracking-[0.2em] text-fit-dim/40">Session Details</span>
-          <button onClick={onClose} className="w-8 h-8 rounded-xl bg-fit-bg2 flex items-center justify-center text-fit-dim hover:text-ink transition-colors">
+          <button onClick={onClose} className="flex h-11 w-11 items-center justify-center rounded-xl bg-fit-bg2 text-fit-dim transition-colors hover:text-ink" aria-label="Schließen">
             <X size={16} />
           </button>
         </div>
@@ -45,7 +45,7 @@ export default function SessionSidebar({
             </label>
             <div className="relative">
               <input type="text" value={location} placeholder="z.B. Home Gym" onChange={e => setLocation(e.target.value)}
-                className="w-full p-4 rounded-2xl border text-sm font-bold bg-fit-bg2 border-fit-line text-fit-ink focus:border-accent focus:bg-card outline-none transition-all"
+                className="w-full p-4 rounded-2xl border text-base font-semibold bg-fit-bg2 border-fit-line text-fit-ink focus:border-accent focus:bg-card outline-none transition-all"
                 style={{ paddingRight: gpsMapsUrl ? '3.25rem' : undefined }} />
               {gpsMapsUrl && (
                 <a href={gpsMapsUrl} target="_blank" rel="noopener noreferrer" title="In Google Maps öffnen"
@@ -63,9 +63,9 @@ export default function SessionSidebar({
               </label>
               <div className="grid grid-cols-2 gap-2">
                 <input type="time" value={startVal} aria-label="Beginn" onChange={e => changeTimes(e.target.value, endVal)}
-                  className="w-full p-4 rounded-2xl border text-sm font-bold bg-fit-bg2 border-fit-line text-fit-ink focus:border-accent focus:bg-card outline-none transition-all" />
+                  className="w-full p-4 rounded-2xl border text-base font-semibold bg-fit-bg2 border-fit-line text-fit-ink focus:border-accent focus:bg-card outline-none transition-all" />
                 <input type="time" value={endVal} aria-label="Ende" onChange={e => changeTimes(startVal, e.target.value)}
-                  className="w-full p-4 rounded-2xl border text-sm font-bold bg-fit-bg2 border-fit-line text-fit-ink focus:border-accent focus:bg-card outline-none transition-all" />
+                  className="w-full p-4 rounded-2xl border text-base font-semibold bg-fit-bg2 border-fit-line text-fit-ink focus:border-accent focus:bg-card outline-none transition-all" />
               </div>
               {timesInvalid && <p className="mt-2 ml-1 text-[11px] font-semibold text-red-400">Ende muss nach dem Beginn liegen.</p>}
             </div>
@@ -77,7 +77,7 @@ export default function SessionSidebar({
             </label>
             <div className="relative">
               <input type="number" value={duration} placeholder="Minuten" onChange={e => setDuration(e.target.value)}
-                className="w-full p-4 pr-14 rounded-2xl border text-sm font-bold bg-fit-bg2 border-fit-line text-fit-ink focus:border-accent focus:bg-card outline-none transition-all" />
+                className="w-full p-4 pr-14 rounded-2xl border text-base font-semibold bg-fit-bg2 border-fit-line text-fit-ink focus:border-accent focus:bg-card outline-none transition-all" />
               <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-black text-fit-dim/30 uppercase tracking-widest">MIN</span>
             </div>
           </div>
@@ -88,7 +88,7 @@ export default function SessionSidebar({
                 <CalendarDays size={12} /> Trainingsdatum
               </label>
               <input type="date" value={moveDate} aria-label="Trainingsdatum" onChange={e => setMoveDate(e.target.value)}
-                className="w-full p-4 rounded-2xl border text-sm font-bold bg-fit-bg2 border-fit-line text-fit-ink focus:border-accent focus:bg-card outline-none transition-all" />
+                className="w-full p-4 rounded-2xl border text-base font-semibold bg-fit-bg2 border-fit-line text-fit-ink focus:border-accent focus:bg-card outline-none transition-all" />
               <p className="mt-2 ml-1 text-[11px] font-medium text-fit-dim/70">Die Einheit bleibt dieselbe. Beginn und Ende behalten die Uhrzeit.</p>
               <button type="button" disabled={!moveDate || moveDate === date || dateMoveBusy}
                 onClick={() => onCorrectDate?.(moveDate)}
@@ -135,7 +135,7 @@ export default function SessionSidebar({
               <FileText size={12} /> Notizen
             </label>
             <textarea value={notes} onChange={e => setNotes(e.target.value)} rows={4} placeholder="Wie war der Fokus?"
-              className="w-full p-4 rounded-2xl border text-sm font-medium bg-fit-bg2 border-fit-line text-fit-ink focus:border-accent focus:bg-card outline-none resize-none leading-relaxed transition-all" />
+              className="w-full p-4 rounded-2xl border text-base font-medium bg-fit-bg2 border-fit-line text-fit-ink focus:border-accent focus:bg-card outline-none resize-none leading-relaxed transition-all" />
           </div>
           
           {coachFeedback && (

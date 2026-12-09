@@ -29,7 +29,7 @@ export default function SessionHeaderMenu({ onOpenSidebar, onOpenSettings, subTa
     <div className="relative">
       <button
         onClick={() => setMoreOpen(v => !v)}
-        className="w-8 h-8 rounded-full flex items-center justify-center transition-colors"
+        className="flex h-11 w-11 items-center justify-center rounded-full transition-colors"
         style={{ color: 'var(--dim)' }}
         title="Mehr"
       >
@@ -39,7 +39,7 @@ export default function SessionHeaderMenu({ onOpenSidebar, onOpenSettings, subTa
         <>
           <div className="fixed inset-0 z-[150]" onClick={() => setMoreOpen(false)} />
           <div
-            className="fixed right-3 top-14 z-[151] w-44 rounded-xl overflow-hidden shadow-xl"
+            className="fixed right-[max(0.75rem,env(safe-area-inset-right))] top-[max(3.5rem,calc(env(safe-area-inset-top)+2.75rem))] z-[151] w-56 overflow-hidden rounded-xl shadow-xl"
             style={{ background: 'var(--card)', border: '1px solid var(--line)' }}
           >
             {IS_SOLO && onSubNav && SOLO_LINKS.map(({ id, label, href }) => href ? (
@@ -49,7 +49,7 @@ export default function SessionHeaderMenu({ onOpenSidebar, onOpenSettings, subTa
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMoreOpen(false)}
-                className="block w-full text-left px-4 py-2.5 text-xs font-medium transition-colors"
+                className="block min-h-11 w-full px-4 py-3 text-left text-sm font-medium transition-colors"
                 style={{ color: 'var(--ink)' }}
               >
                 {label}
@@ -58,7 +58,7 @@ export default function SessionHeaderMenu({ onOpenSidebar, onOpenSettings, subTa
               <button
                 key={id}
                 onClick={() => { setMoreOpen(false); onSubNav(id); }}
-                className="w-full text-left px-4 py-2.5 text-xs font-medium transition-colors"
+                className="min-h-11 w-full px-4 py-3 text-left text-sm font-medium transition-colors"
                 style={{ color: subTab === id ? 'var(--accent)' : 'var(--ink)' }}
               >
                 {label}
@@ -66,14 +66,14 @@ export default function SessionHeaderMenu({ onOpenSidebar, onOpenSettings, subTa
             ))}
             <button
               onClick={() => { setMoreOpen(false); onOpenSidebar(); }}
-              className="w-full text-left px-4 py-2.5 text-xs font-medium transition-colors"
+              className="min-h-11 w-full px-4 py-3 text-left text-sm font-medium transition-colors"
               style={{ color: 'var(--ink)' }}
             >
               Session-Details
             </button>
             <button
               onClick={() => { setMoreOpen(false); onOpenSettings(); }}
-              className="w-full text-left px-4 py-2.5 text-xs font-medium transition-colors"
+              className="min-h-11 w-full px-4 py-3 text-left text-sm font-medium transition-colors"
               style={{ color: 'var(--ink)' }}
             >
               Übungsquellen
