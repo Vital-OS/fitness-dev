@@ -51,10 +51,8 @@ const screenWelcome = () => `
     <div class="hero">
       <div class="hero-mark" aria-hidden="true">${ICONS.logo}</div>
       <h1>Willkommen</h1>
-      <p>Hier findest du deinen Trainingsplan von deinem Coach — einfach, auf deinem Handy.</p>
       <div class="cta">
         <button class="btn btn-primary btn-full" data-act="signin">Mit Google anmelden</button>
-        <p>Nur beim ersten Mal. Danach bleibst du angemeldet — auch offline.</p>
         ${state.signInError ? `<p class="error-line" role="alert">${esc(state.signInError)}</p>` : ''}
       </div>
     </div>
@@ -69,7 +67,7 @@ const screenEmpty = () => `
       <h2>${state.error ? 'Plan konnte nicht geladen werden' : 'Noch kein Plan für dich'}</h2>
       <p>${state.error
         ? 'Prüf deine Verbindung und versuch es noch einmal.'
-        : 'Dein Coach stellt deinen Trainingsplan bereit, sobald ihr startet — danach erscheint er hier automatisch.'}</p>
+        : 'Dein Coach stellt ihn bereit.'}</p>
       ${state.error ? `<div class="cta"><button class="btn btn-secondary btn-full" data-act="retry">Erneut versuchen</button></div>` : ''}
     </div>
   </main>`;
@@ -89,8 +87,7 @@ const versionChip = () => {
   if (state.seenVersion === v) return '';
   return `
     <div class="note-card note-card--gold head--mb">
-      <span class="tag tag-gold">Neu · Plan-Version ${v}</span>
-      <p>Dein Coach hat eine neue Version deines Plans bereitgestellt.</p>
+      <span class="tag tag-gold">Neue Plan-Version ${v}</span>
       <button class="btn btn-secondary btn-full" data-act="confirm-version">Gelesen — bestätigen</button>
     </div>`;
 };
@@ -121,7 +118,6 @@ const screenToday = () => {
       <div class="hero hero--mid">
         <h2>Heute Pause.</h2>
         <p>${s.routine ? `Nächste Einheit ${when}: <strong>${esc(s.routine.label ?? 'Training')}</strong>` : 'Deine nächste Einheit folgt.'}</p>
-        <p class="sub">Pause ist Teil des Plans.</p>
       </div>
     </main>${tabBar()}`;
   }
@@ -159,7 +155,7 @@ const screenToday = () => {
       ${allDone ? `
         <div class="note-card note-card--gold" role="status">
           <strong>Erledigt — gut gemacht.</strong>
-          <p>Training abgeschlossen. ${s.next?.routine ? `Nächste Einheit: ${esc(s.next.routine.label ?? '')}.` : ''}</p>
+          ${s.next?.routine ? `<p>Nächste Einheit: ${esc(s.next.routine.label ?? '')}.</p>` : ''}
         </div>` : ''}
     </div>
   </main>${tabBar()}`;
@@ -232,10 +228,10 @@ const sheetEl = () => {
         <div class="stack">
           <label class="field">
             <span class="label">Rückmeldung an deinen Coach — Frage zum Plan, eine Übung, ein Termin</span>
-            <textarea class="textarea" data-input="note" maxlength="2000" placeholder="Schreib deinem Coach kurz, was dich beschäftigt …">${esc(state.note)}</textarea>
+            <textarea class="textarea" data-input="note" maxlength="2000">${esc(state.note)}</textarea>
           </label>
           ${state.noteStatus === 'sent'
-            ? '<p role="status" class="tag tag-gold">Gesendet. Dein Coach liest es im Coaching.</p>'
+            ? '<p role="status" class="tag tag-gold">Gesendet.</p>'
             : state.noteStatus === 'error'
               ? '<p class="error-line" role="alert">Konnte nicht gespeichert werden — versuch es später noch einmal (offline?).</p>'
               : ''}
