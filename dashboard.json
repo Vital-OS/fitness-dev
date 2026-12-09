@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-09T02:42:51+00:00",
+  "generated_at": "2026-12-09T16:14:57+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-09T02:42:29Z",
+   "pushed_at": "2026-12-09T16:14:38Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "6650cec8 2026-12-09T02:42:27Z"
+   "master_head": "62e7dbba 2026-12-09T17:14:35+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "6650cec817aa7d86d8346b8f4e8a4257c6367e8d"
+   "sha": "62e7dbbac1000fe3d57936513afe17a6b6e279bc"
   },
   "commits": [
+   {
+    "sha": "62e7dbba",
+    "date": "2026-12-09T17:14:35+01:00",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "feat(training): vos-training wird Klienten-App „Mein Training\" (#202)"
+   },
    {
     "sha": "6650cec8",
     "date": "2026-12-09T02:42:27Z",
@@ -138,18 +144,12 @@
     "date": "2026-12-05T13:31:23+01:00",
     "author": "nimmsel23",
     "subject": "feat(analytics): PostHog cookieless & anonym in die PWA (#183) (#189)"
-   },
-   {
-    "sha": "a136c679",
-    "date": "2026-12-05T13:30:47+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: record Dev-Dashboard-Funktionsinventur open item in NEXT.md"
    }
   ],
   "activity": [
    {
     "day": "2026-11-19",
-    "n": 3
+    "n": 0
    },
    {
     "day": "2026-11-20",
@@ -229,10 +229,80 @@
    },
    {
     "day": "2026-12-09",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-09T16:14:39Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48346524041",
+    "sha": "62e7dbb"
+   },
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-09T16:14:39Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48346523927",
+    "sha": "62e7dbb"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-09T16:14:39Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48346523663",
+    "sha": "62e7dbb"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "vibe/vos-training-client",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-09T16:09:44Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48345469746",
+    "sha": "3356344"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/vos-training-client",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-09T16:09:42Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48345462640",
+    "sha": "3356344"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-09T15:32:40Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48337642310",
+    "sha": "6650cec"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-09T07:04:15Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48248857099",
+    "sha": "6650cec"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "cursor/mobile-frontend-8327",
@@ -242,56 +312,6 @@
     "created_at": "2026-12-09T02:42:35Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48215239983",
     "sha": "39e3543"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-09T02:42:32Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48215233512",
-    "sha": "6650cec"
-   },
-   {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-09T02:42:31Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48215232852",
-    "sha": "6650cec"
-   },
-   {
-    "name": "Live Deploy (Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "queued",
-    "conclusion": null,
-    "created_at": "2026-12-09T02:42:31Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48215232779",
-    "sha": "6650cec"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T02:42:09Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48215183462",
-    "sha": "89212ce"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-08T22:19:02Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48175033397",
-    "sha": "89212ce"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -402,26 +422,6 @@
     "created_at": "2026-12-06T00:08:34Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47586155573",
     "sha": "876fdb2"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "claude/session-tab-iphone-spacing-2jxfx7",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T22:29:11Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47577148798",
-    "sha": "876fdb2"
-   },
-   {
-    "name": "Preview (Fitness dev)",
-    "branch": "claude/session-tab-iphone-spacing-2jxfx7",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-05T22:06:43Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47574990467",
-    "sha": "b9b047d"
    }
   ],
   "issues": [
