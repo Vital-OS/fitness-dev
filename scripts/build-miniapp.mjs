@@ -20,19 +20,17 @@ if (!app) {
 const out = `dist-${id}`
 const q = (s) => JSON.stringify(s)
 // kind:"static": eigene Quelle (dir), kein vite/Stub-Bau — siehe build-static-app.mjs.
-const steps = app.kind === 'static'
-  ? [
-    `node scripts/build-static-app.mjs ${id}`,
-    `node scripts/snapshot.mjs ${out}`,
-  ]
-  : [
-    'pnpm run build:kb-data',
-    `vite build --mode ${id} --outDir ${out}`,
-    `node scripts/fix-vite-preload-markers.mjs ${out}`,
-    `node scripts/mini-app-shell/cli.mjs sw ${out} --app fitness`,
-    `node scripts/stamp-training.mjs ${out} ${q(app.name)} ${q(app.short)} ${q(app.start)} ${q(app.description)}`,
-    `node scripts/snapshot.mjs ${out}`,
-  ]
+const steps =
+  app.kind === 'static'
+    ? [`node scripts/build-static-app.mjs ${id}`, `node scripts/snapshot.mjs ${out}`]
+    : [
+        'pnpm run build:kb-data',
+        `vite build --mode ${id} --outDir ${out}`,
+        `node scripts/fix-vite-preload-markers.mjs ${out}`,
+        `node scripts/mini-app-shell/cli.mjs sw ${out} --app fitness`,
+        `node scripts/stamp-training.mjs ${out} ${q(app.name)} ${q(app.short)} ${q(app.start)} ${q(app.description)}`,
+        `node scripts/snapshot.mjs ${out}`,
+      ]
 if (deploy) steps.push(`firebase deploy --only hosting:${id}`)
 
 for (const cmd of steps) {

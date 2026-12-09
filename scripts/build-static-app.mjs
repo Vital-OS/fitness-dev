@@ -40,7 +40,9 @@ const run = (cmd) => {
 const sha = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 10)
 
 if (!existsSync(resolve(root, 'firebase.config.js'))) {
-  console.error('❌ firebase.config.js fehlt im Repo-Root (Vorlage: firebase.config.js.template; CI stellt es via Secret bereit).')
+  console.error(
+    '❌ firebase.config.js fehlt im Repo-Root (Vorlage: firebase.config.js.template; CI stellt es via Secret bereit).',
+  )
   process.exit(1)
 }
 if (!existsSync(resolve(src, 'js', 'main.js'))) {
@@ -49,7 +51,11 @@ if (!existsSync(resolve(src, 'js', 'main.js'))) {
 }
 
 // 1) Pure Logik muss grün sein, sonst kein Build (kein Deploy kaputter Regeln).
-run(`node --test ${readdirSync(resolve(src, 'tests')).map((f) => `${app.dir}/tests/${f}`).join(' ')}`)
+run(
+  `node --test ${readdirSync(resolve(src, 'tests'))
+    .map((f) => `${app.dir}/tests/${f}`)
+    .join(' ')}`,
+)
 
 // 2) Frisches dist: Shell + Icons + Kit; JS-Quelle und docs bewusst nicht kopiert.
 rmSync(out, { recursive: true, force: true })
