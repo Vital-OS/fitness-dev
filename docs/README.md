@@ -10,7 +10,7 @@ Workout-tracking PWA and CLI for strength training, planning, exercise knowledge
 ## Product
 
 - [Fitness Centre product page](product/index.html) — retrospective training journal
-- [Training journal demo](demo/index.html) — interactive prototype with synthetic data
+- [Training journal demo](demo/index.html) — live Yuhonas atlas and original Session in the generated demo build
 
 ## Documentation
 
