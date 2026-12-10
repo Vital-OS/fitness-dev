@@ -7,6 +7,11 @@ permalink: /index.html
 
 Workout-tracking PWA and CLI for strength training, planning, exercise knowledge and training history.
 
+## Product
+
+- [Fitness Centre product page](product/index.html) — retrospective training journal
+- [Training journal demo](demo/index.html) — interactive prototype with synthetic data
+
 ## Documentation
 
 - [Architecture](ARCHITECTURE.md)
