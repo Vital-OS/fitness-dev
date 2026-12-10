@@ -22,4 +22,4 @@ The root product brief and AGENTS have conflicting historical wording about 6Pac
 - [Free/Premium hypothesis](FREE-PREMIUM.md)
 - [Experiment: retrospective entry](experiments/session-reuse.md)
 - [Public product page](../docs/product/index.html)
-- [Interactive prototype](../docs/demo/index.html)
+- [Live atlas and original Session demo](../docs/demo/index.html)
