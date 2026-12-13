@@ -84,6 +84,12 @@ jobs:
           done
           git -C apps/plan -c http.https://github.com/.extraheader= submodule update --init -- training/6pack
           echo "training/6pack @ $(git -C apps/plan/training/6pack rev-parse --short HEAD)"
+          # 6pack-dev führt den Katalog unter kb/. Fitness liest catalog/ (wie init-nested-sixpack.sh).
+          root=apps/plan/training/6pack
+          if [ -d "$root/kb/6pack" ] && [ ! -e "$root/catalog" ]; then
+            ln -s kb "$root/catalog"
+          fi
+          test -d "$root/catalog/6pack"
 
       # KB-SOT ist Vital-OS/fitness (in coach-dev nur als Submodul fitness/catalog/kb).
       - name: Checkout fitness KB (SOT)
