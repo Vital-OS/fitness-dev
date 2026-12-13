@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-12T20:06:27+00:00",
+  "generated_at": "2026-12-13T19:30:09+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-11T21:25:06Z",
+   "pushed_at": "2026-12-12T20:06:36Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -148,12 +148,8 @@
   ],
   "activity": [
    {
-    "day": "2026-11-22",
-    "n": 0
-   },
-   {
     "day": "2026-11-23",
-    "n": 20
+    "n": 5
    },
    {
     "day": "2026-11-24",
@@ -230,6 +226,10 @@
    {
     "day": "2026-12-12",
     "n": 0
+   },
+   {
+    "day": "2026-12-13",
+    "n": 0
    }
   ],
   "workflows": [
@@ -239,8 +239,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-12T11:27:58Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48968726965",
+    "created_at": "2026-12-13T18:21:29Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49146283360",
     "sha": "62e7dbb"
    },
    {
@@ -249,8 +249,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-12T05:53:59Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48938660581",
+    "created_at": "2026-12-13T09:42:47Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49094161557",
     "sha": "62e7dbb"
    },
    {
@@ -402,29 +402,18 @@
     "created_at": "2026-12-07T04:18:17Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47748317922",
     "sha": "137ea41"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "codex/org-bot-pr-race",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-07T00:07:46Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47720320332",
-    "sha": "137ea41"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "cursor/mobile-frontend-8327",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-06T23:02:50Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/47713763664",
-    "sha": "39e3543"
    }
   ],
   "issues": [
+   {
+    "number": 212,
+    "title": "Learn: BodyParts3D-Integration im Build und im 3D-Viewer abnehmen",
+    "created_at": "2026-12-13T10:18:38Z",
+    "updated_at": "2026-12-13T10:18:38Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fitness-dev/issues/212",
+    "author": "nimmdaniel"
+   },
    {
     "number": 210,
     "title": "FITNESS · Einstiegstest — Nachtragen statt Live-Gym-Tracking",
