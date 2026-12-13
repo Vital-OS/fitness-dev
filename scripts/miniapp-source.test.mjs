@@ -99,9 +99,12 @@ test('Fitness generator preserves every shared workout block, including new week
   assert.equal(generated.status, 0, generated.stderr)
   const data = await import(pathToFileURL(join(root, 'src/views/SixPack/sixpackData.generated.js')).href)
   const { readdirSync } = await import('node:fs')
-  for (const file of readdirSync(join(shared, 'catalog/6pack')).filter((name) => /^week\d+_workouts.yml$/.test(name))) {
+  const catalogDir = existsSync(join(shared, 'kb/6pack'))
+    ? join(shared, 'kb/6pack')
+    : join(shared, 'catalog/6pack')
+  for (const file of readdirSync(catalogDir).filter((name) => /^week\d+_workouts.yml$/.test(name))) {
     const week = Number(file.match(/week(\d+)/)[1])
-    const doc = yaml.load(readFileSync(join(shared, 'catalog/6pack', file), 'utf8'))
+    const doc = yaml.load(readFileSync(join(catalogDir, file), 'utf8'))
     for (const [day, workout] of Object.entries(doc.verified_days)) {
       const actual = data.SIXPACK_VERIFIED_WORKOUTS[(week - 1) * 7 + Number(day)]
       assert.equal(actual.totalSeconds, workout.total_seconds)

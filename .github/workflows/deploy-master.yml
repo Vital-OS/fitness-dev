@@ -76,6 +76,11 @@ jobs:
             git clone --depth 1 --branch "$NEIGHBOR_REF" "https://github.com/Vital-OS/${repo}.git" "$repo"
             echo "$repo @ $(git -C "$repo" rev-parse --short HEAD)"
           done
+          # training/6pack ist ein Gitlink auf 6pack-dev. Der flache Klon
+          # lässt ihn leer; der Build liest catalogContent.mjs von dort.
+          if git -C plan-dev ls-tree HEAD training/6pack | grep -q '^160000'; then
+            git -C plan-dev submodule update --init --depth 1 -- training/6pack
+          fi
 
       - name: Checkout fitness KB (SOT)
         uses: actions/checkout@v7
