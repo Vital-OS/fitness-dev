@@ -25,10 +25,7 @@ const { loadMuscles, exerciseContent } = await import(pathToFileURL(join(SIXPACK
 function existingDir(candidates) {
   return candidates.find((dir) => existsSync(dir)) || null
 }
-const SHARED_SIXPACK_DIR = existingDir([
-  join(SIXPACK_SRC, 'kb/6pack'),
-  join(SIXPACK_SRC, 'catalog/6pack'),
-])
+const SHARED_SIXPACK_DIR = existingDir([join(SIXPACK_SRC, 'kb/6pack'), join(SIXPACK_SRC, 'catalog/6pack')])
 if (!SHARED_SIXPACK_DIR) {
   console.error(`build-sixpack-data: kb/6pack oder catalog/6pack fehlt unter ${SIXPACK_SRC}`)
   process.exit(1)
