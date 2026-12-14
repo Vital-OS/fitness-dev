@@ -80,6 +80,11 @@ jobs:
             git -C "$app" checkout -q --detach FETCH_HEAD
             echo "$app @ master $(git -C "$app" rev-parse --short HEAD)"
           done
+          # training/6pack ist auf plan master ein Gitlink (6pack-dev).
+          # Kein --recursive auf vitalos: journal pinnt private aos-*.
+          if git -C apps/plan ls-tree HEAD training/6pack | grep -q '^160000'; then
+            git -C apps/plan -c http.https://github.com/.extraheader= submodule update --init -- training/6pack
+          fi
 
       - name: Checkout fitness KB (SOT)
         uses: actions/checkout@v7
