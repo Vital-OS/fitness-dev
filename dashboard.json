@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-14T01:41:07+00:00",
+  "generated_at": "2026-12-14T07:50:11+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-14T01:40:47Z",
+   "pushed_at": "2026-12-14T07:49:49Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "75625af0 2026-12-14T01:40:45Z"
+   "master_head": "87be41a5 2026-12-14T07:49:48Z"
   },
   "work": {
    "branch": "master",
-   "sha": "75625af0c026dc97c7647dc681c1e39ff31ba140"
+   "sha": "87be41a5a59880ea5d14a2ae4261d002b0d618f6"
   },
   "commits": [
+   {
+    "sha": "87be41a5",
+    "date": "2026-12-14T07:49:48Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "docs: Session-Handoff — vos-training Klienten-App LIVE (#203)"
+   },
    {
     "sha": "75625af0",
     "date": "2026-12-14T01:40:45Z",
@@ -138,18 +144,12 @@
     "date": "2026-12-05T14:16:25+01:00",
     "author": "nimmsel23",
     "subject": "Merge pull request #166 from Vital-OS/codex/learn-installation-contract"
-   },
-   {
-    "sha": "6f526148",
-    "date": "2026-12-05T14:05:06+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: add PRODUCT.md from impeccable init (Fitness Centre root)"
    }
   ],
   "activity": [
    {
     "day": "2026-11-24",
-    "n": 16
+    "n": 10
    },
    {
     "day": "2026-11-25",
@@ -229,10 +229,60 @@
    },
    {
     "day": "2026-12-14",
-    "n": 3
+    "n": 4
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/vos-training-client",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T07:49:54Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49238570368",
+    "sha": "268fe72"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-14T07:49:51Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49238563511",
+    "sha": "87be41a"
+   },
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-14T07:49:51Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49238563488",
+    "sha": "87be41a"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "repository_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T07:49:32Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49238519617",
+    "sha": "75625af"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "vibe/vos-training-client",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T07:39:19Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49237042785",
+    "sha": "268fe72"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/ci-fix-fitness-dev-origin-static",
@@ -244,44 +294,14 @@
     "sha": "52ee9cf"
    },
    {
-    "name": "Check (Fitness)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-14T01:40:48Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49193293812",
-    "sha": "75625af"
-   },
-   {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-14T01:40:48Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49193293809",
-    "sha": "75625af"
-   },
-   {
     "name": "Live Deploy (Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "queued",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-14T01:40:48Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49193293724",
     "sha": "75625af"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_suite",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T01:40:32Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49193265378",
-    "sha": "dcde965"
    },
    {
     "name": "Check (Fitness)",
@@ -402,26 +422,6 @@
     "created_at": "2026-12-10T13:57:31Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48562094839",
     "sha": "6699dba"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "vibe/vos-training-client",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T17:22:14Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48360781104",
-    "sha": "0f2a9d9"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "vibe/vos-training-client",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T16:09:44Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48345469746",
-    "sha": "3356344"
    }
   ],
   "issues": [
@@ -594,18 +594,6 @@
     "head": "product/structure",
     "base": "master",
     "draft": true
-   },
-   {
-    "number": 203,
-    "title": "docs: Session-Handoff — vos-training Klienten-App LIVE",
-    "created_at": "2026-12-09T17:22:10Z",
-    "updated_at": "2026-12-09T17:22:10Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fitness-dev/pull/203",
-    "author": "vitalos-org-bot[bot]",
-    "head": "vibe/vos-training-client",
-    "base": "master",
-    "draft": false
    }
   ],
   "live_sites": [
