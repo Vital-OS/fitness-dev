@@ -37,7 +37,14 @@ rmSync(resolve(root, 'dist-origin'), { recursive: true, force: true })
 mkdirSync(resolve(root, 'dist-origin'), { recursive: true })
 run('pnpm run build:kb-data')
 
-for (const app of list) {
+// kind:"static" (training) hat kein keep und keine Vite-Solo-Hülle.
+// deploy-miniapps baut sie über build-static-app auf die eigene Site.
+const originApps = list.filter((app) => app.kind !== 'static')
+for (const skipped of list.filter((app) => app.kind === 'static')) {
+  console.log(`\n▶ ${skipped.id}: kind static, nicht im Origin-Bundle (${skipped.site})`)
+}
+
+for (const app of originApps) {
   const out = `dist-origin/${app.id}`
   const scope = `/${app.id}/`
   // start aus der Tabelle ("/#session/logbuch") -> "/<id>/#session/logbuch"
@@ -64,6 +71,6 @@ for (const app of list) {
   })
 }
 
-const rewrites = list.map((a) => ({ source: `/${a.id}/**`, destination: `/${a.id}/index.html` }))
+const rewrites = originApps.map((a) => ({ source: `/${a.id}/**`, destination: `/${a.id}/index.html` }))
 writeFileSync(resolve(root, 'dist-origin/_hosting-rewrites.json'), JSON.stringify(rewrites, null, 2) + '\n')
-console.log(`\n✅ dist-origin/: ${list.map((a) => a.id).join(', ')} (+ _hosting-rewrites.json)`)
+console.log(`\n✅ dist-origin/: ${originApps.map((a) => a.id).join(', ')} (+ _hosting-rewrites.json)`)
