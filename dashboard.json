@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-14T01:34:24+00:00",
+  "generated_at": "2026-12-14T01:41:07+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-14T01:34:00Z",
+   "pushed_at": "2026-12-14T01:40:47Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "dcde9652 2026-12-14T01:33:58Z"
+   "master_head": "75625af0 2026-12-14T01:40:45Z"
   },
   "work": {
    "branch": "master",
-   "sha": "dcde9652651ab1fbaab6132d3311f407452333f2"
+   "sha": "75625af0c026dc97c7647dc681c1e39ff31ba140"
   },
   "commits": [
+   {
+    "sha": "75625af0",
+    "date": "2026-12-14T01:40:45Z",
+    "author": "nimmsel23",
+    "subject": "fix(ci): statische Mini-App nicht als Vite-Solo-Build behandeln (#216)"
+   },
    {
     "sha": "dcde9652",
     "date": "2026-12-14T01:33:58Z",
@@ -138,12 +144,6 @@
     "date": "2026-12-05T14:05:06+01:00",
     "author": "nimmsel23",
     "subject": "docs: add PRODUCT.md from impeccable init (Fitness Centre root)"
-   },
-   {
-    "sha": "19f95def",
-    "date": "2026-12-05T13:57:15+01:00",
-    "author": "nimmsel23",
-    "subject": "Merge remote-tracking branch 'origin/master' into codex/learn-installation-contract"
    }
   ],
   "activity": [
@@ -229,10 +229,70 @@
    },
    {
     "day": "2026-12-14",
-    "n": 2
+    "n": 3
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-fix-fitness-dev-origin-static",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T01:40:51Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49193298553",
+    "sha": "52ee9cf"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-14T01:40:48Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49193293812",
+    "sha": "75625af"
+   },
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-14T01:40:48Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49193293809",
+    "sha": "75625af"
+   },
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-14T01:40:48Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49193293724",
+    "sha": "75625af"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T01:40:32Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49193265378",
+    "sha": "dcde965"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "codex/ci-fix-fitness-dev-origin-static",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T01:36:46Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49192856559",
+    "sha": "52ee9cf"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/ci-fix-fitness-dev-deploy-submodules",
@@ -242,46 +302,6 @@
     "created_at": "2026-12-14T01:34:05Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49192552150",
     "sha": "f52359b"
-   },
-   {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-14T01:34:02Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49192546440",
-    "sha": "dcde965"
-   },
-   {
-    "name": "Live Deploy (Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "queued",
-    "conclusion": null,
-    "created_at": "2026-12-14T01:34:02Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49192546412",
-    "sha": "dcde965"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-14T01:34:02Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49192546292",
-    "sha": "dcde965"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T01:33:38Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49192503392",
-    "sha": "d0e7af2"
    },
    {
     "name": "Check (Fitness)",
@@ -402,16 +422,6 @@
     "created_at": "2026-12-09T16:09:44Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48345469746",
     "sha": "3356344"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "cursor/mobile-frontend-8327",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-09T02:42:35Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/48215239983",
-    "sha": "39e3543"
    }
   ],
   "issues": [
