@@ -1,5 +1,7 @@
-- [ ] vos-training Klienten-App: PR/Deploy erst nach Owner-Review (Branch `vibe/vos-training-client` gepusht, `f40ca15b`; Master-Merge = Live-Deploy über deploy-miniapps.yml; Review-Pfad: `node scripts/build-miniapp.mjs training` + `dist-training/?demo`, optional Firebase-Hosting-Preview-Kanal).
-- [ ] Klienten-App: echte Konto-Abnahme nach Deploy (Google-Login am echten Target, iOS-Safari-Install) — lokal war wegen leerer `firebase.config.js` nur Demo-Render verifizierbar; CSP-Header prüft erst das Live-Target mit.
+- [x] vos-training Klienten-App: LIVE seit 2026-12-09 (PR #202 gemerged, deploy-miniapps grün; Owner-Abnahme „als v1 maximal"; /v1/ gesichert).
+- [ ] Klienten-App: echte Abnahme mit Klienten-Konto am Live-Target (Google-Login + iOS-Safari-Install); Daniels Testplan `vt-e2e-test` liegt bereit (nach Test löschbar).
+- [ ] v2 im Fork-Ordner (~/.vibe/forks/vos-training/): sup-*-Design-Vokabular (Supabase-inspiriert, Werte aus der Themen-CSS der Linie; plan-dev-Komponenten draußen).
+- [ ] Aufräumen: Preview-Kanal clientplan-review läuft am 16.12. automatisch ab; lokaler Vite-Review-Server gestoppt.
 - [ ] Klienten-App V2 (Ideen in `client-plan/docs/DESIGN.md`): Zugang per Kurzcode via coach-api (Custom Token), Mikrozyklus-/Deload-Anzeige, mehrere aktive Pläne.
 - [x] Issue #104: Biome-Formatierung scripts/portal.mjs behoben (Check grün, dev→master Auto-Promote freigegeben)
 
