@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-14T10:38:39+00:00",
+  "generated_at": "2026-12-14T21:33:59+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-14T10:38:15Z",
+   "pushed_at": "2026-12-14T10:38:45Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -234,11 +234,21 @@
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T16:23:53Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49334179777",
+    "sha": "ae9a8bf"
+   },
+   {
     "name": "Live Deploy (Fitness master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-14T10:38:18Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49267029536",
     "sha": "ae9a8bf"
@@ -247,8 +257,8 @@
     "name": "Check (Fitness)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-14T10:38:18Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49267029507",
     "sha": "ae9a8bf"
@@ -272,16 +282,6 @@
     "created_at": "2026-12-14T07:49:54Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49238570368",
     "sha": "268fe72"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "repository_dispatch",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T07:49:32Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49238519617",
-    "sha": "75625af"
    },
    {
     "name": "Check (Fitness)",
@@ -623,8 +623,8 @@
  },
  "inventory": {
   "status": "failed",
-  "attempted_at": "2026-12-07T16:13:46Z",
-  "source_sha": "ed7ebbd3"
+  "attempted_at": "2026-12-14T21:34:05Z",
+  "source_sha": "ae9a8bf5"
  },
  "product": [
   {
