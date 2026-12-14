@@ -3,7 +3,7 @@
 // Bulk-JS aus:
 //   - exercises/unreviewed_wger.yml  (wger API-Dump)
 //   - vendor/free-exercise-db/dist/exercises.json  (yuhonas Pin — kein unreviewed_yuhonas.yml mehr)
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as yaml from 'js-yaml'
@@ -44,6 +44,27 @@ function normalizeBulkExercise(exercise) {
         ? { ...exercise.review_state, status: 'imported' }
         : exercise?.review_state,
   }
+}
+
+function readReviewedExercises(directory) {
+  const reviewed = new Map()
+  function visit(path) {
+    if (!existsSync(path)) return
+    for (const entry of readdirSync(path, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const file = join(path, entry.name)
+      if (entry.isDirectory()) visit(file)
+      else if (entry.isFile() && entry.name.endsWith('.yml') && !entry.name.startsWith('unreviewed_')) {
+        const records = loadYaml(file)?.exercises
+        if (!Array.isArray(records)) continue
+        for (const exercise of records) {
+          const id = exercise?.exercise_id || exercise?.id
+          if (id && exercise.review_state?.status === 'approved' && !reviewed.has(id)) reviewed.set(id, exercise)
+        }
+      }
+    }
+  }
+  visit(directory)
+  return [...reviewed.values()]
 }
 
 function fromYuhonasRaw(item) {
@@ -126,6 +147,8 @@ writeFileSync(
   OUT_FILE,
   `${banner}
 export const EXERCISE_BULK_DATA = ${JSON.stringify(exercises, null, 2)};
+
+export const EXPERT_EXERCISES = ${JSON.stringify(readReviewedExercises(EXERCISES_DIR), null, 2)};
 
 export default EXERCISE_BULK_DATA;
 `,

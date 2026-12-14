@@ -76,6 +76,7 @@ jobs:
             git -C "$app" checkout -q --detach FETCH_HEAD
             echo "$app @ master $(git -C "$app" rev-parse --short HEAD)"
           done
+          bash apps/fitness/.github/scripts/init-plan-gitlinks.sh apps/plan
 
       # KB-SOT ist Vital-OS/fitness (in coach-dev nur als Submodul fitness/catalog/kb).
       - name: Checkout fitness KB (SOT)

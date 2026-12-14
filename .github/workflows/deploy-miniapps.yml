@@ -126,6 +126,7 @@ jobs:
             git clone --depth 1 --branch master "https://github.com/Vital-OS/${repo}.git" "$repo"
             echo "$repo @ $(git -C "$repo" rev-parse --short HEAD)"
           done
+          bash fitness-dev/.github/scripts/init-plan-gitlinks.sh plan-dev
 
       - name: Checkout fitness KB (SOT)
         uses: actions/checkout@v7
