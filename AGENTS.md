@@ -32,6 +32,11 @@ Learn gehört jetzt zu diesem Repo (`apps/learn`). Node-Backend-Entwicklung geh�
 
 ## Mini-App-Integration
 
+- `vos-training` (`~/.local/dev/vos-training`, `vos-training.web.app`) ist die
+  einfache Klienten-App für den Einstieg und neue Klienten. Sie baut auf
+  Fitness und Plan auf, konsumiert den in Plan veröffentlichten Trainingsplan
+  und bleibt eine eigene Oberfläche; nicht mit dem Fitness-Session-Tab
+  verwechseln oder dort hineinverlagern.
 - Plan ist die Quelle für Trainingsplan-/Programmeditor, Planlogik **und** die
   Produkt-Training-Apps (`training/6pack/`: 6Pack + Skills). Coach pinnt Plan unter
   `modules/plan`; daraus folgt kein automatisches Fitness-Update.
