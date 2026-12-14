@@ -48,7 +48,8 @@ function resolveCrossAppAliases() {
 // ein Build-Plugin statt lazy()-Imports: so bleibt die normale App unverändert.
 const SOLO_APP_VIEWS = ['Session', 'WeeklyReview', 'Touren', 'Exercises', 'Settings', 'Anamnese', 'Fokus', 'Inbox']
 function soloStubs(mode) {
-  const stubbed = SOLO_APP_VIEWS.filter((v) => !MINIAPPS[mode].keep.includes(v)).join('|')
+  const keep = MINIAPPS[mode]?.keep ?? []
+  const stubbed = SOLO_APP_VIEWS.filter((v) => !keep.includes(v)).join('|')
   return [
     { importer: /[\\/]src[\\/]App\.jsx$/, source: new RegExp(`^(\\./views/(${stubbed})/index\\.jsx?$|@learn/views/Learn/)`) },
     // Plan lebt im Solo-Build auf vos-plan.web.app
@@ -94,7 +95,7 @@ export default defineConfig(async ({ mode }) => {
   const isFirebase = mode === 'firebase' || mode === 'coach' || mode in MINIAPPS || mode === 'plan'
   const isCoach = mode === 'coach'
   const isPlan = mode === 'plan'
-  const isSolo = mode in MINIAPPS
+  const isSolo = mode in MINIAPPS && Array.isArray(MINIAPPS[mode].keep)
   const crossAppAliases = resolveCrossAppAliases()
 
   return {
