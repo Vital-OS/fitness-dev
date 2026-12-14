@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-14T07:50:11+00:00",
+  "generated_at": "2026-12-14T10:38:39+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-14T07:49:49Z",
+   "pushed_at": "2026-12-14T10:38:15Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "87be41a5 2026-12-14T07:49:48Z"
+   "master_head": "ae9a8bf5 2026-12-14T11:38:12+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "87be41a5a59880ea5d14a2ae4261d002b0d618f6"
+   "sha": "ae9a8bf572a958a507dd76b9cf2a70fa2691e897"
   },
   "commits": [
+   {
+    "sha": "ae9a8bf5",
+    "date": "2026-12-14T11:38:12+01:00",
+    "author": "nimmsel23",
+    "subject": "Record client workspace and commit title guidance"
+   },
    {
     "sha": "87be41a5",
     "date": "2026-12-14T07:49:48Z",
@@ -138,18 +144,12 @@
     "date": "2026-12-05T14:16:37+01:00",
     "author": "nimmsel23",
     "subject": "Merge pull request #192 from Vital-OS/vibe/fitness-product-md"
-   },
-   {
-    "sha": "8d3b0b23",
-    "date": "2026-12-05T14:16:25+01:00",
-    "author": "nimmsel23",
-    "subject": "Merge pull request #166 from Vital-OS/codex/learn-installation-contract"
    }
   ],
   "activity": [
    {
     "day": "2026-11-24",
-    "n": 10
+    "n": 0
    },
    {
     "day": "2026-11-25",
@@ -229,10 +229,40 @@
    },
    {
     "day": "2026-12-14",
-    "n": 4
+    "n": 5
    }
   ],
   "workflows": [
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-14T10:38:18Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49267029536",
+    "sha": "ae9a8bf"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-14T10:38:18Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49267029507",
+    "sha": "ae9a8bf"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T08:13:11Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49242042686",
+    "sha": "87be41a"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "vibe/vos-training-client",
@@ -242,26 +272,6 @@
     "created_at": "2026-12-14T07:49:54Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49238570368",
     "sha": "268fe72"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-14T07:49:51Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49238563511",
-    "sha": "87be41a"
-   },
-   {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-14T07:49:51Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49238563488",
-    "sha": "87be41a"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -382,16 +392,6 @@
     "created_at": "2026-12-13T20:15:45Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49158426753",
     "sha": "8de0823"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T18:21:29Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49146283360",
-    "sha": "62e7dbb"
    },
    {
     "name": "Product demo preview (Fitness)",
