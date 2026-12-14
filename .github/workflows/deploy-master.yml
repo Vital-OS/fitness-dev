@@ -7,10 +7,10 @@
 # scheitern (ERR_PNPM_OUTDATED_LOCKFILE), weil der Lockfile dort erst im zweiten Release-Schritt
 # nachgezogen wird. Entscheidung Daniel 2026-11-01: Standalone-Deploys laufen aus den master-Checkouts.
 #
-# Layout (Geschwister nebeneinander, wie lokal unter ~/dev):
-#   fitness-dev/   dieser Checkout (der Commit, der den Lauf ausgelöst hat)
-#   plan-dev/ 6pack-dev/   jeweils `master`
-# Der Fitness-Build kompiliert diese beiden Nachbarn mit (vite-miniapp-submodules.mjs: Plan/6Pack mit Skills;
+# Layout: Plan und KB sind direkte Gitlinks in `fitness-dev/apps/`; 6Pack bleibt
+# Plan-Untermodul. CI setzt Plan/6Pack auf `master` und die KB auf `main`.
+# Lokale Nachbar-Checkouts bleiben beim Entwickeln vorrangig.
+# Der Fitness-Build kompiliert Plan/6Pack mit (vite-miniapp-submodules.mjs:
 # @learn lokal; Relax gehört zu journal, nicht zu Fitness). Jedes Repo bekommt seine EIGENEN Abhängigkeiten aus
 # seinem eigenen Lockfile (ein gemeinsamer node_modules-Symlink scheiterte: die Nachbarn brauchen teils
 # andere Versionen, z. B. js-yaml 4 mit Default-Export gegen js-yaml 5 in fitness-dev). Doppelte
@@ -23,7 +23,7 @@
 # Auslöser und Sicherheit:
 #   - push auf master                      -> baut und deployt live
 #   - workflow_dispatch                    -> baut und deployt live, nur auf master (deploy=false = nur bauen)
-#   - push auf einen Branch `ci-test/**`  -> reiner Build-Test (Nachbarn von master), KEIN Deploy
+#   - push auf einen Branch `ci-test/**`  -> reiner Build-Test (Submodule von master), KEIN Deploy
 #     (so lässt sich eine Änderung an dieser Datei vor dem Merge prüfen: git push origin <branch>:ci-test/<name>)
 # Deployt wird ausschließlich auf refs/heads/master.
 #
@@ -56,8 +56,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      # Nachbarn fest auf master (trunk-basiert, 30.11.2026), auch für ci-test/**.
-      NEIGHBOR_REF: master
       DO_DEPLOY: ${{ github.ref == 'refs/heads/master' && (github.event_name == 'push' || inputs.deploy) }}
     steps:
       - name: Checkout fitness-dev
@@ -69,31 +67,24 @@ jobs:
           # Checkout (depth 1) fehlt der Parent -> release-info.json entfällt -> kein Changelog-Popup nach dem Release.
           fetch-depth: 0
 
-      - name: Checkout Nachbarn (${{ env.NEIGHBOR_REF }})
+      - name: Plan, 6Pack und KB aus Submodulen auf master aktualisieren
         run: |
           set -euo pipefail
-          for repo in plan-dev; do
-            git clone --depth 1 --branch "$NEIGHBOR_REF" "https://github.com/Vital-OS/${repo}.git" "$repo"
-            echo "$repo @ $(git -C "$repo" rev-parse --short HEAD)"
-          done
-          bash fitness-dev/.github/scripts/init-plan-gitlinks.sh plan-dev
-
-      - name: Checkout fitness KB (SOT)
-        uses: actions/checkout@v7
-        with:
-          repository: Vital-OS/fitness
-          ref: main
-          path: fitness-kb
-          submodules: recursive
-
-      - name: KB einhängen
-        run: |
-          set -euo pipefail
-          # KB-SOT ist Vital-OS/fitness (in coach-dev nur als Submodul).
+          git -C fitness-dev submodule sync
+          git -C fitness-dev submodule update --init --recursive apps/plan apps/kb
+          git -C fitness-dev/apps/plan fetch -q origin master
+          git -C fitness-dev/apps/plan checkout -q --detach FETCH_HEAD
+          bash fitness-dev/.github/scripts/init-plan-gitlinks.sh fitness-dev/apps/plan
+          git -C fitness-dev/apps/plan/training/6pack fetch -q origin master
+          git -C fitness-dev/apps/plan/training/6pack checkout -q --detach FETCH_HEAD
+          git -C fitness-dev/apps/kb fetch -q origin main
+          git -C fitness-dev/apps/kb checkout -q --detach FETCH_HEAD
           mkdir -p fitness-dev/fitness/catalog
-          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" fitness-dev/fitness/catalog/kb
+          ln -sfn "$GITHUB_WORKSPACE/fitness-dev/apps/kb" fitness-dev/fitness/catalog/kb
           test -d fitness-dev/fitness/catalog/kb/exercises/6pack
-          echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
+          echo "Plan @ master $(git -C fitness-dev/apps/plan rev-parse --short HEAD)"
+          echo "6Pack @ master $(git -C fitness-dev/apps/plan/training/6pack rev-parse --short HEAD)"
+          echo "KB @ main $(git -C fitness-dev/apps/kb rev-parse --short HEAD)"
 
       - uses: pnpm/action-setup@v6
         with:
@@ -113,7 +104,7 @@ jobs:
       - name: Install Nachbarn (je eigener Lockfile)
         run: |
           set -euo pipefail
-          for repo in plan-dev; do
+          for repo in fitness-dev/apps/plan; do
             echo "::group::$repo"
             if [ -f "$repo/pnpm-lock.yaml" ]; then
               # Ein overrides-Block im Lockfile (z. B. @grpc/grpc-js) muss auch in der Konfiguration stehen; pnpm 11 liest

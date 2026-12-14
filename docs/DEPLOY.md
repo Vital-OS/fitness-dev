@@ -73,15 +73,17 @@ dem Meta-Repo.** Das Meta-Repo gehört der Shell.
 
 `deploy-master.yml` (Name: „Live Deploy (Fitness master)“; `automerge.yml` startet ihn weiter per Dispatch):
 
-- Checkout `fitness-dev` plus `plan-dev`, `6pack-dev`, `skills-dev`, `learn-dev`, `relax-dev` als
-  Geschwister (der Fitness-Build kompiliert sie mit: `vite-miniapp-submodules.mjs`, `siblingDir()`).
+- Plan und KB werden aus `apps/plan` und `apps/kb` geladen; `training/6pack` bleibt
+  das verschachtelte Plan-Gitlink. CI aktualisiert Plan/6Pack auf `master` und KB auf `main`.
+- Lokale Nachbar-Checkouts bleiben die Entwicklungsquelle und werden vor den Fitness-Gitlinks
+  aufgelöst. Frische Checkouts und CI können die fest eingebundenen Gitlinks verwenden.
 - Jedes Repo wird mit seinem **eigenen** Lockfile installiert (`--frozen-lockfile --ignore-scripts`).
   Ein gemeinsamer `node_modules`-Symlink scheiterte: die Nachbarn brauchen teils andere Versionen
   (`6pack-dev` `js-yaml` 4 mit Default-Export, Fitness `js-yaml` 5).
 - `firebase.config.js` aus dem Secret `FIREBASE_CONFIG`.
 - Deploy nur auf `master` bei `push` oder `workflow_dispatch` (Eingabe `deploy`, Standard `true`).
 - Build-Test ohne Deploy: Änderung an der Datei auf einen Branch `ci-test/<name>` pushen
-  (`git push origin <branch>:ci-test/<name>`); dort holen die Nachbarn `dev` statt `master`.
+  (`git push origin <branch>:ci-test/<name>`); Submodule bleiben auf den aktuellen Master-Ständen.
 
 **Status:** `deploy-master.yml` ist umgestellt (der frühere Meta-Repo-Weg steht in der Git-Historie, Rückfall =
 Commit zurücknehmen). Die Datei war vorher als `deploy-standalone.yml` auf `dev` im Build-Test grün. **Der erste

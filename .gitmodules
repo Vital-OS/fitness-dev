@@ -1,0 +1,8 @@
+[submodule "apps/plan"]
+	path = apps/plan
+	url = https://github.com/Vital-OS/plan-dev.git
+	branch = master
+[submodule "apps/kb"]
+	path = apps/kb
+	url = https://github.com/Vital-OS/fitness.git
+	branch = main

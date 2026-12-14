@@ -13,10 +13,12 @@ import { readFileSync, readdirSync, writeFileSync, statSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as yaml from 'js-yaml'
+import { resolveFitnessKb } from './resolve-fitness-kb.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = join(__dirname, '..')
-const EXERCISES_DIR = join(REPO_ROOT, 'fitness/catalog/kb/exercises')
+const KB = resolveFitnessKb(REPO_ROOT)
+const EXERCISES_DIR = join(KB ?? join(REPO_ROOT, 'fitness/catalog/kb'), 'exercises')
 const OUT_DIR = join(REPO_ROOT, 'src/lib/db/firestore')
 
 const UNREVIEWED_FILES = new Set(['unreviewed_wger.yml'])

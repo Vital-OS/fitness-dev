@@ -112,6 +112,9 @@ Kurz zu den Invarianten:
 - ✅ wger Integration vorhanden, aber Stand 2026-08-30 bewusst gestoppt da aktuell nicht als aktives Backend genutzt
 - ✅ yuhonas Integration (Bilder, Varianten)
 - ✅ Katalog-Struktur (Exercises, Anatomy Teaching, Rules, Maps)
+- Plan und KB stehen in `apps/` als Gitlinks bereit; lokale Geschwister-Checkouts
+  bleiben für Entwicklung vorrangig, CI aktualisiert die Submodule auf `master`
+  (KB `main`).
 - ✅ BodyMap (react-body-highlighter) — Muskelvisualisierung in Session + Coverage-View
 - ✅ Gmail-Pipeline (`bin/fitness-mail`)
 - ✅ `fitness` CLI (Python/Typer) via `fitnessctl`

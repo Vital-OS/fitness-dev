@@ -4,8 +4,10 @@ import react from '@vitejs/plugin-react'
 import { dirname, isAbsolute, relative, resolve, sep } from 'path'
 import { existsSync, readFileSync } from 'fs'
 import { miniAppSubmodulePlugin } from './vite-miniapp-submodules.mjs'
+import { resolveFitnessKb } from './scripts/resolve-fitness-kb.mjs'
 
 const BACKEND = 'http://localhost:9150'
+const FITNESS_KB = resolveFitnessKb(__dirname)
 
 // Solo-Mini-Apps (je Tab): SSOT scripts/miniapps.json
 const MINIAPPS = Object.fromEntries(JSON.parse(readFileSync(resolve(__dirname, 'scripts/miniapps.json'), 'utf8')).apps.map((a) => [a.id, a]))
@@ -123,7 +125,7 @@ export default defineConfig(async ({ mode }) => {
         '@utils':              resolve(__dirname, './src/lib/utils.js'),
         '@cloud/firebase.js':  resolve(__dirname, './src/firebase.js'),
         '@firebase-config':    resolve(__dirname, './firebase.config.js'),
-        '@aliase':             resolve(__dirname, './fitness/catalog/kb/aliases.yml'),
+        '@aliase':             resolve(FITNESS_KB || __dirname, FITNESS_KB ? 'aliases.yml' : './fitness/catalog/kb/aliases.yml'),
         '@fitness/components': resolve(__dirname, './src/components'),
         '@fitness/constants':  resolve(__dirname, './src/constants'),
         '@fitness':            resolve(__dirname, './src'),

@@ -35,14 +35,18 @@ Learn gehört jetzt zu diesem Repo (`apps/learn`). Node-Backend-Entwicklung geh�
 - Plan ist die Quelle für Trainingsplan-/Programmeditor, Planlogik **und** die
   Produkt-Training-Apps (`training/6pack/`: 6Pack + Skills). Coach pinnt Plan unter
   `modules/plan`; daraus folgt kein automatisches Fitness-Update.
-- Fitness konsumiert Plan/Training über den Nachbar-Checkout
-  (`vite-miniapp-submodules.mjs` / `scripts/resolve-training-sixpack.mjs`). Keine
-  zweite gepflegte Training-Kopie hier; Legacy `6pack-dev`/`skills-dev` nicht nutzen.
+- Fitness löst Plan/Training zuerst über die lokalen Nachbar-Checkouts auf
+  (`vite-miniapp-submodules.mjs` / `scripts/resolve-training-sixpack.mjs`). Für
+  frische Checkouts und CI liegen Plan und KB zusätzlich als Gitlinks unter
+  `apps/plan` und `apps/kb`; `training/6pack` bleibt der verschachtelte Plan-Gitlink.
+  CI aktualisiert Plan und 6Pack auf `master`, die KB auf `main`.
 - Wrapper-Builds: `pnpm run build:6pack`, `build:skills`, `test:core-apps` (lesen
   `plan-*/training/6pack`). Standalone-Deploys laufen in **plan-dev**.
 - Veröffentlichungen: `deploy-master.yml` für Fitness; 6Pack/Skills/Calendar in
   plan-dev. Details: `docs/CORE-APPS-CONSOLIDATION.md`, `docs/PLAN-OWNERSHIP.md`.
 - Vor Builds den tatsächlich aufgelösten Plan-Checkout samt Commit prüfen.
+  Lokale Geschwister bleiben die Entwicklungsquelle; die Gitlinks liefern den
+  reproduzierbaren Fallback für CI und neue Checkouts.
 
 ## Fitness-Release
 

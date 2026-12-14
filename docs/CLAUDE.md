@@ -326,8 +326,9 @@ gibt den deutschen Anzeigenamen zurück (`"Rücken"`).
   `@vos-skills/` auf Nachbar-Checkouts (`plan-app`/`plan-dev`, analog
   6Pack/Skills). Lokal existiert `src/views/Plan` nicht; SixPack hält hier
   nur Fitness-eigene Build-Artefakte (z. B. `sixpackData.generated.js`).
-  SOT bleibt `~/plan-dev` / `~/6pack-dev` / `~/skills-dev`. Kein Plan-Gitlink
-  und keine `.gitmodules` in diesem Checkout. `@vos/cross-app-aliases` ist
+  Lokale SOT bleibt `~/plan-dev` / `~/6pack-dev` / `~/skills-dev`; neue Checkouts
+  bekommen Plan und KB über `apps/plan` und `apps/kb`. 6Pack bleibt der
+  verschachtelte `training/6pack`-Gitlink von Plan. `@vos/cross-app-aliases` ist
   seit 2026-11-01 **entfernt** (Relax über `siblingDir()` in
   `vite.config.js`; Learn gehört zu Fitness). Details: `docs/PLAN-OWNERSHIP.md`.
 - ✅ **Keine Dynamic Imports** (2026-11-10, Owner): `React.lazy` /

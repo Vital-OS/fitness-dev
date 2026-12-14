@@ -8,18 +8,13 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as yaml from 'js-yaml'
 import { isNonExercise } from '../src/lib/db/shared/nonExercises.js'
+import { resolveFitnessKb } from './resolve-fitness-kb.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = join(__dirname, '..')
-const kbCandidates = [
-  process.env.FITNESS_KB_DIR,
-  join(REPO_ROOT, 'fitness/catalog/kb'),
-  join(REPO_ROOT, '..', 'fitness'),
-  join(REPO_ROOT, '..', 'coach-dev', 'fitness/catalog/kb'),
-].filter(Boolean)
-const KB_DIR = kbCandidates.find((c) => existsSync(c))
+const KB_DIR = resolveFitnessKb(REPO_ROOT)
 if (!KB_DIR) {
-  throw new Error(`Fitness-KB nicht gefunden. Gesucht:\n  ${kbCandidates.join('\n  ')}`)
+  throw new Error('Fitness-KB nicht gefunden. FITNESS_KB_DIR, fitness/catalog/kb und apps/kb geprüft.')
 }
 const EXERCISES_DIR = join(KB_DIR, 'exercises')
 const YUHONAS_JSON = join(KB_DIR, 'vendor/free-exercise-db/dist/exercises.json')

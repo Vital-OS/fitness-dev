@@ -10,10 +10,12 @@ import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as yaml from 'js-yaml'
+import { resolveFitnessKb } from './resolve-fitness-kb.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = join(__dirname, '..')
-const NOTES_DIR = join(REPO_ROOT, 'fitness/catalog/kb/coaching_notes')
+const KB = resolveFitnessKb(REPO_ROOT)
+const NOTES_DIR = join(KB ?? join(REPO_ROOT, 'fitness/catalog/kb'), 'coaching_notes')
 const OUT_FILE = join(REPO_ROOT, 'src/lib/coachNotesData.generated.js')
 
 function loadYaml(path) {

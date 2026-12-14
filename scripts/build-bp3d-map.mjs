@@ -7,12 +7,14 @@
 import { copyFileSync, existsSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { resolveFitnessKb } from './resolve-fitness-kb.mjs'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
-const SRC = join(REPO, 'fitness/catalog/kb/registry/bp3d_kb_map.json')
+const KB = resolveFitnessKb(REPO)
+const SRC = KB && join(KB, 'registry/bp3d_kb_map.json')
 const OUT = join(REPO, 'src/data/bp3dMap.json')
 
-if (!existsSync(SRC)) {
+if (!SRC || !existsSync(SRC)) {
   console.log(`bp3d-map: Quelle fehlt (${SRC}) — übersprungen`)
   process.exit(0)
 }
