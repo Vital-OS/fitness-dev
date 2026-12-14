@@ -2,6 +2,12 @@
 
 **Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine seit 30.11.2026: Check auf PR und auf Push nach `master` → Org-Bot mergt bei Grün → Deploy. `automerge-pr` und `automerge` liegen unter `.github/workflows.disabled/`.
 
+**Klienten-Gespräch → Workspace (Owner 2026-12-08):** Spricht Daniel über einen
+konkreten Klienten → Substanz in `~/.local/Klienten/<slug>/`, **nicht nur**
+`KLIENT.md` (auch `ANAMNESE.md`, `NOTES-*`/`STRATEGIE-*`, Maps, `client.json`/
+`client.env` je Thema). Coach-Muster → `~/.local/Klienten/COACH.md`. SOT:
+`~/.local/Klienten/AGENTS.md` / `~/AGENTS.md` §5. Nicht nur Chat.
+
 Learn gehört jetzt zu diesem Repo (`apps/learn`). Node-Backend-Entwicklung gehört ausschließlich nach `~/dev/backend/`. Siehe `docs/CONSOLIDATION.md`; alte Backend-/Release-Stände werden nicht mehr fachlich erweitert.
 
 # Fitness Dev
@@ -114,3 +120,9 @@ Verbindlich fuer alle Agenten (Vibe, Claude, Codex, Gemini) in Org-Kontexten
 ## Python-`fitness.*` (Stand 2026-11-09)
 
 SOT: `~/dev/coach-dev/fitness` — dieses Repo hält **keine** Kopie mehr (war ~identisch, 174/176). `deploy.sh` synct aus Coach. Sessions-Backend: `~/dev/coach-dev/backend`. anatomy-kb Symlink → coach-dev.
+
+## Commit-Nachrichten für das VOS-Changelog
+
+- Formuliere den Titel so, dass Nutzer die sichtbare Änderung ohne Commit-Diff verstehen. Nenne die betroffene Ansicht oder Aktion und das konkrete Ergebnis, etwa `fix(workout): Trainingsentwurf nach Reload wiederherstellen`.
+- Verwende `feat` für neue Funktionen und `fix` für Fehlerkorrekturen. Kennzeichne reine Technik- oder Doku-Änderungen entsprechend, damit sie aus dem Changelog herausgefiltert werden können.
+- Prüfe bei einem Squash den endgültigen Commit-Titel auf `master`. Der Changelog übernimmt die Titel der dort veröffentlichten Änderungen.
