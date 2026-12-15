@@ -17,7 +17,8 @@ name: Org-Bot (PR anlegen & mergen)
 #
 # Sweep zweimal stündlich (:17, :47) und per repository_dispatch vom Org-Sweep: jeder offene Agenten-PR wird neu bewertet. So
 # bleibt kein grüner PR liegen, nur weil ein Event gefehlt hat, und PRs hinter
-# der Basis bekommen die Basis nachgezogen.
+# der Basis bekommen die Basis nachgezogen. Bei einem echten Konflikt (DIRTY)
+# schreibt classify-merge einen Kommentar auf den PR.
 
 on:
   push:
