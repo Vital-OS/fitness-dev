@@ -6,7 +6,9 @@
 # Pfadfilter, ohne Secrets für Firebase und ohne Preview – so wird jeder PR
 # (auch Dependabot, Doku ausgenommen) geprüft, bevor er nach master (Standalone/Shell-Pin) wandert.
 # Der Push auf master ist nötig, damit auto-shell-pins in vitalos einen grünen
-# master-Commit findet.
+# master-Commit findet. Job shell-pins stößt danach repository_dispatch
+# event_type=shell-pins an (vitalos/.github/workflows/auto-shell-pins.yml),
+# damit der Pin nicht bis zum nächsten Cron-Slot (17,47 5-19 UTC) wartet.
 
 name: Check (Fitness)
 
@@ -68,6 +70,9 @@ jobs:
       # Nachbarn fest auf master: der Live-Deploy (deploy-master.yml) baut mit
       # Nachbarn @ master. Mit Nachbarn @ dev war der Check grün, obwohl
       # skills-dev master CoreSkills.jsx noch nicht hatte → Live-Deploy rot (#108).
+      # training/6pack und vendor/free-exercise-db sind Gitlinks. init-plan-gitlinks.sh
+      # checkt sie aus und leert extraheader (Token des vitalos-Checkouts liefert
+      # auf den öffentlichen Zielen 404).
       - name: Geschwister skills/6pack/plan auf master
         run: |
           set -euo pipefail
@@ -157,3 +162,40 @@ jobs:
         env:
           # src/apps/plan-Pin im Meta kann hinter fitness-dev liegen (alte bulk-Skripte).
           KB_DATA_SKIP_PLAN: "1"
+
+  # needs ohne always()/failure(): GitHub hängt success() an. Der Job läuft
+  # nur nach grünem check und nur bei push auf master. PRs überspringen ihn
+  # (skipped zählt beim Org-Bot nicht als rot).
+  shell-pins:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: App-Zugang prüfen
+        id: gate
+        env:
+          APP_ID: ${{ vars.ORG_BOT_APP_ID }}
+          APP_KEY: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${APP_ID}" ] || [ -z "${APP_KEY}" ]; then
+            echo "::warning::ORG_BOT_APP_ID oder ORG_BOT_PRIVATE_KEY fehlt, shell-pins-Dispatch übersprungen."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/create-github-app-token@v3
+        id: app
+        if: steps.gate.outputs.ready == 'true'
+        with:
+          app-id: ${{ vars.ORG_BOT_APP_ID }}
+          private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+          repositories: vitalos
+
+      - name: shell-pins an vitalos senden
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: gh api repos/Vital-OS/vitalos/dispatches -f event_type=shell-pins

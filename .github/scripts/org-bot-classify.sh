@@ -38,9 +38,9 @@
 #   Pin-Bump (nur wenn .github/scripts/pin-bump-policy.sh existiert, z. B. vitalos)
 #                                             -> wie A, Fehler ins Pin-Issue
 #
-# Liegt der PR hinter der Basis oder hat er Konflikte, zieht der Bot die
-# Basis per "Update branch" nach (Merge-Commit, kein Force-Push). Bleibt ein
-# Konflikt, meldet ihn der Org-Sweep in vos in genau einem Issue.
+# Liegt der PR hinter der Basis, zieht der Bot die Basis per "Update branch"
+# nach (Merge-Commit). Ist der Stand DIRTY, lehnt GitHub den Aufruf ab; dann
+# schreibt der Bot einen Kommentar auf den PR (einmal je Basis-SHA).
 set -euo pipefail
 
 : "${REPO:?}" "${PR:?}"
@@ -82,7 +82,7 @@ ensure_label() {
   gh label create "$1" -R "$REPO" --color "$2" --description "$3" 2>/dev/null || true
 }
 
-meta_json="$(gh pr view "$PR" -R "$REPO" --json author,headRefName,baseRefOid,headRefOid,isDraft,state,title,body,isCrossRepository,mergeStateStatus,labels)"
+meta_json="$(gh pr view "$PR" -R "$REPO" --json author,headRefName,baseRefName,baseRefOid,headRefOid,isDraft,state,title,body,isCrossRepository,mergeStateStatus,labels)"
 j() { printf '%s' "$meta_json" | jq -r "$1"; }
 [ "$(j .state)" = "OPEN" ] || { echo "PR #${PR} ist $(j .state)."; exit 0; }
 [ "$(j .isDraft)" = "true" ] && { echo "PR #${PR} ist Draft."; exit 0; }
@@ -90,6 +90,7 @@ j() { printf '%s' "$meta_json" | jq -r "$1"; }
 
 login="$(j .author.login)"
 branch="$(j .headRefName)"
+base_name="$(j .baseRefName)"
 base_sha="$(j .baseRefOid)"
 head_sha="$(j .headRefOid)"
 title="$(j .title)"
@@ -126,16 +127,54 @@ if [ "$dep" = 1 ]; then
   fi
 fi
 
-# Basis nachziehen: BEHIND oder DIRTY -> GitHub "Update branch" (Merge-Commit).
-# Bei echtem Konflikt lehnt GitHub ab; der Org-Sweep meldet das.
+# Ein Kommentar je Basis-SHA. Titel und Body des PRs fließen hier nicht ein.
+note_conflict() {
+  local marker="<!-- org-bot:conflict ${base_sha} -->"
+  local bodies
+  if ! bodies="$(gh api --paginate "repos/${REPO}/issues/${PR}/comments" --jq '.[] | .body // empty')"; then
+    echo "::warning::PR #${PR}: Kommentare nicht lesbar, Konflikt nicht auf den PR geschrieben."
+    return 0
+  fi
+  # Here-String, nicht Pipe: grep -q schließt früh, und mit pipefail wirkt
+  # SIGPIPE sonst wie „Marker fehlt“ und der Kommentar kommt doppelt.
+  if grep -qF -- "$marker" <<< "$bodies"; then
+    echo "PR #${PR}: Konflikt-Kommentar für ${base_sha} steht schon."
+    return 0
+  fi
+  if ! gh pr comment "$PR" -R "$REPO" --body "$(cat <<EOF
+${marker}
+
+**Konflikt mit \`${base_name}\`.** GitHub hat den automatischen Merge von \`${base_name}\` in \`${branch}\` abgelehnt (Status ${merge_state}).
+
+Bitte \`${base_name}\` per Merge-Commit in \`${branch}\` holen und die Konflikte auflösen. Danach bewertet der Org-Bot den PR erneut.
+EOF
+)"; then
+    echo "::warning::PR #${PR}: Konflikt-Kommentar konnte nicht geschrieben werden."
+  fi
+}
+
+# Basis nachziehen: BEHIND (konfliktfrei) und DIRTY über GitHub "Update branch"
+# (Merge-Commit). DIRTY lehnt die API ab; dann ein Kommentar auf dem PR.
 if [ "$merge_state" = "BEHIND" ] || [ "$merge_state" = "DIRTY" ]; then
+  update_err="$(mktemp)"
   if [ "$DRY_RUN" = 1 ]; then
     echo "DRY-RUN: würde Basis in #${PR} nachziehen (${merge_state})."
-  elif gh api -X PUT "repos/${REPO}/pulls/${PR}/update-branch" -f expected_head_sha="$head_sha" >/dev/null 2>&1; then
+    rm -f "$update_err"
+  elif gh api -X PUT "repos/${REPO}/pulls/${PR}/update-branch" -f expected_head_sha="$head_sha" >/dev/null 2>"$update_err"; then
+    rm -f "$update_err"
     echo "PR #${PR}: Basis nachgezogen (${merge_state}); neue Checks laufen."
     exit 0
   else
-    echo "::warning::PR #${PR}: ${merge_state}, Basis nicht automatisch nachziehbar (Konflikt). Org-Sweep meldet."
+    echo "::warning::PR #${PR}: ${merge_state}, Basis nicht automatisch nachziehbar."
+    cat "$update_err" >&2 || true
+    # Nur ein echter Merge-Konflikt. Ein veralteter expected_head_sha
+    # („Expected head sha didn’t match“) ist keiner.
+    if [ "$merge_state" = "DIRTY" ] && grep -qi 'conflict' "$update_err"; then
+      note_conflict
+    else
+      echo "PR #${PR}: Update-Branch abgelehnt, kein Konflikt-Kommentar."
+    fi
+    rm -f "$update_err"
     exit 0
   fi
 fi
