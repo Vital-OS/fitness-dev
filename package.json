@@ -6,10 +6,10 @@
   "packageManager": "pnpm@11.3.0",
   "scripts": {
     "predev": "pnpm run build:kb-data",
-    "dev": "node scripts/dev-runner.mjs",
+    "dev": "vite --host 127.0.0.1 --strictPort",
     "start": "node ../backend/server.mjs",
     "fitness:routines": "node scripts/fitness-routines.mjs",
-    "ui:dev": "vite",
+    "ui:dev": "vite --host 127.0.0.1 --strictPort",
     "lint": "eslint src/ --ext .js,.jsx",
     "prebuild": "pnpm run build:kb-data",
     "build": "pnpm run lint && vite build && node scripts/fix-vite-preload-markers.mjs dist && node scripts/mini-app-shell/cli.mjs sw dist --app fitness && node scripts/mini-app-shell/cli.mjs splash dist --app fitness && node scripts/snapshot.mjs dist && node scripts/verify-dist.mjs dist",

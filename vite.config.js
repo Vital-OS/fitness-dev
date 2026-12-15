@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'fs'
 import { miniAppSubmodulePlugin } from './vite-miniapp-submodules.mjs'
 import { resolveFitnessKb } from './scripts/resolve-fitness-kb.mjs'
 
-const BACKEND = 'http://localhost:9150'
+const BACKEND = 'http://127.0.0.1:9150'
 const FITNESS_KB = resolveFitnessKb(__dirname)
 
 // Solo-Mini-Apps (je Tab): SSOT scripts/miniapps.json
@@ -136,7 +136,9 @@ export default defineConfig(async ({ mode }) => {
       dedupe: ['react', 'react-dom', '@tanstack/react-query', 'firebase', 'firebase/app', 'firebase/auth', 'firebase/firestore', 'firebase/storage'],
     },
     server: {
-      port: 5902,
+      host: '127.0.0.1',
+      port: 5173,
+      strictPort: true,
       watch: {
         ignored: [
           '**/dist/**',
@@ -160,8 +162,8 @@ export default defineConfig(async ({ mode }) => {
         ],
       },
       proxy: {
-        '/tours/strava': `http://127.0.0.1:${process.env.FITNESS_NODE_PORT || 9100}`,
-        '/sixpack': `http://127.0.0.1:${process.env.FITNESS_NODE_PORT || 9100}`,
+        '/tours/strava': BACKEND,
+        '/sixpack': BACKEND,
         '/exercises': BACKEND,
         '/session':   BACKEND,
         '/journal':   BACKEND,

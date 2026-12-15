@@ -61,8 +61,8 @@ jobs:
           SHA="${{ github.event.pull_request.head.sha || github.sha }}"
           git fetch origin "$SHA"
           git checkout "$SHA"
-      # Nur direkte Fitness-Submodule laden. Die Plan-Gitlinks werden unten
-      # gezielt initialisiert; private, nicht benötigte Tiefen bleiben aus.
+          # Nur direkte Fitness-Submodule laden. Die Plan-Gitlinks werden unten
+          # gezielt initialisiert; private, nicht benötigte Tiefen bleiben aus.
           git submodule sync
           git submodule update --init
 
