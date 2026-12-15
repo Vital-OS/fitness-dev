@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-15T13:02:45+00:00",
+  "generated_at": "2026-12-15T13:03:40+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-15T13:02:31Z",
+   "pushed_at": "2026-12-15T13:02:54Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "0b0279bf 2026-12-15T13:02:21Z"
+   "master_head": "10657643 2026-12-15T13:02:29Z"
   },
   "work": {
    "branch": "master",
-   "sha": "0b0279bf89692ec98b521aa1f1ea6dd1d31a33e1"
+   "sha": "10657643b89965c0182b20a25633beed051d8c49"
   },
   "commits": [
+   {
+    "sha": "10657643",
+    "date": "2026-12-15T13:02:29Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "ci: Shell-Pin nach grünem Check auf master anstoßen (#214)"
+   },
    {
     "sha": "0b0279bf",
     "date": "2026-12-15T13:02:21Z",
@@ -138,12 +144,6 @@
     "date": "2026-12-05T14:33:34+01:00",
     "author": "vitalos-org-bot[bot]",
     "subject": "chore(twa): Signierte APK ins Repo — Verteil-Artefakt darf nicht verloren gehen (#194)"
-   },
-   {
-    "sha": "90c76b77",
-    "date": "2026-12-05T14:18:31+01:00",
-    "author": "nimmsel23",
-    "subject": "docs(twa): APK neu gebaut nach Checkout-Umzug; erster Geräte-Tester angefragt (#193)"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-15",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
@@ -237,8 +237,8 @@
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/ci-shell-pins-dispatch-fitness",
     "event": "pull_request_target",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-15T13:02:37Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49546258267",
     "sha": "3b66eca"
@@ -267,8 +267,8 @@
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/org-bot-conflict-comment-bfaa",
     "event": "pull_request_target",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-15T13:02:28Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49546232096",
     "sha": "0abb082"
