@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-14T21:33:59+00:00",
+  "generated_at": "2026-12-15T13:02:45+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-14T10:38:45Z",
+   "pushed_at": "2026-12-15T13:02:31Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "ae9a8bf5 2026-12-14T11:38:12+01:00"
+   "master_head": "0b0279bf 2026-12-15T13:02:21Z"
   },
   "work": {
    "branch": "master",
-   "sha": "ae9a8bf572a958a507dd76b9cf2a70fa2691e897"
+   "sha": "0b0279bf89692ec98b521aa1f1ea6dd1d31a33e1"
   },
   "commits": [
+   {
+    "sha": "0b0279bf",
+    "date": "2026-12-15T13:02:21Z",
+    "author": "nimmsel23",
+    "subject": "ci: Konflikt auf Agenten-PRs im Org-Bot kommentieren (#217)"
+   },
    {
     "sha": "ae9a8bf5",
     "date": "2026-12-14T11:38:12+01:00",
@@ -138,22 +144,12 @@
     "date": "2026-12-05T14:18:31+01:00",
     "author": "nimmsel23",
     "subject": "docs(twa): APK neu gebaut nach Checkout-Umzug; erster Geräte-Tester angefragt (#193)"
-   },
-   {
-    "sha": "599f7847",
-    "date": "2026-12-05T14:16:37+01:00",
-    "author": "nimmsel23",
-    "subject": "Merge pull request #192 from Vital-OS/vibe/fitness-product-md"
    }
   ],
   "activity": [
    {
-    "day": "2026-11-24",
-    "n": 0
-   },
-   {
     "day": "2026-11-25",
-    "n": 2
+    "n": 0
    },
    {
     "day": "2026-11-26",
@@ -230,38 +226,82 @@
    {
     "day": "2026-12-14",
     "n": 5
+   },
+   {
+    "day": "2026-12-15",
+    "n": 1
    }
   ],
   "workflows": [
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/ci-shell-pins-dispatch-fitness",
+    "event": "pull_request_target",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-15T13:02:37Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49546258267",
+    "sha": "3b66eca"
+   },
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "pending",
+    "conclusion": null,
+    "created_at": "2026-12-15T13:02:33Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49546246429",
+    "sha": "1065764"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-15T13:02:33Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49546246396",
+    "sha": "1065764"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/org-bot-conflict-comment-bfaa",
+    "event": "pull_request_target",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-15T13:02:28Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49546232096",
+    "sha": "0abb082"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-14T16:23:53Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49334179777",
-    "sha": "ae9a8bf"
-   },
-   {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-14T10:38:18Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49267029536",
+    "created_at": "2026-12-15T13:02:09Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49546174108",
     "sha": "ae9a8bf"
    },
    {
     "name": "Check (Fitness)",
-    "branch": "master",
-    "event": "push",
+    "branch": "codex/org-bot-conflict-comment-bfaa",
+    "event": "pull_request",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-14T10:38:18Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49267029507",
-    "sha": "ae9a8bf"
+    "created_at": "2026-12-15T07:53:29Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49492087738",
+    "sha": "0abb082"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "codex/ci-shell-pins-dispatch-fitness",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-15T07:45:51Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49490919515",
+    "sha": "3b66eca"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -269,9 +309,9 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-14T08:13:11Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49242042686",
-    "sha": "87be41a"
+    "created_at": "2026-12-15T05:36:06Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49472300093",
+    "sha": "ae9a8bf"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -352,26 +392,6 @@
     "created_at": "2026-12-14T01:23:58Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49191438512",
     "sha": "8de0823"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "codex/ci-shell-pins-dispatch-fitness",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-13T20:39:11Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49160949665",
-    "sha": "9a7089a"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-shell-pins-dispatch-fitness",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T20:39:10Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49160946772",
-    "sha": "9a7089a"
    },
    {
     "name": "Check (Fitness)",
@@ -571,18 +591,6 @@
    }
   ],
   "pulls": [
-   {
-    "number": 214,
-    "title": "ci: Shell-Pin nach grünem Check auf master anstoßen",
-    "created_at": "2026-12-13T20:31:35Z",
-    "updated_at": "2026-12-13T20:39:14Z",
-    "labels": [],
-    "url": "https://github.com/Vital-OS/fitness-dev/pull/214",
-    "author": "vitalos-org-bot[bot]",
-    "head": "codex/ci-shell-pins-dispatch-fitness",
-    "base": "master",
-    "draft": false
-   },
    {
     "number": 211,
     "title": "product: Fitness Centre structure, Pages landing and retrospective journal demo",
