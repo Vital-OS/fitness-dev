@@ -70,10 +70,9 @@ jobs:
       # Nachbarn fest auf master: der Live-Deploy (deploy-master.yml) baut mit
       # Nachbarn @ master. Mit Nachbarn @ dev war der Check grün, obwohl
       # skills-dev master CoreSkills.jsx noch nicht hatte → Live-Deploy rot (#108).
-      # training/6pack ist seit plan-dev 0f8fb0da ein Gitlink. Ohne --init bleibt
-      # das Verzeichnis leer und test:core-apps findet build-data.mjs nicht.
-      # extraheader leeren: das Token des vitalos-Checkouts liefert auf
-      # öffentlichen *-dev-Repos 404 (wie init-nested-sixpack.sh).
+      # training/6pack und vendor/free-exercise-db sind Gitlinks. init-plan-gitlinks.sh
+      # checkt sie aus und leert extraheader (Token des vitalos-Checkouts liefert
+      # auf den öffentlichen Zielen 404).
       - name: Geschwister skills/6pack/plan auf master
         run: |
           set -euo pipefail
@@ -82,14 +81,7 @@ jobs:
             git -C "$app" checkout -q --detach FETCH_HEAD
             echo "$app @ master $(git -C "$app" rev-parse --short HEAD)"
           done
-          git -C apps/plan -c http.https://github.com/.extraheader= submodule update --init -- training/6pack
-          echo "training/6pack @ $(git -C apps/plan/training/6pack rev-parse --short HEAD)"
-          # 6pack-dev führt den Katalog unter kb/. Fitness liest catalog/ (wie init-nested-sixpack.sh).
-          root=apps/plan/training/6pack
-          if [ -d "$root/kb/6pack" ] && [ ! -e "$root/catalog" ]; then
-            ln -s kb "$root/catalog"
-          fi
-          test -d "$root/catalog/6pack"
+          bash apps/fitness/.github/scripts/init-plan-gitlinks.sh apps/plan
 
       # KB-SOT ist Vital-OS/fitness (in coach-dev nur als Submodul fitness/catalog/kb).
       - name: Checkout fitness KB (SOT)
