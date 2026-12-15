@@ -135,7 +135,9 @@ note_conflict() {
     echo "::warning::PR #${PR}: Kommentare nicht lesbar, Konflikt nicht auf den PR geschrieben."
     return 0
   fi
-  if printf '%s\n' "$bodies" | grep -qF "$marker"; then
+  # Here-String, nicht Pipe: grep -q schließt früh, und mit pipefail wirkt
+  # SIGPIPE sonst wie „Marker fehlt“ und der Kommentar kommt doppelt.
+  if grep -qF -- "$marker" <<< "$bodies"; then
     echo "PR #${PR}: Konflikt-Kommentar für ${base_sha} steht schon."
     return 0
   fi
@@ -165,10 +167,14 @@ if [ "$merge_state" = "BEHIND" ] || [ "$merge_state" = "DIRTY" ]; then
   else
     echo "::warning::PR #${PR}: ${merge_state}, Basis nicht automatisch nachziehbar."
     cat "$update_err" >&2 || true
-    rm -f "$update_err"
-    if [ "$merge_state" = "DIRTY" ]; then
+    # Nur ein echter Merge-Konflikt. Ein veralteter expected_head_sha
+    # („Expected head sha didn’t match“) ist keiner.
+    if [ "$merge_state" = "DIRTY" ] && grep -qi 'conflict' "$update_err"; then
       note_conflict
+    else
+      echo "PR #${PR}: Update-Branch abgelehnt, kein Konflikt-Kommentar."
     fi
+    rm -f "$update_err"
     exit 0
   fi
 fi
