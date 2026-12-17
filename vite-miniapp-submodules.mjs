@@ -12,7 +12,8 @@ function firstExisting(root, siblings) {
     const dir = resolve(root, '..', name)
     if (existsSync(dir)) return dir
   }
-  return null
+  const pinned = resolve(root, 'apps/plan')
+  return existsSync(pinned) ? pinned : null
 }
 
 export function miniAppSubmodulePlugin(root = __dirname) {

@@ -4,8 +4,10 @@ import react from '@vitejs/plugin-react'
 import { dirname, isAbsolute, relative, resolve, sep } from 'path'
 import { existsSync, readFileSync } from 'fs'
 import { miniAppSubmodulePlugin } from './vite-miniapp-submodules.mjs'
+import { resolveFitnessKb } from './scripts/resolve-fitness-kb.mjs'
 
-const BACKEND = 'http://localhost:9150'
+const BACKEND = 'http://127.0.0.1:9150'
+const FITNESS_KB = resolveFitnessKb(__dirname)
 
 // Solo-Mini-Apps (je Tab): SSOT scripts/miniapps.json
 const MINIAPPS = Object.fromEntries(JSON.parse(readFileSync(resolve(__dirname, 'scripts/miniapps.json'), 'utf8')).apps.map((a) => [a.id, a]))
@@ -48,7 +50,8 @@ function resolveCrossAppAliases() {
 // ein Build-Plugin statt lazy()-Imports: so bleibt die normale App unverändert.
 const SOLO_APP_VIEWS = ['Session', 'WeeklyReview', 'Touren', 'Exercises', 'Settings', 'Anamnese', 'Fokus', 'Inbox']
 function soloStubs(mode) {
-  const stubbed = SOLO_APP_VIEWS.filter((v) => !MINIAPPS[mode].keep.includes(v)).join('|')
+  const keep = MINIAPPS[mode]?.keep ?? []
+  const stubbed = SOLO_APP_VIEWS.filter((v) => !keep.includes(v)).join('|')
   return [
     { importer: /[\\/]src[\\/]App\.jsx$/, source: new RegExp(`^(\\./views/(${stubbed})/index\\.jsx?$|@learn/views/Learn/)`) },
     // Plan lebt im Solo-Build auf vos-plan.web.app
@@ -94,7 +97,7 @@ export default defineConfig(async ({ mode }) => {
   const isFirebase = mode === 'firebase' || mode === 'coach' || mode in MINIAPPS || mode === 'plan'
   const isCoach = mode === 'coach'
   const isPlan = mode === 'plan'
-  const isSolo = mode in MINIAPPS
+  const isSolo = mode in MINIAPPS && Array.isArray(MINIAPPS[mode].keep)
   const crossAppAliases = resolveCrossAppAliases()
 
   return {
@@ -122,7 +125,7 @@ export default defineConfig(async ({ mode }) => {
         '@utils':              resolve(__dirname, './src/lib/utils.js'),
         '@cloud/firebase.js':  resolve(__dirname, './src/firebase.js'),
         '@firebase-config':    resolve(__dirname, './firebase.config.js'),
-        '@aliase':             resolve(__dirname, './fitness/catalog/kb/aliases.yml'),
+        '@aliase':             resolve(FITNESS_KB || __dirname, FITNESS_KB ? 'aliases.yml' : './fitness/catalog/kb/aliases.yml'),
         '@fitness/components': resolve(__dirname, './src/components'),
         '@fitness/constants':  resolve(__dirname, './src/constants'),
         '@fitness':            resolve(__dirname, './src'),
@@ -133,7 +136,9 @@ export default defineConfig(async ({ mode }) => {
       dedupe: ['react', 'react-dom', '@tanstack/react-query', 'firebase', 'firebase/app', 'firebase/auth', 'firebase/firestore', 'firebase/storage'],
     },
     server: {
-      port: 5902,
+      host: '127.0.0.1',
+      port: 5173,
+      strictPort: true,
       watch: {
         ignored: [
           '**/dist/**',
@@ -157,8 +162,8 @@ export default defineConfig(async ({ mode }) => {
         ],
       },
       proxy: {
-        '/tours/strava': `http://127.0.0.1:${process.env.FITNESS_NODE_PORT || 9100}`,
-        '/sixpack': `http://127.0.0.1:${process.env.FITNESS_NODE_PORT || 9100}`,
+        '/tours/strava': BACKEND,
+        '/sixpack': BACKEND,
         '/exercises': BACKEND,
         '/session':   BACKEND,
         '/journal':   BACKEND,

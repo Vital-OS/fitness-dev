@@ -15,7 +15,7 @@
 # Ein Merge mit GITHUB_TOKEN löst keinen push-Trigger aus, deshalb der Dispatch.
 #
 # learn/plan/6pack/skills haben eigene Repos und Sites und stehen nicht in der Tabelle.
-# Aufbau wie deploy-master.yml (Nachbarn auf master, je eigener Lockfile, FIREBASE_CONFIG-Secret).
+# Aufbau wie deploy-master.yml (Plan/KB-Submodule auf master/main, Relax als Nachbar, je eigener Lockfile).
 
 name: Live Deploy (Mini-Apps je Tab)
 
@@ -35,6 +35,8 @@ name: Live Deploy (Mini-Apps je Tab)
       - master
     paths:
       - 'src/**'
+      - 'apps/**'
+      - '.gitmodules'
       - 'scripts/**'
       - 'vite.config.js'
       - 'package.json'
@@ -119,30 +121,26 @@ jobs:
         with:
           path: fitness-dev
 
-      - name: Checkout Nachbarn (master)
+      - name: Plan/KB-Submodule und Relax-Nachbar (master)
         run: |
           set -euo pipefail
-          for repo in plan-dev relax-dev; do
-            git clone --depth 1 --branch master "https://github.com/Vital-OS/${repo}.git" "$repo"
-            echo "$repo @ $(git -C "$repo" rev-parse --short HEAD)"
-          done
-
-      - name: Checkout fitness KB (SOT)
-        uses: actions/checkout@v7
-        with:
-          repository: Vital-OS/fitness
-          ref: main
-          path: fitness-kb
-          submodules: recursive
-
-      - name: KB einhängen
-        run: |
-          set -euo pipefail
-          # KB-SOT ist Vital-OS/fitness (in coach-dev nur als Submodul).
+          git -C fitness-dev submodule sync
+          git -C fitness-dev submodule update --init --recursive apps/plan apps/kb
+          git -C fitness-dev/apps/plan fetch -q origin master
+          git -C fitness-dev/apps/plan checkout -q --detach FETCH_HEAD
+          bash fitness-dev/.github/scripts/init-plan-gitlinks.sh fitness-dev/apps/plan
+          git -C fitness-dev/apps/plan/training/6pack fetch -q origin master
+          git -C fitness-dev/apps/plan/training/6pack checkout -q --detach FETCH_HEAD
+          git clone --depth 1 --branch master https://github.com/Vital-OS/relax-dev.git relax-dev
+          git -C fitness-dev/apps/kb fetch -q origin main
+          git -C fitness-dev/apps/kb checkout -q --detach FETCH_HEAD
           mkdir -p fitness-dev/fitness/catalog
-          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" fitness-dev/fitness/catalog/kb
+          ln -sfn "$GITHUB_WORKSPACE/fitness-dev/apps/kb" fitness-dev/fitness/catalog/kb
           test -d fitness-dev/fitness/catalog/kb/exercises/6pack
-          echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
+          echo "Plan @ master $(git -C fitness-dev/apps/plan rev-parse --short HEAD)"
+          echo "6Pack @ master $(git -C fitness-dev/apps/plan/training/6pack rev-parse --short HEAD)"
+          echo "KB @ main $(git -C fitness-dev/apps/kb rev-parse --short HEAD)"
+          echo "Relax @ master $(git -C relax-dev rev-parse --short HEAD)"
 
       - uses: pnpm/action-setup@v6
         with:
@@ -161,7 +159,7 @@ jobs:
       - name: Install Nachbarn (je eigener Lockfile)
         run: |
           set -euo pipefail
-          for repo in plan-dev relax-dev; do
+          for repo in fitness-dev/apps/plan relax-dev; do
             echo "::group::$repo"
             if [ -f "$repo/pnpm-lock.yaml" ]; then
               (cd "$repo" && pnpm install --no-frozen-lockfile --ignore-scripts)

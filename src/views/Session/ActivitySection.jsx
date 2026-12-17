@@ -178,7 +178,7 @@ export default function ActivitySection({ activity, setActivity }) {
             placeholder="z.B. 45"
             value={activity.duration}
             onChange={e => setActivity({ ...activity, duration: e.target.value })}
-            className="w-full p-4 pr-20 rounded-2xl border bg-fit-bg2 border-fit-line text-fit-ink font-bold text-sm focus:border-fit-orange outline-none transition-all"
+            className="w-full p-4 pr-20 rounded-2xl border bg-fit-bg2 border-fit-line text-fit-ink font-bold text-base focus:border-fit-orange outline-none transition-all"
           />
           <span className="absolute right-5 top-1/2 -translate-y-1/2 text-[10px] font-black uppercase tracking-widest text-fit-dim/30">
             Minuten
@@ -199,7 +199,7 @@ export default function ActivitySection({ activity, setActivity }) {
               placeholder="z.B. 21"
               value={activity.distanceKm || ''}
               onChange={e => setActivity({ ...activity, distanceKm: e.target.value })}
-              className="w-full p-4 pr-20 rounded-2xl border bg-fit-bg2 border-fit-line text-fit-ink font-bold text-sm focus:border-fit-orange outline-none transition-all"
+              className="w-full p-4 pr-20 rounded-2xl border bg-fit-bg2 border-fit-line text-fit-ink font-bold text-base focus:border-fit-orange outline-none transition-all"
             />
             <span className="absolute right-5 top-1/2 -translate-y-1/2 text-[10px] font-black uppercase tracking-widest text-fit-dim/30">
               km
@@ -210,7 +210,7 @@ export default function ActivitySection({ activity, setActivity }) {
 
       {/* Radtour-spezifische Zusatzfelder (Simon-Feedback, WhatsApp 2026-09-23) */}
       {activity.type === 'cycling' && (
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <label className="text-[10px] font-black uppercase tracking-[0.2em] text-fit-dim/40 mb-2 block ml-1">
               ⌀ Speed
@@ -222,7 +222,7 @@ export default function ActivitySection({ activity, setActivity }) {
                 placeholder="z.B. 24"
                 value={activity.avgSpeedKmh || ''}
                 onChange={e => setActivity({ ...activity, avgSpeedKmh: e.target.value })}
-                className="w-full p-4 pr-14 rounded-2xl border bg-fit-bg2 border-fit-line text-fit-ink font-bold text-sm focus:border-fit-orange outline-none transition-all"
+                className="w-full p-4 pr-14 rounded-2xl border bg-fit-bg2 border-fit-line text-fit-ink font-bold text-base focus:border-fit-orange outline-none transition-all"
               />
               <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-black uppercase tracking-widest text-fit-dim/30">
                 km/h
@@ -240,14 +240,14 @@ export default function ActivitySection({ activity, setActivity }) {
                 placeholder="z.B. 48"
                 value={activity.maxSpeedKmh || ''}
                 onChange={e => setActivity({ ...activity, maxSpeedKmh: e.target.value })}
-                className="w-full p-4 pr-14 rounded-2xl border bg-fit-bg2 border-fit-line text-fit-ink font-bold text-sm focus:border-fit-orange outline-none transition-all"
+                className="w-full p-4 pr-14 rounded-2xl border bg-fit-bg2 border-fit-line text-fit-ink font-bold text-base focus:border-fit-orange outline-none transition-all"
               />
               <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-black uppercase tracking-widest text-fit-dim/30">
                 km/h
               </span>
             </div>
           </div>
-          <div className="col-span-2">
+          <div className="sm:col-span-2">
             <label className="text-[10px] font-black uppercase tracking-[0.2em] text-fit-dim/40 mb-2 block ml-1">
               ⛰ Höhenmeter
             </label>
@@ -258,7 +258,7 @@ export default function ActivitySection({ activity, setActivity }) {
                 placeholder="z.B. 650"
                 value={activity.elevationGainM || ''}
                 onChange={e => setActivity({ ...activity, elevationGainM: e.target.value })}
-                className="w-full p-4 pr-14 rounded-2xl border bg-fit-bg2 border-fit-line text-fit-ink font-bold text-sm focus:border-fit-orange outline-none transition-all"
+                className="w-full p-4 pr-14 rounded-2xl border bg-fit-bg2 border-fit-line text-fit-ink font-bold text-base focus:border-fit-orange outline-none transition-all"
               />
               <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-black uppercase tracking-widest text-fit-dim/30">
                 hm
@@ -267,7 +267,7 @@ export default function ActivitySection({ activity, setActivity }) {
           </div>
           <a
             href="#touren"
-            className="col-span-2 flex items-center justify-center gap-2 py-3 rounded-2xl border border-fit-orange/30 bg-fit-orange/5 text-fit-orange text-xs font-black uppercase tracking-widest hover:bg-fit-orange/10 transition-all"
+            className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-fit-orange/30 bg-fit-orange/5 px-3 text-center text-xs font-bold text-fit-orange transition-all hover:bg-fit-orange/10 sm:col-span-2"
           >
             <Bike size={14} /> Alle Radtouren ansehen <ArrowUpRight size={13} />
           </a>
@@ -284,7 +284,7 @@ export default function ActivitySection({ activity, setActivity }) {
           placeholder={`Wie war die ${selected.label}-Session? Strecke, Tempo, Gefühl…`}
           value={activity.notes || ''}
           onChange={e => setActivity({ ...activity, notes: e.target.value })}
-          className="w-full p-4 rounded-2xl border bg-fit-bg2 border-fit-line text-fit-ink font-medium text-sm focus:border-fit-orange outline-none resize-none leading-relaxed transition-all"
+          className="w-full p-4 rounded-2xl border bg-fit-bg2 border-fit-line text-fit-ink font-medium text-base focus:border-fit-orange outline-none resize-none leading-relaxed transition-all"
         />
       </div>
     </div>

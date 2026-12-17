@@ -42,7 +42,7 @@ function SortableExerciseRow({ ex, containerId, children }) {
       <button
         {...attributes}
         {...listeners}
-        className="shrink-0 mt-3 w-4 sm:w-5 h-8 -ml-1 sm:ml-0 flex items-center justify-center text-fit-dim/40 hover:text-fit-dim cursor-grab active:cursor-grabbing touch-none"
+        className="-ml-1 mt-2 flex h-11 w-11 shrink-0 cursor-grab items-center justify-center text-fit-dim/70 hover:text-fit-dim active:cursor-grabbing touch-none sm:ml-0 sm:mt-3 sm:h-8 sm:w-5"
         aria-label="Übung verschieben"
       >
         <GripVertical size={14} />
@@ -140,7 +140,7 @@ export default function ExerciseList({
             value={quickInput}
             onChange={e => setQuickInput(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && addQuick()}
-            placeholder="Notation: Bankdrücken 3x8-12 @60 +2.5 /2m"
+            placeholder="z. B. Bankdrücken 3x8 @60"
             aria-label="Übung als Notation oder Quick-Input eingeben"
             className="min-w-0 flex-1 px-4 py-3 rounded-xl font-mono text-base outline-none transition-all"
             style={{

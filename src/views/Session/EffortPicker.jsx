@@ -22,7 +22,7 @@ export default function EffortPicker({ effort, setEffort }) {
   const pct = ((effort - 1) / 9) * 100;
   return (
     <div
-      className="group flex items-center gap-2.5 px-3 py-1.5 rounded-xl border border-[var(--line)] hover:border-[var(--rpe-color)] transition-all duration-200 ease-out hover:shadow-[0_6px_20px_-10px_var(--rpe-color)] hover:-translate-y-0.5"
+      className="group flex min-h-12 items-center gap-2.5 rounded-xl border border-[var(--line)] px-3 py-2 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--rpe-color)] hover:shadow-[0_6px_20px_-10px_var(--rpe-color)]"
       style={{ background: 'var(--card)', '--rpe-color': color }}
     >
       <div

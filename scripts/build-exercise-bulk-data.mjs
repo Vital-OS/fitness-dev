@@ -3,23 +3,18 @@
 // Bulk-JS aus:
 //   - exercises/unreviewed_wger.yml  (wger API-Dump)
 //   - vendor/free-exercise-db/dist/exercises.json  (yuhonas Pin — kein unreviewed_yuhonas.yml mehr)
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as yaml from 'js-yaml'
 import { isNonExercise } from '../src/lib/db/shared/nonExercises.js'
+import { resolveFitnessKb } from './resolve-fitness-kb.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = join(__dirname, '..')
-const kbCandidates = [
-  process.env.FITNESS_KB_DIR,
-  join(REPO_ROOT, 'fitness/catalog/kb'),
-  join(REPO_ROOT, '..', 'fitness'),
-  join(REPO_ROOT, '..', 'coach-dev', 'fitness/catalog/kb'),
-].filter(Boolean)
-const KB_DIR = kbCandidates.find((c) => existsSync(c))
+const KB_DIR = resolveFitnessKb(REPO_ROOT)
 if (!KB_DIR) {
-  throw new Error(`Fitness-KB nicht gefunden. Gesucht:\n  ${kbCandidates.join('\n  ')}`)
+  throw new Error('Fitness-KB nicht gefunden. FITNESS_KB_DIR, fitness/catalog/kb und apps/kb geprüft.')
 }
 const EXERCISES_DIR = join(KB_DIR, 'exercises')
 const YUHONAS_JSON = join(KB_DIR, 'vendor/free-exercise-db/dist/exercises.json')
@@ -44,6 +39,27 @@ function normalizeBulkExercise(exercise) {
         ? { ...exercise.review_state, status: 'imported' }
         : exercise?.review_state,
   }
+}
+
+function readReviewedExercises(directory) {
+  const reviewed = new Map()
+  function visit(path) {
+    if (!existsSync(path)) return
+    for (const entry of readdirSync(path, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const file = join(path, entry.name)
+      if (entry.isDirectory()) visit(file)
+      else if (entry.isFile() && entry.name.endsWith('.yml') && !entry.name.startsWith('unreviewed_')) {
+        const records = loadYaml(file)?.exercises
+        if (!Array.isArray(records)) continue
+        for (const exercise of records) {
+          const id = exercise?.exercise_id || exercise?.id
+          if (id && exercise.review_state?.status === 'approved' && !reviewed.has(id)) reviewed.set(id, exercise)
+        }
+      }
+    }
+  }
+  visit(directory)
+  return [...reviewed.values()]
 }
 
 function fromYuhonasRaw(item) {
@@ -126,6 +142,8 @@ writeFileSync(
   OUT_FILE,
   `${banner}
 export const EXERCISE_BULK_DATA = ${JSON.stringify(exercises, null, 2)};
+
+export const EXPERT_EXERCISES = ${JSON.stringify(readReviewedExercises(EXERCISES_DIR), null, 2)};
 
 export default EXERCISE_BULK_DATA;
 `,

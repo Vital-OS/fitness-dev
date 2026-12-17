@@ -8,6 +8,8 @@ export function resolveTrainingSixpack(root) {
     const underPlan = resolve(root, '..', name, 'training/6pack')
     if (existsSync(underPlan)) return underPlan
   }
+  const pinnedPlan = resolve(root, 'apps/plan/training/6pack')
+  if (existsSync(pinnedPlan)) return pinnedPlan
   const local = resolve(root, 'training/6pack')
   if (existsSync(local)) return local
   for (const name of ['6pack-app', '6pack-dev']) {

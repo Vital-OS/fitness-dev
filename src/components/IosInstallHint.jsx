@@ -22,7 +22,7 @@ export function IosInstallHint() {
   }
 
   return (
-    <div className="fixed top-0 left-0 right-0 bg-blue-600 text-white p-3 flex items-center justify-between gap-3 z-50 text-sm">
+    <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl bg-blue-600 p-3 text-sm text-white">
       <div className="flex-1">
         <p className="font-medium">App installieren</p>
         <p className="text-blue-100 text-xs mt-0.5">
@@ -31,7 +31,7 @@ export function IosInstallHint() {
       </div>
       <button
         onClick={handleDismiss}
-        className="flex-shrink-0 px-3 py-1 bg-blue-700 hover:bg-blue-800 rounded text-xs font-medium whitespace-nowrap"
+        className="min-h-11 shrink-0 rounded-xl bg-blue-700 px-4 text-sm font-semibold hover:bg-blue-800"
       >
         OK
       </button>

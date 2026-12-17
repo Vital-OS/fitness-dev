@@ -3,7 +3,7 @@ import { User2, Save, Check, LogOut } from 'lucide-react';
 import { useUser } from '../../contexts/UserContext';
 import { updateUserProfile, isLocalMode } from '@db';
 
-const inputCls = "w-full bg-fit-bg2 border border-fit-line rounded-xl px-4 py-3 text-sm font-bold text-fit-ink focus:border-fit-accent outline-none transition-colors";
+const inputCls = "min-h-12 w-full rounded-xl border border-fit-line bg-fit-bg2 px-4 text-base font-semibold text-fit-ink outline-none transition-colors focus:border-fit-accent";
 
 export default function ProfileSection() {
   const {

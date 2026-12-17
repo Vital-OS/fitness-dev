@@ -73,7 +73,7 @@ export default function TabSheet({ open, title, onClose, children }) {
             type="button"
             onClick={onClose}
             aria-label="Schließen"
-            className="absolute right-4 top-3 p-1.5 rounded-lg text-fit-dim hover:text-fit-ink transition-colors"
+            className="absolute right-2 top-1 flex h-11 w-11 items-center justify-center rounded-lg text-fit-dim transition-colors hover:text-fit-ink"
           >
             <X size={16} />
           </button>

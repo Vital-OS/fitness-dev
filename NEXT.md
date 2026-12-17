@@ -1,4 +1,10 @@
+- [x] vos-training Klienten-App: LIVE seit 2026-12-09 (PR #202 gemerged, deploy-miniapps grün; Owner-Abnahme „als v1 maximal"; /v1/ gesichert).
+- [ ] Klienten-App: echte Abnahme mit Klienten-Konto am Live-Target (Google-Login + iOS-Safari-Install); Daniels Testplan `vt-e2e-test` liegt bereit (nach Test löschbar).
+- [ ] v2 im Fork-Ordner (~/.vibe/forks/vos-training/): sup-*-Design-Vokabular (Supabase-inspiriert, Werte aus der Themen-CSS der Linie; plan-dev-Komponenten draußen).
+- [ ] Aufräumen: Preview-Kanal clientplan-review läuft am 16.12. automatisch ab; lokaler Vite-Review-Server gestoppt.
+- [ ] Klienten-App V2 (Ideen in `client-plan/docs/DESIGN.md`): Zugang per Kurzcode via coach-api (Custom Token), Mikrozyklus-/Deload-Anzeige, mehrere aktive Pläne.
 - [x] Issue #104: Biome-Formatierung scripts/portal.mjs behoben (Check grün, dev→master Auto-Promote freigegeben)
+
 - [x] Issue #104: geschlossen (dev=master, Check & Live Deploy grün)
 - [x] #104 Wiederholungsursache: `vos-portal` kopiert `~/vitalos/scripts/vos-portal.mjs` unformatiert nach `scripts/portal.mjs` → `biome.json` nimmt die verteilte Kopie aus; Kopie = Meta-SOT `9f64107` (AL 2026-11-13).
 - ~~Vite-8 test-sixpack-selection~~: esbuild.transform statt transformWithEsbuild.

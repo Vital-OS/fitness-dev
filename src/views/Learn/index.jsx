@@ -142,7 +142,7 @@ export default function Learn({ subTab = null, onInspectExercise, muscleLanguage
 
       {/* Mobile Exercise Detail Overlay */}
       {selected && viewMode === 'library' && (
-        <div className="lg:hidden fixed inset-0 z-[100] bg-fit-bg p-6 overflow-y-auto animate-in slide-in-from-bottom duration-300">
+        <div className="lg:hidden fixed inset-0 z-[100] overflow-y-auto bg-fit-bg px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] animate-in slide-in-from-bottom duration-300">
           <AnatDetail
             ex={selected}
             anatomy={anatomy}

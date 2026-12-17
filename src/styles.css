@@ -158,6 +158,33 @@ html {
     calc(0.75rem + var(--safe-bottom)) max(0.5rem, var(--safe-left));
 }
 
+/* Satz-Spalten bleiben 24px, damit das Gewicht lesbar bleibt. Eine zentrierte
+   44px-Fläche kreuzt die 4px-Lücke und liegt auf Reps bzw. RIR. Deshalb nur
+   in der Höhe wachsen, innerhalb der eigenen Spalte. */
+.touch-hit { position: relative; }
+.touch-hit::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
+
+.set-remove {
+  color: var(--dim);
+  background: transparent;
+  opacity: 0.7;
+}
+@media (hover: hover) and (pointer: fine) {
+  .set-remove:hover {
+    color: var(--red);
+    background: rgba(255, 80, 80, 0.08);
+    opacity: 1;
+  }
+}
+
 @media (max-width: 1023px) {
   .app-shell {
     padding: var(--safe-top) var(--safe-right) 0 var(--safe-left);
@@ -165,6 +192,29 @@ html {
 
   .app-main-with-nav {
     padding-bottom: calc(var(--mobile-nav-height) + 1rem);
+  }
+
+  /* "Mehr" is a second row. The one-row reserve would hide the last cards. */
+  .app-main-with-nav:has(+ .mobile-nav.mobile-nav-more) {
+    padding-bottom: calc(9.5rem + var(--safe-bottom));
+  }
+
+  button, a, summary, label, [role="button"], [role="tab"] {
+    touch-action: manipulation;
+  }
+
+  /* iOS zooms the page when a focused field is under 16px. Leave text-base
+     and larger fields alone so the search overlay stays at its own size. */
+  input[class*="text-sm"]:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  input[class*="text-xs"]:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  input[class*="text-[1"]:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select[class*="text-sm"],
+  select[class*="text-xs"],
+  select[class*="text-[1"],
+  textarea[class*="text-sm"],
+  textarea[class*="text-xs"],
+  textarea[class*="text-[1"] {
+    font-size: 16px !important;
   }
 
   .app-home-sheet {
@@ -303,6 +353,26 @@ html {
   border-radius: 9999px;
   background: var(--accent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+@media (pointer: coarse) {
+  .fit-slider { height: 0.5rem; }
+  .fit-slider::-webkit-slider-runnable-track,
+  .fit-slider::-moz-range-track { height: 0.5rem; }
+  .fit-slider::-webkit-slider-thumb {
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-top: -0.625rem;
+  }
+  .fit-slider::-moz-range-thumb {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .rpe-range::-webkit-slider-thumb,
+  .rpe-range::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+  }
 }
 
 /* ═════════════════════════════════════════════════════════════════════════════ */

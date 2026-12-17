@@ -57,7 +57,7 @@ function readLens() {
 function Kpi({ label, value, sub }) {
   return (
     <div className="rounded-2xl px-3 py-2.5 min-w-0" style={{ background: 'var(--card)', border: '1px solid var(--line)' }}>
-      <div className="text-[8px] font-black uppercase tracking-[0.2em]" style={dim(0.5)}>{label}</div>
+      <div className="text-[11px] font-bold uppercase tracking-wide" style={dim(0.6)}>{label}</div>
       <div className="text-lg font-black leading-tight truncate" style={{ color: 'var(--ink)' }}>{value}</div>
       {sub && <div className="text-[9px] font-bold truncate" style={dim(0.5)}>{sub}</div>}
     </div>
@@ -160,7 +160,7 @@ export default function Logbuch({ onOpenSession, onInspectExercise, onSubNav, in
       <header className="mb-3 relative">
         <button
           onClick={rebuild} disabled={rebuilding || loading}
-          className="absolute right-0 top-0 p-1.5 rounded-xl disabled:opacity-40" style={{ color: 'var(--dim)' }}
+          className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center rounded-xl disabled:opacity-40" style={{ color: 'var(--dim)' }}
           title="Logbuch neu aufbauen (wenn Sessions außerhalb der App geändert oder gelöscht wurden)" aria-label="Logbuch neu aufbauen"
         >
           <RefreshCw size={13} className={rebuilding ? 'animate-spin' : ''} />
@@ -195,55 +195,55 @@ export default function Logbuch({ onOpenSession, onInspectExercise, onSubNav, in
             <Kpi label="Rekorde · 30 Tage" value={book.kpis.records30} sub={`${book.kpis.recordsTotal} insgesamt`} />
           </div>
 
-          <div className="flex mb-3 rounded-2xl p-1 gap-1" style={{ background: 'var(--bg2)', border: '1px solid var(--line)' }} role="tablist">
+          <div className="no-scrollbar mb-3 flex gap-1 overflow-x-auto rounded-2xl p-1" style={{ background: 'var(--bg2)', border: '1px solid var(--line)' }} role="tablist">
             {LENSES.map(({ id, label, Icon }) => (
               <button
                 key={id} role="tab" aria-selected={lens === id} onClick={() => setLens(id)}
-                className="flex-1 min-h-10 rounded-xl flex items-center justify-center gap-1.5 text-[10px] font-black uppercase tracking-widest transition-all"
+                className="flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-bold transition-all"
                 style={lens === id ? { background: 'var(--accent)', color: '#000' } : dim(0.7)}
               >
-                <Icon size={12} /> <span className="hidden min-[420px]:inline">{label}</span>
+                <Icon size={15} /> <span>{label}</span>
               </button>
             ))}
           </div>
 
           {showFilters && (
             <div className="mb-3 space-y-2">
-              <label className="flex items-center gap-2 px-3 py-2 rounded-xl" style={{ background: 'var(--bg2)', border: '1px solid var(--line)' }}>
-                <Search size={13} style={dim(0.5)} />
+              <label className="flex min-h-12 items-center gap-2 rounded-xl px-3" style={{ background: 'var(--bg2)', border: '1px solid var(--line)' }}>
+                <Search size={16} style={dim(0.5)} />
                 <input
                   value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Übung suchen…" aria-label="Übung suchen"
-                  className="flex-1 bg-transparent outline-none text-[12px] font-bold" style={{ color: 'var(--ink)' }}
+                  className="min-w-0 flex-1 bg-transparent text-base font-semibold outline-none" style={{ color: 'var(--ink)' }}
                 />
               </label>
               <div className="flex gap-1.5 overflow-x-auto pb-1 -mx-3 px-3">
                 {STATUS_FILTERS.filter(([id]) => lens === 'kodex' || id === 'alle' || id === 'schlaeft').map(([id, label]) => (
-                  <button key={id} onClick={() => setStatus(id)} className="px-2.5 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest whitespace-nowrap" style={chip(status === id)}>{label}</button>
+                  <button key={id} onClick={() => setStatus(id)} className="min-h-11 whitespace-nowrap rounded-full px-3.5 text-xs font-bold" style={chip(status === id)}>{label}</button>
                 ))}
                 {blocks.length > 1 && <span className="w-px shrink-0 mx-1" style={{ background: 'var(--line)' }} />}
                 {blocks.length > 1 && ['alle', ...blocks].map((b) => (
-                  <button key={b} onClick={() => setBlock(b)} className="px-2.5 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest whitespace-nowrap" style={chip(block === b)}>{b === 'alle' ? 'Alle Blöcke' : b}</button>
+                  <button key={b} onClick={() => setBlock(b)} className="min-h-11 whitespace-nowrap rounded-full px-3.5 text-xs font-bold" style={chip(block === b)}>{b === 'alle' ? 'Alle Blöcke' : b}</button>
                 ))}
               </div>
               {lens === 'kodex' ? (
-                <div className="flex items-center gap-2">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                   <select
                     value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sortierung"
-                    className="flex-1 min-w-0 px-2.5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest outline-none"
+                    className="min-h-12 w-full min-w-0 flex-1 rounded-xl px-3 text-base font-semibold outline-none"
                     style={{ background: 'var(--bg2)', border: '1px solid var(--line)', color: 'var(--ink)' }}
                   >
                     {SORTS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
                   </select>
                   <div className="flex gap-1" role="group" aria-label="Zeitachse der Profile">
                     {RANGES.map(([id, label]) => (
-                      <button key={id} onClick={() => setRange(id)} className="px-2 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest whitespace-nowrap" style={chip(range === id)}>{label}</button>
+                      <button key={id} onClick={() => setRange(id)} className="min-h-11 flex-1 whitespace-nowrap rounded-xl px-2 text-xs font-bold sm:flex-none sm:px-3" style={chip(range === id)}>{label}</button>
                     ))}
                   </div>
                 </div>
               ) : (
                 <div className="flex gap-1" role="group" aria-label="Anzahl Wochen">
                   {[13, 26, 52].map((n) => (
-                    <button key={n} onClick={() => setWeekCount(n)} className="px-3 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-widest" style={chip(weekCount === n)}>{n} Wochen</button>
+                    <button key={n} onClick={() => setWeekCount(n)} className="min-h-11 flex-1 rounded-xl px-3 text-xs font-bold" style={chip(weekCount === n)}>{n} Wochen</button>
                   ))}
                 </div>
               )}

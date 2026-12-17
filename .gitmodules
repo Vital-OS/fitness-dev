@@ -1,5 +1,8 @@
-[submodule "fitness/catalog/kb"]
-	path = fitness/catalog/kb
-	url = git@github.com:nimmsel23/fitness.git
+[submodule "apps/plan"]
+	path = apps/plan
+	url = https://github.com/Vital-OS/plan-dev.git
+	branch = master
+[submodule "apps/kb"]
+	path = apps/kb
+	url = https://github.com/Vital-OS/fitness.git
 	branch = main
-	ignore = dirty

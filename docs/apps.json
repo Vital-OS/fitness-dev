@@ -31,18 +31,17 @@
     {
       "id": "training",
       "kind": "solo",
-      "name": "VitalOS Training",
+      "name": "Mein Training",
       "short": "Training",
-      "description": "Krafttraining loggen — Session-Tab als eigene App",
-      "accent": "#e8a020",
+      "description": "Dein Trainingsplan von deinem Coach — Klienten-App, simpel auf dem Handy",
+      "accent": "#35c2ac",
       "site": "vos-training",
       "url": "https://vos-training.web.app",
-      "tab": "session",
       "planned": false,
       "bundledAuthDomain": null,
       "authMode": "project-domain",
       "loginGate": "hard",
-      "note": "Wie Fitness-Minis: authDomain noch Projekt-Domain — OAuth URI bekannt, iOS-Risiko wie vor Fuel-Fix"
+      "note": "Klienten-App (client-plan/, statisch): zeigt nur den zugewiesenen Trainingsplan — Onboarding, Übungen abhaken, Plan-Übersicht. Session-Logging bleibt fitness-aos/Logbuch; Auth weiter Google via Projekt-Domain"
     },
     {
       "id": "logbuch",

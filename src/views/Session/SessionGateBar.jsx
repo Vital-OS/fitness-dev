@@ -72,7 +72,7 @@ export default function SessionGateBar({ sessionGate, exercises, isToday, onOpen
         <button
           onClick={handleStart}
           disabled={starting}
-          className="flex-1 flex items-center justify-center gap-2 h-9 rounded-full text-[11px] font-bold transition-all active:scale-[0.98]"
+          className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full px-3 py-2 text-center text-xs font-semibold leading-snug transition-all active:scale-[0.98]"
           style={{ background: 'var(--bg2)', color: 'var(--dim)', border: '1px dashed var(--line)' }}
         >
           <Play size={12} strokeWidth={2.5} style={{ color: 'var(--accent)' }} />
@@ -81,7 +81,7 @@ export default function SessionGateBar({ sessionGate, exercises, isToday, onOpen
         <button
           onClick={onOpenGate}
           aria-label="Schnelleinstieg öffnen"
-          className="shrink-0 h-9 w-9 rounded-full flex items-center justify-center transition-all active:scale-95"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-all active:scale-95"
           style={{ background: 'var(--bg2)', color: 'var(--dim)', border: '1px solid var(--line)' }}
         >
           <LayoutGrid size={14} />
@@ -122,7 +122,7 @@ export default function SessionGateBar({ sessionGate, exercises, isToday, onOpen
       {active && (
         <button
           onClick={() => onStop?.()}
-          className="shrink-0 h-8 px-3 rounded-full flex items-center gap-1.5 text-[11px] font-bold transition-all active:scale-95"
+          className="flex h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-xs font-bold transition-all active:scale-95"
           style={GATE_STOP_STYLE}
           aria-label="Workout beenden"
         >

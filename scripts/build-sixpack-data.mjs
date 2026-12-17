@@ -11,9 +11,11 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import * as yaml from 'js-yaml'
 import { resolveTrainingSixpack } from './resolve-training-sixpack.mjs'
+import { resolveFitnessKb } from './resolve-fitness-kb.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = join(__dirname, '..')
+const KB_ROOT = resolveFitnessKb(REPO_ROOT) ?? join(REPO_ROOT, 'fitness/catalog/kb')
 // 6Pack-Quelle: plan-*/training/6pack (SOT), Legacy-Sibling nur Fallback.
 const SIXPACK_SRC = resolveTrainingSixpack(REPO_ROOT)
 if (!SIXPACK_SRC) {
@@ -21,10 +23,18 @@ if (!SIXPACK_SRC) {
   process.exit(1)
 }
 const { loadMuscles, exerciseContent } = await import(pathToFileURL(join(SIXPACK_SRC, 'catalogContent.mjs')).href)
-const SHARED_SIXPACK_DIR = join(SIXPACK_SRC, 'catalog/6pack')
+// 6pack-dev legt die YAML-Quelle unter kb/6pack. Ältere Plan-Bäume hatten catalog/6pack.
+function existingDir(candidates) {
+  return candidates.find((dir) => existsSync(dir)) || null
+}
+const SHARED_SIXPACK_DIR = existingDir([join(SIXPACK_SRC, 'kb/6pack'), join(SIXPACK_SRC, 'catalog/6pack')])
+if (!SHARED_SIXPACK_DIR) {
+  console.error(`build-sixpack-data: kb/6pack oder catalog/6pack fehlt unter ${SIXPACK_SRC}`)
+  process.exit(1)
+}
 const { validateWorkoutProgram } = await import(pathToFileURL(join(SIXPACK_SRC, 'scripts/workout-validation.mjs')).href)
-const SIXPACK_DIR = join(REPO_ROOT, 'fitness/catalog/kb/exercises/6pack')
-const CALISTHENICS_DIR = join(REPO_ROOT, 'fitness/catalog/kb/exercises/calisthenics')
+const SIXPACK_DIR = join(KB_ROOT, 'exercises/6pack')
+const CALISTHENICS_DIR = join(KB_ROOT, 'exercises/calisthenics')
 const OUT_FILE = join(REPO_ROOT, 'src/views/SixPack/sixpackData.generated.js')
 // Eigene Clips (public/videos/<exercise_id>.mp4) ersetzen die Katalog-Demo, siehe 6pack-dev docs/VIDEO_URLS.md.
 const CLIPS_DIR = join(REPO_ROOT, 'public/videos')
@@ -69,7 +79,8 @@ function isProgramFile(filename) {
 function buildExercises() {
   const muscles = {
     ...loadMuscles(join(SIXPACK_SRC, 'catalog/muscles')),
-    ...loadMuscles(join(REPO_ROOT, 'fitness/catalog/kb/muscles')),
+    ...loadMuscles(join(SIXPACK_SRC, 'kb/muscles')),
+    ...loadMuscles(join(KB_ROOT, 'muscles')),
   }
   const files = [SHARED_SIXPACK_DIR, SIXPACK_DIR].flatMap((dir) =>
     readdirSync(dir)

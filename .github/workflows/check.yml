@@ -6,7 +6,9 @@
 # Pfadfilter, ohne Secrets für Firebase und ohne Preview – so wird jeder PR
 # (auch Dependabot, Doku ausgenommen) geprüft, bevor er nach master (Standalone/Shell-Pin) wandert.
 # Der Push auf master ist nötig, damit auto-shell-pins in vitalos einen grünen
-# master-Commit findet.
+# master-Commit findet. Job shell-pins stößt danach repository_dispatch
+# event_type=shell-pins an (vitalos/.github/workflows/auto-shell-pins.yml),
+# damit der Pin nicht bis zum nächsten Cron-Slot (17,47 5-19 UTC) wartet.
 
 name: Check (Fitness)
 
@@ -53,14 +55,14 @@ jobs:
           git submodule sync
           git submodule update --init
 
-      - name: apps/fitness auf den geprüften Commit setzen
+      - name: src/apps/fitness auf den geprüften Commit setzen
         run: |
-          cd apps/fitness
+          cd src/apps/fitness
           SHA="${{ github.event.pull_request.head.sha || github.sha }}"
           git fetch origin "$SHA"
           git checkout "$SHA"
-          # Dieses Repo hat keine .gitmodules. Trotzdem nicht rekursiv, damit
-          # ein späteres verschachteltes Privat-Repo den Check nicht kippt.
+          # Nur direkte Fitness-Submodule laden. Die Plan-Gitlinks werden unten
+          # gezielt initialisiert; private, nicht benötigte Tiefen bleiben aus.
           git submodule sync
           git submodule update --init
 
@@ -68,14 +70,18 @@ jobs:
       # Nachbarn fest auf master: der Live-Deploy (deploy-master.yml) baut mit
       # Nachbarn @ master. Mit Nachbarn @ dev war der Check grün, obwohl
       # skills-dev master CoreSkills.jsx noch nicht hatte → Live-Deploy rot (#108).
+      # training/6pack und vendor/free-exercise-db sind Gitlinks. init-plan-gitlinks.sh
+      # checkt sie aus und leert extraheader (Token des vitalos-Checkouts liefert
+      # auf den öffentlichen Zielen 404).
       - name: Geschwister skills/6pack/plan auf master
         run: |
           set -euo pipefail
-          for app in apps/plan; do
+          for app in src/apps/plan; do
             git -C "$app" fetch -q origin master
             git -C "$app" checkout -q --detach FETCH_HEAD
             echo "$app @ master $(git -C "$app" rev-parse --short HEAD)"
           done
+          bash src/apps/fitness/.github/scripts/init-plan-gitlinks.sh src/apps/plan
 
       # KB-SOT ist Vital-OS/fitness (in coach-dev nur als Submodul fitness/catalog/kb).
       - name: Checkout fitness KB (SOT)
@@ -89,9 +95,9 @@ jobs:
       - name: KB einhängen
         run: |
           set -euo pipefail
-          mkdir -p apps/fitness/fitness/catalog
-          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" apps/fitness/fitness/catalog/kb
-          test -d apps/fitness/fitness/catalog/kb/exercises/6pack
+          mkdir -p src/apps/fitness/fitness/catalog
+          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" src/apps/fitness/fitness/catalog/kb
+          test -d src/apps/fitness/fitness/catalog/kb/exercises/6pack
           echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
 
       - uses: pnpm/action-setup@v6
@@ -104,38 +110,38 @@ jobs:
           cache: pnpm
 
       # nicht --frozen-lockfile: Lockfile kommt vom Meta-Repo, die package.json
-      # von apps/fitness weicht gewollt ab (siehe Kommentar in preview-dev.yml)
+      # von src/apps/fitness weicht gewollt ab (siehe Kommentar in preview-dev.yml)
       - name: Install (Workspaces)
         run: pnpm install --no-frozen-lockfile
 
       - name: Install Plan-owned training dependencies
-        working-directory: apps/plan/training/6pack
+        working-directory: src/apps/plan/training/6pack
         run: pnpm install --ignore-scripts --no-frozen-lockfile
 
-      - name: Shared 6Pack and Skills regressions (via apps/plan)
-        working-directory: apps/fitness
+      - name: Shared 6Pack and Skills regressions (via src/apps/plan)
+        working-directory: src/apps/fitness
         run: pnpm run test:core-apps
 
       - name: Lint
-        run: pnpm --filter ./apps/fitness run lint
+        run: pnpm --filter ./src/apps/fitness run lint
 
       # Unit-Tests in src/ (node --test). Läuft nach dem KB-Einhängen, weil
       # exampleEntries/nonExercises-Tests KB-YML-Daten lesen.
       - name: Unit tests
-        run: pnpm --filter ./apps/fitness test
+        run: pnpm --filter ./src/apps/fitness test
 
       - name: Shared Core Skills source resolution
-        run: node --test apps/fitness/scripts/miniapp-source.test.mjs
+        run: node --test src/apps/fitness/scripts/miniapp-source.test.mjs
 
       - name: Tooling (Biome format scripts/)
-        run: pnpm --filter ./apps/fitness run tooling:biome
+        run: pnpm --filter ./src/apps/fitness run tooling:biome
 
       - name: Tooling (knip report)
         continue-on-error: true
-        run: pnpm --filter ./apps/fitness run tooling:knip
+        run: pnpm --filter ./src/apps/fitness run tooling:knip
 
       - name: Firebase config bereitstellen (gitignored, Platzhalter genügt zum Bauen)
-        run: cp firebase.config.js apps/fitness/firebase.config.js
+        run: cp firebase.config.js src/apps/fitness/firebase.config.js
 
       # KB-Daten (generierte Dateien + Stempel). Der Stempel prüft den Inhalt der Eingaben,
       # ein veralteter Cache führt also nur zu einem Neubau, nie zu falschen Daten.
@@ -143,16 +149,53 @@ jobs:
         uses: actions/cache@v6
         with:
           path: |
-            apps/fitness/.cache/kb-data
-            apps/fitness/src/lib/db/firestore/*.generated.js
-            apps/fitness/src/lib/db/shared/nonExercises.generated.js
-            apps/fitness/src/lib/coachNotesData.generated.js
-            apps/fitness/src/views/SixPack/sixpackData.generated.js
+            src/apps/fitness/.cache/kb-data
+            src/apps/fitness/src/lib/db/firestore/*.generated.js
+            src/apps/fitness/src/lib/db/shared/nonExercises.generated.js
+            src/apps/fitness/src/lib/coachNotesData.generated.js
+            src/apps/fitness/src/views/SixPack/sixpackData.generated.js
           key: kb-data-${{ runner.os }}-${{ hashFiles('fitness-kb/**') }}
           restore-keys: kb-data-${{ runner.os }}-
 
       - name: Build Fitness
-        run: pnpm --filter ./apps/fitness run build:firebase
+        run: pnpm --filter ./src/apps/fitness run build:firebase
         env:
-          # apps/plan-Pin im Meta kann hinter fitness-dev liegen (alte bulk-Skripte).
+          # src/apps/plan-Pin im Meta kann hinter fitness-dev liegen (alte bulk-Skripte).
           KB_DATA_SKIP_PLAN: "1"
+
+  # needs ohne always()/failure(): GitHub hängt success() an. Der Job läuft
+  # nur nach grünem check und nur bei push auf master. PRs überspringen ihn
+  # (skipped zählt beim Org-Bot nicht als rot).
+  shell-pins:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: App-Zugang prüfen
+        id: gate
+        env:
+          APP_ID: ${{ vars.ORG_BOT_APP_ID }}
+          APP_KEY: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${APP_ID}" ] || [ -z "${APP_KEY}" ]; then
+            echo "::warning::ORG_BOT_APP_ID oder ORG_BOT_PRIVATE_KEY fehlt, shell-pins-Dispatch übersprungen."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/create-github-app-token@v3
+        id: app
+        if: steps.gate.outputs.ready == 'true'
+        with:
+          app-id: ${{ vars.ORG_BOT_APP_ID }}
+          private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+          repositories: vitalos
+
+      - name: shell-pins an vitalos senden
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: gh api repos/Vital-OS/vitalos/dispatches -f event_type=shell-pins

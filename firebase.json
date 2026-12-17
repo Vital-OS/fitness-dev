@@ -81,11 +81,25 @@
       ],
       "rewrites": [
         {
+          "source": "/v1/**",
+          "destination": "/v1/index.html"
+        },
+        {
           "source": "**",
           "destination": "/index.html"
         }
       ],
       "headers": [
+        {
+          "_note": "Klienten-App (client-plan/): statisch und self-contained. connect-src pinnt Auth+Firestore (googleapis/firebaseio sind die einzigen Laufzeit-Endpoints der Firebase-SDK); style-src ohne unsafe-inline, weil Progress-Breite per CSSOM gesetzt wird.",
+          "source": "**",
+          "headers": [
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com wss://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://accounts.google.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'"
+            }
+          ]
+        },
         {
           "source": "**/*.@(js|css|woff2)",
           "headers": [

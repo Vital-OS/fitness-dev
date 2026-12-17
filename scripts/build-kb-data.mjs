@@ -24,6 +24,7 @@ import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
 import { resolveTrainingSixpack } from './resolve-training-sixpack.mjs'
+import { resolveFitnessKb } from './resolve-fitness-kb.mjs'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const STAMP_FILE = join(REPO, '.cache/kb-data/stamps.json')
@@ -33,7 +34,7 @@ const FORCE = process.argv.includes('--force') || process.env.KB_DATA_FORCE === 
 // Weich: fehlt der Nachbar (schlanke CI), wird der abhängige Schritt übersprungen.
 const sibling = (names) => names.map((n) => join(REPO, '..', n)).find(existsSync) || null
 const SIXPACK = resolveTrainingSixpack(REPO)
-const PLAN = sibling(['plan', 'plan-app', 'plan-dev'])
+const PLAN = sibling(['plan', 'plan-app', 'plan-dev']) || (existsSync(join(REPO, 'apps/plan')) ? join(REPO, 'apps/plan') : null)
 
 const SKIP_DIRS = new Set([
   '.git',
@@ -80,7 +81,7 @@ function hashInputs(paths) {
 }
 
 const r = (...p) => join(REPO, ...p)
-const KB = r('fitness/catalog/kb')
+const KB = resolveFitnessKb(REPO) ?? r('fitness/catalog/kb')
 
 // KB-SOT ist nimmsel23/fitness (seit 710fd66 nicht mehr in diesem Repo). Die CI hängt es
 // per Symlink ein; lokal machen wir dasselbe automatisch, sobald ein Klon gefunden wird

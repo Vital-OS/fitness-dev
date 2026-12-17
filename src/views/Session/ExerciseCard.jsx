@@ -254,7 +254,7 @@ export default function ExerciseCard({
         className="px-2 sm:px-3 pb-2 sm:pb-3"
         style={{ borderTop: setsArr.length > 0 ? '1px solid var(--line)' : 'none', marginTop: setsArr.length > 0 ? 0 : undefined, paddingTop: setsArr.length > 0 ? '10px' : 0 }}
       >
-        <div className="grid grid-cols-[minmax(0,120px)_1fr] gap-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,9rem)_1fr]">
           {/* #186 Coaching-Logging: grober Lastbereich („80–120") ohne Set-Zwang —
               Anzeige-Only, fließt in keinen Score. */}
           <div className="relative">
@@ -266,7 +266,7 @@ export default function ExerciseCard({
               aria-label={`Lastbereich für ${ex.name || 'Übung'}`}
               value={ex.loadRange || ''}
               onChange={e => updateEx(i, 'loadRange', e.target.value)}
-              className="w-full pl-8 pr-2 py-2 text-[11px] font-medium rounded-lg outline-none transition-all"
+              className="min-h-11 w-full rounded-lg py-2.5 pl-8 pr-2 text-base font-medium outline-none transition-all"
               style={{ background: 'transparent', border: '1px solid transparent', color: 'var(--dim)' }}
               onFocus={e => { e.currentTarget.style.background = 'var(--bg2)'; e.currentTarget.style.borderColor = 'var(--line)'; }}
               onBlur={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = 'transparent'; }}
@@ -279,7 +279,7 @@ export default function ExerciseCard({
               placeholder="Notiz…"
               value={ex.note || ''}
               onChange={e => updateEx(i, 'note', e.target.value)}
-              className="w-full pl-8 pr-3 py-2 text-[11px] font-medium rounded-lg outline-none transition-all"
+              className="min-h-11 w-full rounded-lg py-2.5 pl-8 pr-3 text-base font-medium outline-none transition-all"
               style={{
                 background: 'transparent',
                 border: '1px solid transparent',

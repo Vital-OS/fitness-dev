@@ -583,8 +583,6 @@ export default function App() {
 
   return (
     <>
-      <InstallPromptHandler />
-      <IosInstallHint />
       <PwaUpdateBanner />
       {IS_SOLO && <SoloHelper />}
       <AuthGateModal
@@ -654,7 +652,7 @@ export default function App() {
               {/* Foreground Sheet (or normal Tab content) */}
               <div 
                 className={`
-                  ${navMode === 'home' ? 'app-home-sheet fixed inset-0 z-30 overflow-x-hidden transform transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]' : 'p-4 sm:p-10 lg:p-16 max-w-[1600px] mx-auto'}
+                  ${navMode === 'home' ? 'app-home-sheet fixed inset-0 z-30 overflow-x-hidden transform transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]' : 'mx-auto max-w-[1600px] px-3 py-3 sm:p-10 lg:p-16'}
                   ${navMode === 'home' && tab === 'gate' ? 'translate-y-full pointer-events-none' : 'translate-y-0'}
                 `}
               >
@@ -671,6 +669,8 @@ export default function App() {
                     </button>
                   )}
                   <div key={sheetMode ? 'session' : tab} className={`${navMode === 'home' && tab !== 'gate' ? 'p-4 pb-20 sm:p-10' : ''} animate-in fade-in ${slideDirection === 'left' ? 'slide-in-from-right-8' : slideDirection === 'right' ? 'slide-in-from-left-8' : 'slide-in-from-bottom-4'} duration-500`}>
+                      <InstallPromptHandler />
+                      <IosInstallHint />
                       {/* Render content — static imports only (no React.lazy) */}
                       {(tab === 'session' || sheetMode) && <Session key={sessionDate || 'today'} initialDate={sessionDate} initialDraft={sessionDraft} onInspectExercise={inspectExercise} onOpenSession={openSession} recentDays={recentDays} coverageThreshold={coverageThreshold} subTab={sheetMode ? null : subTab} onDateChange={setSessionDate} onSubNav={navigateSub} planView={planView} planId={planId} onPlanRouteChange={(view, id) => { setPlanView(view); setPlanId(id); }} gateAutoOpenFlag={sheetMode ? false : gateAutoOpenFlag} onGateAutoOpenConsumed={() => setGateAutoOpenFlag(false)} />}
                       {!sheetMode && (<>

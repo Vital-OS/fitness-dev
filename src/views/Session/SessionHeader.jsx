@@ -79,7 +79,7 @@ export default function CalmHeader({
           )}
           <button
             onClick={() => dateInputRef.current?.showPicker?.() ?? dateInputRef.current?.click()}
-            className="relative w-11 h-11 rounded-full flex items-center justify-center transition-colors"
+            className="relative flex h-11 w-11 items-center justify-center rounded-full transition-colors"
             style={{ color: 'var(--dim)' }}
             title="Datum wählen"
             aria-label="Datum wählen"
@@ -111,7 +111,7 @@ export default function CalmHeader({
             {saving
               ? <div className="w-3 h-3 border-2 border-black/20 border-t-black rounded-full animate-spin" />
               : <Save size={12} strokeWidth={2.5} />}
-            <span className="hidden xs:inline">Speichern</span>
+            <span className="hidden sm:inline">Speichern</span>
           </button>
         </div>
       </div>
@@ -128,7 +128,7 @@ export default function CalmHeader({
         {IS_SOLO && (
           <button
             onClick={() => setZoomedOut(v => !v)}
-            className="w-6 h-6 flex items-center justify-center shrink-0"
+            className="flex h-11 w-11 shrink-0 items-center justify-center"
             style={{ color: zoomedOut ? 'var(--accent)' : 'var(--dim)' }}
             title={zoomedOut ? 'Weniger Tage' : 'Mehr Tage'}
             aria-label={zoomedOut ? 'Weniger Tage anzeigen' : 'Mehr Tage anzeigen'}
@@ -138,7 +138,7 @@ export default function CalmHeader({
           </button>
         )}
         {!compact && (
-          <button onClick={goBack} aria-label="Vorherige Tage" className="w-8 h-11 flex items-center justify-center shrink-0" style={{ color: 'var(--dim)' }}>
+          <button onClick={goBack} aria-label="Vorherige Tage" className="flex h-11 w-11 shrink-0 items-center justify-center" style={{ color: 'var(--dim)' }}>
             <ChevronLeft size={14} />
           </button>
         )}
@@ -155,7 +155,7 @@ export default function CalmHeader({
                 key={d}
                 data-date={d}
                 onClick={() => setDate(d)}
-                className={`flex flex-col items-center gap-1 py-1 ${compact ? 'flex-1' : 'shrink-0 w-8'}`}
+                className={`flex min-h-11 flex-col items-center justify-center gap-1 ${compact ? 'min-w-0 flex-1' : 'w-11 shrink-0'}`}
               >
                 <span className="text-[10px] font-medium" style={{ color: isSelected ? 'var(--accent)' : 'var(--dim)' }}>
                   {DAY_LABELS[dateObj.getDay()]}
@@ -175,7 +175,7 @@ export default function CalmHeader({
           })}
         </div>
         {!compact && (
-          <button onClick={goFwd} aria-label="Nächste Tage" className="w-8 h-11 flex items-center justify-center shrink-0" style={{ color: 'var(--dim)' }}>
+          <button onClick={goFwd} aria-label="Nächste Tage" className="flex h-11 w-11 shrink-0 items-center justify-center" style={{ color: 'var(--dim)' }}>
             <ChevronRight size={14} />
           </button>
         )}

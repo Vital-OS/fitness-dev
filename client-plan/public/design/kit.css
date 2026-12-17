@@ -1,0 +1,312 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Mein Training — Kit-Primitives. Aufgebaut NUR aus tokens.css-Werten.
+   Screens komponieren diese Klassen; ein Screen erfindet nie eigene Stile.
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* Resets mit null Spezifität — stylt nichts um, was ein Kit-Class nicht meint */
+:where(a) { color: inherit; }
+:where(button, input, textarea) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+:where(button) { cursor: pointer; }
+:where(:focus) { outline: none; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  overflow-wrap: anywhere; /* getippter Text bricht komplett um — kein Clipping */
+}
+
+/* Screen-Gerüst: schmal zentriert, Sicherheitszonen, Fokus-Ring am Screen-Root */
+.screen {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: var(--sp-5) var(--sp-4) calc(var(--sp-7) + var(--safe-b));
+  min-height: 100dvh;
+  box-sizing: border-box;
+}
+.screen:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ── Kopfzeile ── */
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); }
+.head .kicker { font-size: var(--fs-300); color: var(--ink-2); letter-spacing: 0.02em; }
+.head .title { font-size: var(--fs-700); line-height: var(--lh-tight); font-weight: 700; margin: var(--sp-2) 0 0; }
+.iconbtn {
+  min-width: var(--ctl);
+  min-height: var(--ctl);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-s);
+  color: var(--ink-2);
+}
+.iconbtn:focus-visible, .iconbtn:hover { color: var(--ink); }
+
+/* ── Buttons ──
+   primary = die eine wichtige Aktion der Gruppe (max. eine pro Screen)
+   secondary = tut etwas Nebenläufiges. Quiet nur für Icon-Buttons (Allow-List). */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: var(--ctl);
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-s);
+  font-size: var(--fs-500);
+  font-weight: 600;
+  text-align: center;
+}
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: color-mix(in oklab, var(--accent) 88%, white); }
+.btn-secondary { border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+.btn-secondary:hover { background: var(--surface-2); }
+.btn-full { width: 100%; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+
+/* ── Karten ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  padding: var(--sp-4);
+}
+
+/* ── Übungskarte (Zeile) — Tippen = erledigt ── */
+.exrow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  padding: var(--sp-4);
+  min-height: var(--ctl);
+}
+.exrow:hover { background: var(--surface-2); }
+.exrow .ex-name { display: block; font-size: var(--fs-500); font-weight: 600; margin: 0; }
+.exrow .ex-meta { display: block; font-size: var(--fs-300); color: var(--ink-2); margin: var(--sp-1) 0 0; }
+.exrow .ex-note {
+  display: block;
+  font-size: var(--fs-400);
+  color: var(--ink-2);
+  margin: var(--sp-2) 0 0;
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--line);
+}
+/* Status »erledigt«: Form + Wort + Farbe, nie nur Farbe */
+.exrow[aria-pressed="true"] { border-color: var(--gold); background: color-mix(in oklab, var(--gold) 10%, var(--surface)); }
+.exrow[aria-pressed="true"] .ex-name { color: var(--ink); }
+.exrow[aria-pressed="true"] .ex-meta { color: var(--gold); }
+.exrow[aria-pressed="true"] .ex-meta::after { content: " — erledigt"; color: var(--gold); }
+
+/* Abhak-Kreis: echter Button, 48 px Fläche */
+.check {
+  flex: none;
+  width: var(--ctl);
+  height: var(--ctl);
+  border-radius: var(--r-pill);
+  border: 2px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  font-size: var(--fs-600);
+  line-height: 1;
+}
+.exrow:hover .check { border-color: var(--ink-2); }
+.exrow[aria-pressed="true"] .check {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--accent-ink);
+}
+
+/* ── Tags/Chips — Pills nur als Label, nie als Druck-Kontrolle ── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  padding: var(--sp-1) var(--sp-3);
+  font-size: var(--fs-300);
+  color: var(--ink-2);
+  white-space: nowrap; /* Maschinentext: Wochentags-Label */
+}
+.tag-accent { border-color: var(--accent); color: var(--accent); background: var(--accent-wash); }
+.tag-gold { border-color: var(--gold); color: var(--gold); background: var(--gold-wash); }
+
+/* ── Fortschritt (Balken; Breite setzt JS per CSSOM, CSP bleibt ohne Inline-Style) ── */
+.progress { height: 6px; border-radius: var(--r-pill); background: var(--surface-2); overflow: hidden; }
+.progress > i { display: block; height: 100%; background: var(--gold); border-radius: var(--r-pill); width: 0; }
+
+/* ── Formularfeld ── */
+.field { display: block; }
+.field .label { display: block; font-size: var(--fs-300); color: var(--ink-2); margin-bottom: var(--sp-2); }
+.input, .textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  color: var(--ink);
+  font-size: var(--fs-500);
+  padding: var(--sp-3);
+}
+.input { min-height: var(--ctl); }
+.textarea { min-height: 96px; resize: vertical; }
+.input:focus-visible, .textarea:focus-visible, .btn:focus-visible, .exrow:focus-visible, .tag:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Fehler: gehört zum Feld, nimmt den Platz der Meta-Zeile (nichts verschiebt sich) */
+.error-line { font-size: var(--fs-300); color: var(--danger); margin: var(--sp-2) 0 0; }
+
+/* ── Bottom-Tabs — 2 Einträge, große Ziele ── */
+.tabs {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: color-mix(in oklab, var(--bg) 88%, black);
+  border-top: 1px solid var(--line);
+  padding-bottom: var(--safe-b);
+  z-index: var(--z-banner);
+}
+.tab {
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: var(--fs-300);
+  font-weight: 600;
+  color: var(--ink-2); /* wo man steht, ist neutral — der Akzent handelt */
+}
+.tab[aria-current="page"] { color: var(--ink); }
+.tab svg { width: var(--icon); height: var(--icon); }
+
+/* ── Banner (offline) ── */
+.banner {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(72px + var(--safe-b));
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  border-radius: var(--r-pill);
+  padding: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-300);
+  z-index: var(--z-banner);
+  max-width: calc(var(--maxw) - var(--sp-6));
+}
+
+/* ── Blatt (natives <dialog>, Top-Layer) ── */
+dialog.sheet {
+  margin: auto;
+  width: min(92vw, calc(var(--maxw) - var(--sp-6)));
+  max-height: 86dvh;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  padding: var(--sp-5) var(--sp-4) var(--sp-4);
+  box-sizing: border-box;
+  text-align: left;
+}
+dialog.sheet::backdrop { background: color-mix(in oklab, black 60%, transparent); }
+.sheet .sheet-title { font-size: var(--fs-600); font-weight: 700; margin: 0 0 var(--sp-2); }
+.sheet .sheet-body { overflow-y: auto; }
+.sheet .sheet-row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin: var(--sp-2) 0; }
+.sheet .sheet-row .value { color: var(--ink-2); font-size: var(--fs-400); text-align: right; }
+
+/* ── Leere/Lade-Zustände ── */
+.state { text-align: center; padding: var(--sp-7) var(--sp-4); }
+.state h2 { font-size: var(--fs-600); margin: 0 0 var(--sp-2); }
+.state p { color: var(--ink-2); margin: 0; font-size: var(--fs-400); }
+
+/* ── Detail-Listen (Plan-Übersicht) ── */
+.list { display: flex; flex-direction: column; gap: var(--sp-3); }
+.summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); width: 100%; text-align: left; }
+.summary .s-title { display: block; font-size: var(--fs-500); font-weight: 600; }
+.summary .s-meta { display: block; font-size: var(--fs-300); color: var(--ink-2); margin-top: var(--sp-1); }
+.summary svg { width: var(--icon); height: var(--icon); color: var(--ink-2); flex: none; }
+details.day > summary { list-style: none; }
+details.day > summary::-webkit-details-marker { display: none; }
+details.day[open] .summary svg { transform: rotate(180deg); }
+details.day ol { margin: var(--sp-3) 0 0; padding-left: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-2); }
+details.day ol li { font-size: var(--fs-400); }
+details.day ol li .ex-meta { color: var(--ink-2); font-size: var(--fs-300); margin-left: var(--sp-2); white-space: nowrap; }
+
+/* Boot-Zustand vor dem JS */
+.boot { display: grid; place-items: center; min-height: 100dvh; }
+.boot-msg { color: var(--ink-2); font-size: var(--fs-400); }
+
+/* ── Layout-Primitives (Screens komponieren, nie stylen) ── */
+.row { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+.row--tags { margin-bottom: var(--sp-4); }
+.stack > * + * { margin-top: var(--sp-3); }
+.head--mb { margin-bottom: var(--sp-4); }
+.iconbtn--sm { min-width: 40px; min-height: 40px; }
+.foot-note { font-size: var(--fs-300); color: var(--ink-2); text-align: center; margin: var(--sp-4) 0 0; }
+.meter { margin-bottom: var(--sp-4); }
+.meter p { font-size: var(--fs-300); color: var(--ink-2); margin: var(--sp-2) 0 0; }
+
+/* Hero = Willkommens-/Leerzustände: zentriert, eine Spalte */
+.hero { text-align: center; padding: 14vh var(--sp-4) 0; max-width: 36ch; margin: 0 auto; }
+.hero--mid { padding-top: 10vh; }
+.hero-mark { color: var(--accent); width: 56px; height: 56px; margin: 0 auto var(--sp-4); }
+.hero-mark svg { width: 100%; height: 100%; }
+.hero h1, .hero h2 { font-size: var(--fs-700); line-height: var(--lh-tight); margin: 0 0 var(--sp-2); }
+.hero p { color: var(--ink-2); margin: 0; }
+.hero .cta { margin: var(--sp-6) 0 0; }
+.hero .cta p { font-size: var(--fs-300); color: var(--ink-2); margin-top: var(--sp-3); }
+.hero .sub { font-size: var(--fs-300); margin-top: var(--sp-2); }
+.hero strong { color: var(--ink); font-weight: 600; }
+
+/* ── Notiz-Karte: Kicker + Text (+ Aktionen) in einer Fläche ── */
+.note-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  padding: var(--sp-4);
+}
+.note-card .kicker { margin: 0; }
+.note-card p { margin: 0; font-size: var(--fs-400); }
+.note-card--gold { border-color: var(--gold); background: color-mix(in oklab, var(--gold) 10%, var(--surface)); }
+.note-card--gold strong { color: var(--gold); }
+
+/* Übungsliste ohne Karten-Padding-Doppelung */
+.exwrap { display: flex; flex-direction: column; gap: var(--sp-3); }
+.exwrap .exrow { flex: 1; }
+.exrow .ex-body { flex: 1; min-width: 0; }
