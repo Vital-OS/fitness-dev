@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-17T00:06:11+00:00",
+  "generated_at": "2026-12-17T11:15:19+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-17T00:05:47Z",
+   "pushed_at": "2026-12-17T00:06:20Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -149,7 +149,7 @@
   "activity": [
    {
     "day": "2026-11-27",
-    "n": 13
+    "n": 6
    },
    {
     "day": "2026-11-28",
@@ -234,6 +234,26 @@
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-17T10:36:43Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50033162243",
+    "sha": "b3f55a8"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-17T08:47:51Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50013669793",
+    "sha": "b3f55a8"
+   },
+   {
     "name": "Check (Fitness)",
     "branch": "master",
     "event": "push",
@@ -247,8 +267,8 @@
     "name": "Live Deploy (Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "queued",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-17T00:05:50Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49937974302",
     "sha": "b3f55a8"
@@ -257,31 +277,11 @@
     "name": "Live Deploy (Fitness master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "created_at": "2026-12-17T00:05:50Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49937974267",
     "sha": "b3f55a8"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-16T23:35:53Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49933113569",
-    "sha": "1065764"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-16T21:39:32Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49911474993",
-    "sha": "1065764"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -415,6 +415,17 @@
    }
   ],
   "issues": [
+   {
+    "number": 218,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-12-17T00:06:19Z",
+    "updated_at": "2026-12-17T00:06:19Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/fitness-dev/issues/218",
+    "author": "github-actions[bot]"
+   },
    {
     "number": 212,
     "title": "Learn: BodyParts3D-Integration im Build und im 3D-Viewer abnehmen",
@@ -598,9 +609,27 @@
   "signals": [
    {
     "level": "red",
+    "key": "ci:Org-Bot (PR anlegen & mergen):master",
+    "text": "„Org-Bot (PR anlegen & mergen)“ auf master ist rot (failure, b3f55a8)",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50033162243"
+   },
+   {
+    "level": "red",
     "key": "ci:Check (Fitness):master",
     "text": "„Check (Fitness)“ auf master ist rot (failure, b3f55a8)",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49937974335"
+   },
+   {
+    "level": "red",
+    "key": "ci:Live Deploy (Mini-Apps je Tab):master",
+    "text": "„Live Deploy (Mini-Apps je Tab)“ auf master ist rot (failure, b3f55a8)",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49937974302"
+   },
+   {
+    "level": "red",
+    "key": "ci:Live Deploy (Fitness master):master",
+    "text": "„Live Deploy (Fitness master)“ auf master ist rot (failure, b3f55a8)",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49937974267"
    }
   ],
   "ai": null,
