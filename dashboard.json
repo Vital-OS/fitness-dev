@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-17T11:15:19+00:00",
+  "generated_at": "2026-12-18T10:48:01+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-17T00:06:20Z",
+   "pushed_at": "2026-12-17T11:15:27Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -148,12 +148,8 @@
   ],
   "activity": [
    {
-    "day": "2026-11-27",
-    "n": 6
-   },
-   {
     "day": "2026-11-28",
-    "n": 6
+    "n": 1
    },
    {
     "day": "2026-11-29",
@@ -230,6 +226,10 @@
    {
     "day": "2026-12-17",
     "n": 1
+   },
+   {
+    "day": "2026-12-18",
+    "n": 0
    }
   ],
   "workflows": [
@@ -239,8 +239,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-12-17T10:36:43Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50033162243",
+    "created_at": "2026-12-18T05:57:48Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50236184895",
     "sha": "b3f55a8"
    },
    {
@@ -249,8 +249,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-17T08:47:51Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50013669793",
+    "created_at": "2026-12-18T05:05:11Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50229470997",
     "sha": "b3f55a8"
    },
    {
@@ -392,26 +392,6 @@
     "created_at": "2026-12-14T01:23:58Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49191438512",
     "sha": "8de0823"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "codex/ci-fix-fitness-dev-sixpack-path",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T20:15:45Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49158427014",
-    "sha": "8de0823"
-   },
-   {
-    "name": "Preview (Fitness dev)",
-    "branch": "codex/ci-fix-fitness-dev-sixpack-path",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-13T20:15:45Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49158426753",
-    "sha": "8de0823"
    }
   ],
   "issues": [
@@ -419,7 +399,7 @@
     "number": 218,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-17T00:06:19Z",
-    "updated_at": "2026-12-17T00:06:19Z",
+    "updated_at": "2026-12-17T11:15:26Z",
     "labels": [
      "dashboard"
     ],
@@ -611,7 +591,7 @@
     "level": "red",
     "key": "ci:Org-Bot (PR anlegen & mergen):master",
     "text": "„Org-Bot (PR anlegen & mergen)“ auf master ist rot (failure, b3f55a8)",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50033162243"
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50236184895"
    },
    {
     "level": "red",
@@ -630,6 +610,12 @@
     "key": "ci:Live Deploy (Fitness master):master",
     "text": "„Live Deploy (Fitness master)“ auf master ist rot (failure, b3f55a8)",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49937974267"
+   },
+   {
+    "level": "yellow",
+    "key": "pr:211",
+    "text": "PR #211 seit 8 Tagen offen: product: Fitness Centre structure, Pages landing and retrospective journal demo",
+    "url": "https://github.com/Vital-OS/fitness-dev/pull/211"
    }
   ],
   "ai": null,
