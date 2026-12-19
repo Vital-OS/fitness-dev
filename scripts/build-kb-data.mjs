@@ -34,7 +34,8 @@ const FORCE = process.argv.includes('--force') || process.env.KB_DATA_FORCE === 
 // Weich: fehlt der Nachbar (schlanke CI), wird der abhängige Schritt übersprungen.
 const sibling = (names) => names.map((n) => join(REPO, '..', n)).find(existsSync) || null
 const SIXPACK = resolveTrainingSixpack(REPO)
-const PLAN = sibling(['plan', 'plan-app', 'plan-dev']) || (existsSync(join(REPO, 'apps/plan')) ? join(REPO, 'apps/plan') : null)
+const PLAN =
+  sibling(['plan', 'plan-app', 'plan-dev']) || (existsSync(join(REPO, 'apps/plan')) ? join(REPO, 'apps/plan') : null)
 
 const SKIP_DIRS = new Set([
   '.git',
