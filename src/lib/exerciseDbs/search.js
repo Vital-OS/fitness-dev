@@ -1,6 +1,7 @@
 import { EXERCISE_DB_SOURCES } from './sources.js'
 import { getMirrorStatus, loadMirrorItems } from './mirror.js'
 import { foldName } from '../db/shared/kbLookup.js'
+import { scoreNames, pruneWeak, compareRanked } from './score.js'
 
 // Suche/Lookup im Geräte-Mirror für Session & Plan. Ersetzt dort den Zugriff
 // auf die alten Katalog-Bulk-Records (`unreviewed_yuhonas.yml`): deren
@@ -10,26 +11,9 @@ import { foldName } from '../db/shared/kbLookup.js'
 
 export const isLegacyYuhonasId = (id) => String(id || '').startsWith('yuhonas_')
 
-function fold(s) {
-  return String(s || '').toLowerCase()
-    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
-    .replace(/[-_]/g, ' ').replace(/\s+/g, ' ').trim()
-}
-
-// Gleiches Punkteschema wie die bisherige Firestore-Suche, damit Mirror- und
-// Katalog-Treffer in einer gemeinsamen Rangliste sortierbar sind.
-export function scoreNames(query, names) {
-  const qn = fold(query)
-  if (!qn) return 0
-  const tokens = qn.split(' ').filter(Boolean)
-  const hay = names.filter(Boolean).map(fold)
-  if (hay.some((h) => h === qn)) return 100
-  if (hay.some((h) => h.startsWith(qn))) return 80
-  if (hay.some((h) => h.includes(qn))) return 60
-  if (tokens.length > 1 && tokens.every((t) => hay.some((h) => h.includes(t)))) return 50
-  if (tokens.some((t) => hay.some((h) => h.includes(t)))) return 20
-  return 0
-}
+// Bewertung (Wortstamm, Teiltreffer, Skala 100/80/60/50) lebt in score.js —
+// rein und per `node --test` prüfbar; hier nur weiter exportiert.
+export { scoreNames }
 
 function toRecord(ex) {
   return {
@@ -115,11 +99,17 @@ export function dropLegacyYuhonas(rows, curatedIds = new Set()) {
 export function mergeRanked(catalogRows, mirrorHits, query, limit) {
   const tierBonus = { expert: 10, inbox: 5 }
   const ranked = [
-    ...catalogRows.map((row) => ({
-      record: row,
-      score: scoreNames(query, [row.display_name, row.name, row.german, row.english, row.exercise_id, row.id]) + (tierBonus[row.source] || 0),
-    })),
-    ...mirrorHits,
-  ]
-  return ranked.sort((a, b) => b.score - a.score).slice(0, limit).map((r) => r.record)
+    ...catalogRows.map((row) => {
+      const base = scoreNames(query, [row.display_name, row.name, row.german, row.english, row.exercise_id, row.id])
+      return { record: row, base, score: base > 0 ? base + (tierBonus[row.source] || 0) : 0 }
+    }),
+    ...mirrorHits.map((h) => ({ ...h, base: h.score })),
+  ].filter((r) => r.score > 0)
+  const nameOf = (r) => r.record.display_name || r.record.name || ''
+  // Teiltreffer fliegen raus, sobald es vollständige gibt (Bewertung vor Tier-Bonus);
+  // Gleichstand → kürzerer Name zuerst ("Latzug" vor "Latzug zur Brust mit …").
+  return pruneWeak(ranked, (r) => r.base)
+    .sort((a, b) => compareRanked(a, b, nameOf))
+    .slice(0, limit)
+    .map((r) => r.record)
 }
