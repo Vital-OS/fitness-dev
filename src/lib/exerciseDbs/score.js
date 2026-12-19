@@ -25,6 +25,8 @@ export function stem(word) {
   w = w.replace(/([^aeiou]y)(es|s|e)$/, '$1')
   if (w.length > 5 && /(en|er|es)$/.test(w)) return w.slice(0, -2)
   if (w.length > 4 && /[esn]$/.test(w)) return w.slice(0, -1)
+  // kurze Plurale: ups → up, rows → row, legs → leg (nicht: press, bus, abs-ähnliche mit ss/us/is)
+  if (w.length >= 3 && /[^sui]s$/.test(w)) return w.slice(0, -1)
   return w
 }
 
@@ -154,8 +156,72 @@ export function pickConfidentHit(text, results, namesOf = (r) => [r.name, r.disp
   return null
 }
 
-const displayNamesOf = (r) => [r.name, r.display_name, r.german, r.english]
+// Kuratierte Aliase gelten als gleiche Übung (explizite Gleichsetzung durch den Coach), Bulk hat keine.
+const displayNamesOf = (r) => [r.name, r.display_name, r.german, r.english, ...(r.aliases || []), ...(r.search_aliases || [])]
 
+// Muskel-Spender für Übungen OHNE Muskelangaben ("Abwechselnde Bizepscurls" → "Biceps Curl").
+// Liefert die nächstähnliche Katalogübung MIT Primärmuskeln; der Name der geloggten Übung
+// bleibt unangetastet — der Spender gibt ausschließlich Muskeln.
+// Ähnlichkeit = Wortüberlappung (Jaccard über Stämme, DE/EN-Übersetzung, Komposita getrennt).
+// Pflicht: das Kernwort (eines der letzten zwei Wörter des getippten Textes: curl, pull-up, row …) kommt im
+// Spender vor — sonst würde "L-Sit Pull-ups" bei "L-Sit" (Brust) landen.
+// "Bizepscurls" → "bizeps curls": deutsche Komposita an bekannten Übungswörtern auftrennen,
+// damit sie Katalognamen wie "Biceps Curl" wortweise treffen. Nur für die Spendersuche.
+const SPLIT_TERMS = [...new Set(TRANSLATIONS.flat().map(fold))].filter((t) => t.length >= 4).sort((a, b) => b.length - a.length)
+export function splitCompounds(text) {
+  return fold(text).split(' ').filter(Boolean).flatMap((tok) => {
+    for (const t of SPLIT_TERMS) {
+      if (tok.length >= t.length + 3 && tok.startsWith(t)) return [t, tok.slice(t.length)]
+      if (tok.length >= t.length + 3 && tok.endsWith(t)) return [tok.slice(0, -t.length), t]
+    }
+    return [tok]
+  }).join(' ')
+}
+
+// Suchanfragen für den Spendertopf: ganzer Text + zusammenhängende Teilphrasen/lange Einzelwörter.
+export function donorQueries(text, max = 6) {
+  const toks = splitCompounds(text).split(' ').filter(Boolean)
+  const out = [toks.join(' ')]
+  for (let n = toks.length - 1; n >= 1; n--) {
+    for (let i = 0; i + n <= toks.length; i++) {
+      const q = toks.slice(i, i + n).join(' ')
+      if (n > 1 || q.length >= 5) out.push(q)
+    }
+  }
+  return [...new Set(out)].slice(0, max)
+}
+
+const contentWords = (str) => {
+  const w = words(fold(str))
+  const c = w.filter((x) => !STOPWORDS.has(x))
+  return c.length ? c : w
+}
+
+export function pickMuscleDonor(
+  text,
+  results,
+  { excludeId = null, namesOf = displayNamesOf, hasMuscles = (r) => (r.primaryMuscles || r.primary_muscles || []).length > 0 } = {},
+) {
+  const T = contentWords(splitCompounds(text))
+  if (!T.length || !results?.length) return null
+  const heads = new Set(T.slice(-2))
+  let best = null
+  for (const hit of results) {
+    if (!hit || (excludeId && hit.id === excludeId) || !hasMuscles(hit)) continue
+    for (const n of namesOf(hit).filter(Boolean)) {
+      const C = new Set(contentWords(splitCompounds(n)))
+      if (![...heads].some((h) => C.has(h))) continue
+      const shared = new Set(T.filter((w) => C.has(w)))
+      if (T.length > 1 && shared.size < 2) continue
+      const jac = shared.size / new Set([...T, ...C]).size
+      if (jac < 0.4) continue
+      if (!best || jac > best.score || (jac === best.score && String(n).length < best.len)) {
+        best = { hit, score: Math.round(jac * 100) / 100, len: String(n).length }
+      }
+    }
+  }
+  return best ? { hit: best.hit, score: best.score } : null
+}
 function wordSet(s) {
   return new Set(words(fold(s)).filter((w) => !STOPWORDS.has(w)))
 }

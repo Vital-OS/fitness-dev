@@ -1,7 +1,7 @@
 // node --test src/lib/exerciseDbs/score.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { scoreNames, pruneWeak, compareRanked, pickConfidentHit } from './score.js'
+import { scoreNames, pruneWeak, compareRanked, pickConfidentHit, pickMuscleDonor, donorQueries, splitCompounds } from './score.js'
 
 const EX = [
   'Klimmzüge', 'Klimmzüge an Maschine', 'Klimmzug an Leiste', 'Band Assisted Pull-Up',
@@ -168,4 +168,44 @@ test('pickConfidentHit: ganzer Text passt → exact', () => {
 test('Leere Anfrage / leere Namen → 0', () => {
   assert.equal(scoreNames('', ['x']), 0)
   assert.equal(scoreNames('x', []), 0)
+})
+
+test('Plural kurzer Wörter: rows/ups/legs = row/up/leg', () => {
+  assert.ok(scoreNames('Seated cable row', ['Seated Cable Rows']) >= 80)
+  assert.ok(scoreNames('chin ups', ['Chin-Up']) >= 50)
+})
+
+test('Alias einer kuratierten Übung zählt als identisch', () => {
+  const r = [{ id: '021', name: 'Untergriff-Klimmzug', english: 'Chin-Up', aliases: ['Chin ups'] }, { id: 'w', name: 'Chin-ups' }]
+  assert.equal(pickConfidentHit('Wide chin ups', r), null)
+  assert.ok(pickConfidentHit('Chin ups', r).identical)
+})
+
+test('splitCompounds trennt Bizepscurls, lässt Rest in Ruhe', () => {
+  assert.equal(splitCompounds('Abwechselnde Bizepscurls'), 'abwechselnde bizeps curls')
+  assert.equal(splitCompounds('Klimmzüge'), 'klimmzuege')
+})
+
+test('Muskel-Spender: nächstähnliche Übung mit Muskeln, Name bleibt', () => {
+  const pool = [
+    { id: 'a', name: 'Incline Inner Biceps Curl', primaryMuscles: ['bi'] },
+    { id: 'b', name: 'Biceps Curl', primaryMuscles: ['bi2'] },
+    { id: 'c', name: 'Hammer Curl', primaryMuscles: ['brachialis'] },
+    { id: 'd', name: 'Bizepscurls leer', primaryMuscles: [] },
+  ]
+  assert.equal(pickMuscleDonor('Abwechselnde Bizepscurls', pool).hit.id, 'b')
+  assert.equal(pickMuscleDonor('Hammer curls einarmig', pool).hit.id, 'c')
+})
+
+test('Muskel-Spender: kein Spender ohne Kernwort / ohne Muskeln', () => {
+  const pool = [{ id: 'l', name: 'L-Sit', primaryMuscles: ['abs'] }, { id: 'x', name: 'Biceps Curl', primaryMuscles: [] }]
+  assert.equal(pickMuscleDonor('L-Sit Pull-ups', pool), null)
+  assert.equal(pickMuscleDonor('Bizepscurls', pool), null)
+  assert.equal(pickMuscleDonor('Biceps Curl', pool, { excludeId: 'x' }), null)
+})
+
+test('donorQueries: ganzer Text zuerst, dann Teilphrasen', () => {
+  const q = donorQueries('Abwechselnde Bizepscurls')
+  assert.equal(q[0], 'abwechselnde bizeps curls')
+  assert.ok(q.includes('bizeps curls'))
 })
