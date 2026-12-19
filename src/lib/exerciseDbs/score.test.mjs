@@ -136,6 +136,23 @@ test('"Biceps curls" wird NICHT zu Langhantel-Bizepscurls/Dumbbell Curl gezwunge
   assert.equal(p.identical, false, 'Zusatzwort im Katalognamen → getippter Name bleibt')
 })
 
+test('Deutsch = Englisch: wide = weit, grip = Griff, cable = Kabel, biceps = Bizeps', () => {
+  const kl = [{ id: 'wger_1488', name: 'Klimmzüge (weiter Griff)' }, { id: 'wger_475', name: 'Klimmzüge' }]
+  const p = pickConfidentHit('Klimmzüge wide grip', kl)
+  assert.equal(p.hit.id, 'wger_1488')
+  assert.equal(p.identical, true)
+  assert.equal(pickConfidentHit('weiter Griff Klimmzüge', kl).hit.id, 'wger_1488')
+  assert.equal(pickConfidentHit('Klimmzüge', kl).hit.id, 'wger_475')
+  assert.ok(scoreNames('cable curls', ['Kabel Curls']) >= 50)
+  assert.ok(scoreNames('bizeps curl', ['Biceps Curl']) >= 50)
+})
+
+test('Übersetzung legt keine Übungen zusammen: chin ≠ klimmzug, wide-grip ≠ Basisübung', () => {
+  const r = [{ id: 'k', name: 'Klimmzüge' }, { id: 'w', name: 'Klimmzüge (weiter Griff)' }]
+  assert.equal(pickConfidentHit('Chin ups', r), null)
+  assert.equal(pickConfidentHit('Klimmzüge', r).hit.id, 'k')
+})
+
 test('pickConfidentHit: tied liefert alle gleich guten Kandidaten (für Muskel-Konsens)', () => {
   const p = pickConfidentHit('Kabelzug', [{ id: 'a', name: 'Kabelzug-Fly oben' }, { id: 'b', name: 'Kabelzug-Fly unten' }])
   assert.equal(p.tied.length, 2)

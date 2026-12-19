@@ -28,14 +28,38 @@ export function stem(word) {
   return w
 }
 
+// Deutsch ↔ Englisch für die Wörter, die Übungen unterscheiden (Griff, Gerät, Muskel,
+// Hantel). Nur echte Übersetzungen — keine Übungen zusammenlegen (chin ≠ klimmzug).
+const TRANSLATIONS = [
+  ['weit', 'wide', 'breit', 'broad'],
+  ['eng', 'close', 'narrow', 'schmal'],
+  ['griff', 'grip'],
+  ['kabel', 'cable'],
+  ['maschine', 'machine'],
+  ['bizeps', 'biceps', 'bicep'],
+  ['trizeps', 'triceps', 'tricep'],
+  ['umgekehrt', 'reverse'],
+  ['kurzhantel', 'dumbbell', 'kh'],
+  ['langhantel', 'barbell', 'lh'],
+  ['rudern', 'row'],
+  ['kniebeuge', 'squat'],
+]
+const CANON = new Map()
+for (const [target, ...others] of TRANSLATIONS) {
+  const canon = stem(target)
+  CANON.set(canon, canon)
+  for (const o of others) CANON.set(stem(o), canon)
+}
+const canon = (w) => CANON.get(w) || w
+
 function words(folded) {
-  return folded.split(/[^a-z0-9]+/).filter(Boolean).map(stem)
+  return folded.split(/[^a-z0-9]+/).filter(Boolean).map(stem).map(canon)
 }
 
 // Füllwörter fallen aus der Anfrage, sobald echte Wörter da sind.
 const STOPWORDS = new Set(['an', 'am', 'im', 'in', 'mit', 'der', 'die', 'das', 'und', 'and', 'with', 'the', 'on', 'at', 'for', 'fuer', 'ohne'])
 // Zu unspezifisch, um allein einen Teiltreffer zu tragen.
-const GENERIC = new Set(['machine', 'maschin', 'geraet', 'gerat', 'uebung', 'ubung', 'exercise'].map(stem))
+const GENERIC = new Set(['machine', 'maschine', 'geraet', 'uebung', 'exercise'].map(stem).map(canon))
 
 function matchToken(token, hayWords, hayFolded) {
   // 2 = Wortstamm gleich, 1 = Wortanfang / Teil eines Kompositums, 0 = nein
@@ -57,7 +81,7 @@ export function scoreNames(query, names) {
   if (hays.some((h) => h === qn)) return 100
   if (hays.some((h) => h.startsWith(qn))) return 80
 
-  const rawTokens = qn.split(' ').filter(Boolean).map(stem)
+  const rawTokens = qn.split(' ').filter(Boolean).map(stem).map(canon)
   const content = rawTokens.filter((t) => !STOPWORDS.has(t))
   const tokens = content.length ? content : rawTokens
 
