@@ -10,6 +10,8 @@
 
 export function fold(s) {
   return String(s || '').toLowerCase()
+    // "fly’s" / "fly's" → "fly"; übrige Apostrophe weg (sonst bleibt ein loses "s" als Token)
+    .replace(/['’`´]s\b/g, '').replace(/['’`´]/g, '')
     .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
     .replace(/[-_]/g, ' ').replace(/\s+/g, ' ').trim()
 }
@@ -37,7 +39,8 @@ function matchToken(token, hayWords, hayFolded) {
   // 2 = Wortstamm gleich, 1 = Wortanfang / Teil eines Kompositums, 0 = nein
   if (hayWords.includes(token)) return 2
   if (token.length >= 3 && hayWords.some((w) => w.startsWith(token))) return 1
-  if (token.length >= 4 && hayFolded.includes(token)) return 1
+  // Kompositum ("Kabelzug" enthält "kabel"): erst ab 5 Zeichen, sonst "chin" ⊂ "machine"
+  if (token.length >= 5 && hayFolded.includes(token)) return 1
   return 0
 }
 
@@ -62,7 +65,7 @@ export function scoreNames(query, names) {
     // Ganze Phrase am Wortanfang bzw. (ab 4 Zeichen) innerhalb eines Kompositums
     const idx = h.indexOf(qn)
     if (idx > 0 && h[idx - 1] === ' ') best = Math.max(best, 60)
-    else if (idx > 0 && qn.length >= 4) best = Math.max(best, 55)
+    else if (idx > 0 && qn.length >= 5) best = Math.max(best, 55)
 
     const hits = tokens.map((t) => matchToken(t, hw, h))
     const matched = hits.filter(Boolean).length
@@ -90,4 +93,36 @@ export function pruneWeak(items, get = (x) => x.score) {
 export function compareRanked(a, b, nameOf) {
   if (b.score !== a.score) return b.score - a.score
   return String(nameOf(a)).length - String(nameOf(b)).length
+}
+
+// Freitext → genau EIN Katalogtreffer, aber nur bei echter Übereinstimmung
+// (Score ≥ 50 = alle Wörter passen). Sonst null → Aufrufer behält den getippten
+// Text als Freitext, statt still eine fremde Übung einzutragen (Pulse-Log).
+// Passt der ganze Text nicht, werden führende Zusatzwörter abgeschnitten
+// ("wide chin ups" → "chin ups"), bis mindestens 2 Wörter übrig sind.
+export function pickConfidentHit(text, results, namesOf = (r) => [r.name, r.display_name, r.german, r.english, r.id]) {
+  const toks = String(text || '').trim().split(/\s+/).filter(Boolean)
+  if (!toks.length || !results?.length) return null
+  const minTokens = Math.min(2, toks.length)
+  for (let start = 0; toks.length - start >= minTokens; start++) {
+    const sub = toks.slice(start).join(' ')
+    const scored = results
+      .map((hit) => ({ hit, score: scoreNames(sub, namesOf(hit)), generic: isGenericName(namesOf(hit)) }))
+      .filter((x) => x.score >= 50)
+    if (!scored.length) continue
+    // Beste Punktzahl; bei Gleichstand Nicht-Maschinen zuerst, dann kürzerer Name
+    scored.sort((a, b) => b.score - a.score || a.generic - b.generic || shortest(a.hit, namesOf) - shortest(b.hit, namesOf))
+    const top = scored[0]
+    // Mehrere gleich gute Treffer unter "exakt" = Raten → Aufrufer behält den getippten Namen
+    const ambiguous = top.score < 100 && scored.filter((x) => x.score === top.score).length > 1
+    return { hit: top.hit, score: top.score, matchedText: sub, exact: start === 0, ambiguous }
+  }
+  return null
+}
+
+function isGenericName(names) {
+  return names.filter(Boolean).some((n) => words(fold(n)).some((w) => GENERIC.has(w))) ? 1 : 0
+}
+function shortest(hit, namesOf) {
+  return Math.min(...namesOf(hit).filter(Boolean).map((n) => String(n).length), 999)
 }

@@ -1,7 +1,7 @@
 // node --test src/lib/exerciseDbs/score.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { scoreNames, pruneWeak, compareRanked } from './score.js'
+import { scoreNames, pruneWeak, compareRanked, pickConfidentHit } from './score.js'
 
 const EX = [
   'Klimmzüge', 'Klimmzüge an Maschine', 'Klimmzug an Leiste', 'Band Assisted Pull-Up',
@@ -66,6 +66,53 @@ test('Teiltreffer: gleiche Wörter schlagen bloße Wortanfänge (Pull-Up vor Pul
 
 test('Nur generisches Wort ("machine") reicht bei Mehrwort-Anfrage nicht', () => {
   assert.equal(scoreNames('bizeps machine', ['ROC-IT Pec Fly machine legs']), 0)
+})
+
+// Echter Fall vom 18.12.: Pulse-Log "Wide chin ups" wurde zu "ROC-IT Pec Fly machine legs"
+test('"chin" steckt nicht in "machine" (Regression Pulse 18.12.)', () => {
+  assert.equal(scoreNames('wide chin ups', ['ROC-IT Pec Fly machine legs']), 0)
+  assert.equal(scoreNames('chin', ['Machine Squat']), 0)
+})
+
+test('Apostroph: "Reverse cable fly’s" = "Reverse Cable Fly"', () => {
+  assert.ok(scoreNames('Reverse cable fly’s', ['Reverse Cable Fly']) >= 50)
+  assert.ok(scoreNames("biceps curl's", ['Biceps Curl']) >= 50)
+})
+
+test('pickConfidentHit: kein sicherer Treffer → null statt irgendeiner Übung', () => {
+  const results = [{ id: 'wger_1769', name: 'ROC-IT Pec Fly machine legs' }, { id: 'x', name: 'Face Pulls' }]
+  assert.equal(pickConfidentHit('Wide chin ups', results), null)
+  assert.equal(pickConfidentHit('Kabelzug', results), null)
+})
+
+test('pickConfidentHit: Zusatzwort vorn wird abgeschnitten, Variante bleibt erkennbar', () => {
+  const results = [{ id: 'a', name: 'ROC-IT Pec Fly machine legs' }, { id: 'b', name: 'Chin-ups' }]
+  const p = pickConfidentHit('Wide chin ups', results)
+  assert.equal(p.hit.id, 'b')
+  assert.equal(p.matchedText, 'chin ups')
+  assert.equal(p.exact, false)
+})
+
+test('pickConfidentHit: mehrdeutig ("Biceps curls") → ambiguous, Maschine nie bevorzugt', () => {
+  const results = [
+    { id: 'm', name: 'Machine Bicep Curl' }, { id: 'd', name: 'Dumbbell Bicep Curl' },
+    { id: 's', name: 'Standing Biceps Cable Curl' },
+  ]
+  const p = pickConfidentHit('Biceps curls', results)
+  assert.equal(p.ambiguous, true)
+  assert.notEqual(p.hit.id, 'm')
+})
+
+test('pickConfidentHit: eindeutiger exakter Name ist nicht mehrdeutig', () => {
+  const p = pickConfidentHit('Hammer curls', [{ id: 'h', name: 'Hammer Curls' }, { id: 'x', name: 'Dumbbell Hammer Curls' }])
+  assert.equal(p.hit.id, 'h')
+  assert.equal(p.ambiguous, false)
+})
+
+test('pickConfidentHit: ganzer Text passt → exact', () => {
+  const p = pickConfidentHit('Klimmzüge', [{ id: 'k', name: 'Klimmzüge' }])
+  assert.equal(p.hit.id, 'k')
+  assert.equal(p.exact, true)
 })
 
 test('Leere Anfrage / leere Namen → 0', () => {
