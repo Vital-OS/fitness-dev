@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-18T10:48:01+00:00",
+  "generated_at": "2026-12-19T10:18:40+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-17T11:15:27Z",
+   "pushed_at": "2026-12-18T10:48:08Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -148,10 +148,6 @@
   ],
   "activity": [
    {
-    "day": "2026-11-28",
-    "n": 1
-   },
-   {
     "day": "2026-11-29",
     "n": 8
    },
@@ -230,6 +226,10 @@
    {
     "day": "2026-12-18",
     "n": 0
+   },
+   {
+    "day": "2026-12-19",
+    "n": 0
    }
   ],
   "workflows": [
@@ -239,8 +239,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-12-18T05:57:48Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50236184895",
+    "created_at": "2026-12-19T06:59:40Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50457286292",
     "sha": "b3f55a8"
    },
    {
@@ -249,8 +249,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-18T05:05:11Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50229470997",
+    "created_at": "2026-12-19T05:40:13Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50450079457",
     "sha": "b3f55a8"
    },
    {
@@ -399,7 +399,7 @@
     "number": 218,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-17T00:06:19Z",
-    "updated_at": "2026-12-17T11:15:26Z",
+    "updated_at": "2026-12-18T10:48:06Z",
     "labels": [
      "dashboard"
     ],
@@ -591,7 +591,7 @@
     "level": "red",
     "key": "ci:Org-Bot (PR anlegen & mergen):master",
     "text": "„Org-Bot (PR anlegen & mergen)“ auf master ist rot (failure, b3f55a8)",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50236184895"
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50457286292"
    },
    {
     "level": "red",
@@ -614,7 +614,7 @@
    {
     "level": "yellow",
     "key": "pr:211",
-    "text": "PR #211 seit 8 Tagen offen: product: Fitness Centre structure, Pages landing and retrospective journal demo",
+    "text": "PR #211 seit 9 Tagen offen: product: Fitness Centre structure, Pages landing and retrospective journal demo",
     "url": "https://github.com/Vital-OS/fitness-dev/pull/211"
    }
   ],
