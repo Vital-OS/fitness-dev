@@ -19,6 +19,7 @@ import { NON_EXERCISE_BLOCK } from "../shared/nonExercises.generated.js";
 import {
   getMirrorExercise, isLegacyYuhonasId, mergeRanked, searchMirrors,
 } from "../../exerciseDbs/search.js";
+import { scoreNames, pruneWeak, compareRanked } from "../../exerciseDbs/score.js";
 import { PUSH_EXERCISES } from "./push.generated.js";
 import { PULL_EXERCISES } from "./pull.generated.js";
 import { LEGS_EXERCISES } from "./legs.generated.js";
@@ -96,13 +97,6 @@ let _searchCacheMirror = null;
 
 const DEFAULT_SESSION_SOURCES = { wger: true, yuhonas: true, coach: true };
 
-function _normalize(s) {
-  return String(s || "")
-    .toLowerCase()
-    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
-    .replace(/[-_]/g, " ").replace(/\s+/g, " ").trim();
-}
-
 function _loadSessionSources() {
   try {
     const raw = JSON.parse(localStorage.getItem("fitness-sessionSources") || "{}");
@@ -169,18 +163,20 @@ export async function searchExercises(query, limit = 12, opts = {}) {
     return sources[source] !== false;
   });
 
-  const qn = _normalize(q);
-  const qTokens = qn.split(" ").filter(Boolean);
-  const scoredAll = pool.map((ex) => {
-    const hay = [ex.display_name, ex.german, ex.english, ex.name, ex.exercise_id, ex.id, ...(ex.aliases || []), ...(ex.search_aliases || []), ...(ex.tags || [])].map(_normalize);
-    let score = 0;
-    if (hay.some((h) => h === qn))                                                    score = 100;
-    else if (hay.some((h) => h.startsWith(qn)))                                       score = 80;
-    else if (hay.some((h) => h.includes(qn)))                                         score = 60;
-    else if (qTokens.length > 1 && qTokens.every((t) => hay.some((h) => h.includes(t)))) score = 50;
-    else if (qTokens.some((t) => hay.some((h) => h.includes(t))))                     score = 20;
-    return { ex, score };
-  }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
+  // Bewertung/Ranking: exerciseDbs/score.js (Wortstamm, Teiltreffer nur ohne vollständige Treffer).
+  // Quell-Tags (unreviewed/wger/…) sind Rauschen und zählen nicht als Suchbegriff.
+  const NOISE_TAGS = new Set(["unreviewed", "wger", "yuhonas", "expert", "inbox", "bulk_import"]);
+  const nameOfEx = ({ ex }) => ex.display_name || ex.german || ex.name || ex.exercise_id || ex.id || "";
+  const scoredAll = pruneWeak(
+    pool.map((ex) => ({
+      ex,
+      score: scoreNames(q, [
+        ex.display_name, ex.german, ex.english, ex.name, ex.exercise_id, ex.id,
+        ...(ex.aliases || []), ...(ex.search_aliases || []),
+        ...(ex.tags || []).filter((t) => !NOISE_TAGS.has(t)),
+      ]),
+    })).filter((x) => x.score > 0),
+  ).sort((a, b) => compareRanked(a, b, nameOfEx));
 
   const toRecord = (ex) => normalizeExerciseRecord({
     ...ex,
