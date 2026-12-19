@@ -85,12 +85,24 @@ test('pickConfidentHit: kein sicherer Treffer → null statt irgendeiner Übung'
   assert.equal(pickConfidentHit('Kabelzug', results), null)
 })
 
-test('pickConfidentHit: Zusatzwort vorn wird abgeschnitten, Variante bleibt erkennbar', () => {
-  const results = [{ id: 'a', name: 'ROC-IT Pec Fly machine legs' }, { id: 'b', name: 'Chin-ups' }]
-  const p = pickConfidentHit('Wide chin ups', results)
-  assert.equal(p.hit.id, 'b')
-  assert.equal(p.matchedText, 'chin ups')
-  assert.equal(p.exact, false)
+// Jeder Katalogeintrag ist eine eigene Übung: "Wide" ändert die Ausführung und darf
+// nie auf "Chin-ups" zurückfallen (kein Abschneiden, keine geliehenen Muskeln).
+test('pickConfidentHit: Zusatzwort wird NIE abgeschnitten ("Wide chin ups" ≠ "Chin-ups")', () => {
+  const results = [
+    { id: 'wger_152', name: 'Chin-ups' }, { id: 'wger_1563', name: 'Assisted chin-ups' },
+    { id: 'wger_1488', name: 'Klimmzüge (weiter Griff)' }, { id: 'yuhonas_wide-grip_rear_pull-up', name: 'Wide-Grip Rear Pull-Up' },
+  ]
+  assert.equal(pickConfidentHit('Wide chin ups', results), null)
+})
+
+test('pickConfidentHit: Chin ups ≠ Assisted chin-ups, jede ist identisch nur mit sich selbst', () => {
+  const results = [{ id: 'wger_1563', name: 'Assisted chin-ups' }, { id: 'wger_152', name: 'Chin-ups' }]
+  const p = pickConfidentHit('Chin ups', results)
+  assert.equal(p.hit.id, 'wger_152')
+  assert.equal(p.identical, true)
+  const q = pickConfidentHit('Assisted chin ups', results)
+  assert.equal(q.hit.id, 'wger_1563')
+  assert.equal(q.identical, true)
 })
 
 test('pickConfidentHit: mehrdeutig ("Biceps curls") → ambiguous, Maschine nie bevorzugt', () => {
@@ -107,6 +119,27 @@ test('pickConfidentHit: eindeutiger exakter Name ist nicht mehrdeutig', () => {
   const p = pickConfidentHit('Hammer curls', [{ id: 'h', name: 'Hammer Curls' }, { id: 'x', name: 'Dumbbell Hammer Curls' }])
   assert.equal(p.hit.id, 'h')
   assert.equal(p.ambiguous, false)
+})
+
+test('Cable Reverse Flys = Reverse Cable Flye (Reihenfolge + y-Plural) → identisch', () => {
+  const p = pickConfidentHit('Cable Reverse Flys', [
+    { id: 'a', name: 'Reverse Cable Flye' }, { id: 'b', name: 'Cable Crossover' },
+  ])
+  assert.equal(p.hit.id, 'a')
+  assert.equal(p.identical, true)
+})
+
+test('"Biceps curls" wird NICHT zu Langhantel-Bizepscurls/Dumbbell Curl gezwungen', () => {
+  const p = pickConfidentHit('Biceps curls', [
+    { id: 'lh', name: 'Langhantel Biceps Curls' }, { id: 'kh', name: 'Dumbbell Bicep Curl' },
+  ])
+  assert.equal(p.identical, false, 'Zusatzwort im Katalognamen → getippter Name bleibt')
+})
+
+test('pickConfidentHit: tied liefert alle gleich guten Kandidaten (für Muskel-Konsens)', () => {
+  const p = pickConfidentHit('Kabelzug', [{ id: 'a', name: 'Kabelzug-Fly oben' }, { id: 'b', name: 'Kabelzug-Fly unten' }])
+  assert.equal(p.tied.length, 2)
+  assert.equal(p.ambiguous, true)
 })
 
 test('pickConfidentHit: ganzer Text passt → exact', () => {

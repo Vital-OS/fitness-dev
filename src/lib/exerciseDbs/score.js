@@ -20,7 +20,9 @@ export function fold(s) {
 // (klimmzuege → klimmzuge) und Plural-/Flexionsendung kappen (→ klimmzug).
 // Wird auf Anfrage UND Namen gleich angewandt, muss also nicht "korrekt" sein.
 export function stem(word) {
-  const w = word.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u')
+  let w = word.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u')
+  // y-Plural/Schreibvarianten: flys / flye / flyes → fly (Konsonant + y + s|e|es)
+  w = w.replace(/([^aeiou]y)(es|s|e)$/, '$1')
   if (w.length > 5 && /(en|er|es)$/.test(w)) return w.slice(0, -2)
   if (w.length > 4 && /[esn]$/.test(w)) return w.slice(0, -1)
   return w
@@ -98,13 +100,13 @@ export function compareRanked(a, b, nameOf) {
 // Freitext → genau EIN Katalogtreffer, aber nur bei echter Übereinstimmung
 // (Score ≥ 50 = alle Wörter passen). Sonst null → Aufrufer behält den getippten
 // Text als Freitext, statt still eine fremde Übung einzutragen (Pulse-Log).
-// Passt der ganze Text nicht, werden führende Zusatzwörter abgeschnitten
-// ("wide chin ups" → "chin ups"), bis mindestens 2 Wörter übrig sind.
+// Es zählt immer der GANZE Text: jeder Katalogeintrag ist eine eigene Übung,
+// Zusatzwörter (wide, close, reverse, assisted …) gehören zur Identität.
+// Kein Abschneiden, kein Ausleihen von Nachbarübungen. Ohne Treffer → null.
 export function pickConfidentHit(text, results, namesOf = (r) => [r.name, r.display_name, r.german, r.english, r.id]) {
   const toks = String(text || '').trim().split(/\s+/).filter(Boolean)
   if (!toks.length || !results?.length) return null
-  const minTokens = Math.min(2, toks.length)
-  for (let start = 0; toks.length - start >= minTokens; start++) {
+  for (let start = 0; start === 0; start++) {
     const sub = toks.slice(start).join(' ')
     const scored = results
       .map((hit) => ({ hit, score: scoreNames(sub, namesOf(hit)), generic: isGenericName(namesOf(hit)) }))
@@ -112,12 +114,35 @@ export function pickConfidentHit(text, results, namesOf = (r) => [r.name, r.disp
     if (!scored.length) continue
     // Beste Punktzahl; bei Gleichstand Nicht-Maschinen zuerst, dann kürzerer Name
     scored.sort((a, b) => b.score - a.score || a.generic - b.generic || shortest(a.hit, namesOf) - shortest(b.hit, namesOf))
+    // "Identisch": derselbe Katalogname, nur Reihenfolge/Plural/Schreibweise anders
+    // ("Cable Reverse Flys" = "Reverse Cable Flye"). Zusatzwörter im Katalognamen
+    // ("Langhantel-…", "… mit SZ-Stange") zählen NICHT — dann bleibt der getippte Name.
+    const identical = scored.filter((x) => sameWords(sub, displayNamesOf(x.hit)))
+    if (identical.length && start === 0) {
+      return { hit: identical[0].hit, score: identical[0].score, matchedText: sub, exact: true, ambiguous: false, identical: true, tied: [identical[0].hit] }
+    }
     const top = scored[0]
-    // Mehrere gleich gute Treffer unter "exakt" = Raten → Aufrufer behält den getippten Namen
-    const ambiguous = top.score < 100 && scored.filter((x) => x.score === top.score).length > 1
-    return { hit: top.hit, score: top.score, matchedText: sub, exact: start === 0, ambiguous }
+    const tied = scored.filter((x) => x.score === top.score).map((x) => x.hit)
+    // Mehrere gleich gute Treffer = Raten → Aufrufer behält den getippten Namen
+    const ambiguous = top.score < 100 && tied.length > 1
+    return { hit: top.hit, score: top.score, matchedText: sub, exact: start === 0, ambiguous, identical: false, tied }
   }
   return null
+}
+
+const displayNamesOf = (r) => [r.name, r.display_name, r.german, r.english]
+
+function wordSet(s) {
+  return new Set(words(fold(s)).filter((w) => !STOPWORDS.has(w)))
+}
+// gleiches Wort-Set (Reihenfolge egal, Stamm-Vergleich)
+export function sameWords(a, names) {
+  const A = wordSet(a)
+  if (!A.size) return false
+  return names.filter(Boolean).some((n) => {
+    const B = wordSet(n)
+    return B.size === A.size && [...A].every((w) => B.has(w))
+  })
 }
 
 function isGenericName(names) {
