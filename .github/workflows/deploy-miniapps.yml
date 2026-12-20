@@ -131,6 +131,11 @@ jobs:
           bash fitness-dev/.github/scripts/init-plan-gitlinks.sh fitness-dev/apps/plan
           git -C fitness-dev/apps/plan/training/6pack fetch -q origin master
           git -C fitness-dev/apps/plan/training/6pack checkout -q --detach FETCH_HEAD
+          # Eigenes 6Pack-Submodul (training/6pack) auf master; Tailwind/Resolver nehmen es vor dem Plan-Fallback.
+          git -C fitness-dev -c http.https://github.com/.extraheader= submodule update --init training/6pack
+          git -C fitness-dev/training/6pack -c http.https://github.com/.extraheader= fetch -q origin master
+          git -C fitness-dev/training/6pack checkout -q --detach FETCH_HEAD
+          test -f fitness-dev/training/6pack/catalogContent.mjs
           git clone --depth 1 --branch master https://github.com/Vital-OS/relax-dev.git relax-dev
           git -C fitness-dev/apps/kb fetch -q origin main
           git -C fitness-dev/apps/kb checkout -q --detach FETCH_HEAD
