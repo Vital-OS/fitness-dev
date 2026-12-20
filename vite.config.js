@@ -32,8 +32,9 @@ function siblingDir(devName, appName) {
 // Learn gehört zu Fitness; Relax bleibt ein Nachbar-Checkout.
 function resolveCrossAppAliases() {
   return {
-    // Training-SOT: plan-*/training/6pack; Legacy-Sibling nur Fallback.
+    // 6Pack: eigenes Submodul training/6pack; Plan-/Legacy-Nachbarn nur Fallback.
     '@vos-sixpack': (() => {
+      if (existsSync(resolve(__dirname, 'training/6pack/catalogContent.mjs'))) return resolve(__dirname, 'training/6pack')
       for (const name of ['plan', 'plan-dev', 'plan-app']) {
         const under = resolve(__dirname, '..', name, 'training/6pack')
         if (existsSync(under)) return under

@@ -1,9 +1,11 @@
-// Training-SOT liegt unter plan-dev/training/6pack (Owner 2026-12-02).
-// Fitness und ältere Hosts lösen denselben Pfad über den Plan-Nachbar auf.
+// 6Pack ist ein direktes Submodul von fitness-dev (training/6pack -> Vital-OS/6pack-dev, master).
+// Plan-Nachbarn und Legacy-Checkouts sind nur noch Fallback, falls das Submodul nicht ausgecheckt ist.
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 export function resolveTrainingSixpack(root) {
+  const own = resolve(root, 'training/6pack')
+  if (existsSync(resolve(own, 'catalogContent.mjs'))) return own
   for (const name of ['plan', 'plan-app', 'plan-dev']) {
     const underPlan = resolve(root, '..', name, 'training/6pack')
     if (existsSync(underPlan)) return underPlan
