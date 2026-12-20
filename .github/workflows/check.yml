@@ -83,22 +83,22 @@ jobs:
           done
           bash src/apps/fitness/.github/scripts/init-plan-gitlinks.sh src/apps/plan
 
-      # KB-SOT ist Vital-OS/fitness (in coach-dev nur als Submodul fitness/catalog/kb).
-      - name: Checkout fitness KB (SOT)
-        uses: actions/checkout@v7
-        with:
-          repository: Vital-OS/fitness
-          ref: main
-          path: fitness-kb
-          submodules: recursive
-
-      - name: KB einhängen
+      # KB-SOT ist Vital-OS/fitness: eigenes Submodul fitness/catalog/kb, in der CI auf main-HEAD.
+      # training/6pack (6pack-dev) ebenfalls auf master-HEAD statt gepinntem Commit.
+      - name: KB und 6Pack aus Submodulen auf HEAD
         run: |
           set -euo pipefail
-          mkdir -p src/apps/fitness/fitness/catalog
-          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" src/apps/fitness/fitness/catalog/kb
+          X='http.https://github.com/.extraheader='
+          git -C src/apps/fitness -c "$X" submodule update --init --recursive fitness/catalog/kb training/6pack
+          git -C src/apps/fitness/fitness/catalog/kb -c "$X" fetch -q origin main
+          git -C src/apps/fitness/fitness/catalog/kb checkout -q --detach FETCH_HEAD
+          git -C src/apps/fitness/fitness/catalog/kb -c "$X" submodule update --init --recursive
+          git -C src/apps/fitness/training/6pack -c "$X" fetch -q origin master
+          git -C src/apps/fitness/training/6pack checkout -q --detach FETCH_HEAD
           test -d src/apps/fitness/fitness/catalog/kb/exercises/6pack
-          echo "KB @ $(git -C fitness-kb rev-parse --short HEAD)"
+          test -f src/apps/fitness/training/6pack/catalogContent.mjs
+          echo "KB @ main $(git -C src/apps/fitness/fitness/catalog/kb rev-parse --short HEAD)"
+          echo "6Pack @ master $(git -C src/apps/fitness/training/6pack rev-parse --short HEAD)"
 
       - uses: pnpm/action-setup@v6
         with:
@@ -154,7 +154,7 @@ jobs:
             src/apps/fitness/src/lib/db/shared/nonExercises.generated.js
             src/apps/fitness/src/lib/coachNotesData.generated.js
             src/apps/fitness/src/views/SixPack/sixpackData.generated.js
-          key: kb-data-${{ runner.os }}-${{ hashFiles('fitness-kb/**') }}
+          key: kb-data-${{ runner.os }}-${{ hashFiles('src/apps/fitness/fitness/catalog/kb/**') }}
           restore-keys: kb-data-${{ runner.os }}-
 
       - name: Build Fitness
