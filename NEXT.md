@@ -66,3 +66,4 @@
 
 - Direkte `training/6pack`-Importe und Clip-Worker verwenden denselben Plan-Resolver. Eigener Standalone-Firebase-Build (Vite8) erfolgreich; 6 Resolver-Tests grün.
 - KB-Workflows auf die vom Owner übertragene KB `Vital-OS/fitness` umgestellt. Meta-Tracking: Vital-OS/vitalos#112.
+- [ ] `tailwind.config.cjs`: Fallback auf Plan-6pack (für CI ohne `training/6pack`-Submodul) entfernen, sobald alle Workflows das Submodul sicher auschecken; verwaister Gitlink `video-control` in `6pack-dev` bereinigen.
