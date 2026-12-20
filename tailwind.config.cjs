@@ -17,12 +17,19 @@ function siblingGlob(devName, appName) {
 }
 
 /** @type {import('tailwindcss').Config} */
-// Plan: Nachbar-Checkout. 6Pack/Skills: eigenes Submodul training/6pack (6pack-dev, master).
+// Plan: Nachbar-Checkout. 6Pack/Skills: eigenes Submodul training/6pack (6pack-dev, master), Plan-Checkout nur Fallback.
 function miniAppDir(siblings) {
   if (siblings.includes('6pack-dev')) {
     // Marker-Datei statt Ordner: ein nicht initialisiertes Submodul (CI) ist ein leerer Ordner.
     const localSixpack = path.resolve(__dirname, 'training/6pack')
     if (fs.existsSync(path.join(localSixpack, 'catalogContent.mjs'))) return localSixpack
+    // Fallback (CI ohne initialisiertes Submodul): 6Pack aus dem Plan-Checkout.
+    for (const name of ['plan', 'plan-app', 'plan-dev']) {
+      const under = path.resolve(__dirname, '..', name, 'training/6pack')
+      if (fs.existsSync(under)) return under
+    }
+    const pinnedSixpack = path.resolve(__dirname, 'apps/plan/training/6pack')
+    if (fs.existsSync(pinnedSixpack)) return pinnedSixpack
   }
   for (const name of siblings) {
     const dir = path.resolve(__dirname, "..", name)

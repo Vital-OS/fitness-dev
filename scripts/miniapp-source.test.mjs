@@ -40,7 +40,12 @@ test('Tailwind scans 6pack from its own training/6pack submodule', () => {
       name === 'path'
         ? path
         : {
-            existsSync: (dir) => ['/fixture/plan-dev', '/fixture/fitness-dev/training/6pack', '/fixture/fitness-dev/training/6pack/catalogContent.mjs'].includes(dir),
+            existsSync: (dir) =>
+              [
+                '/fixture/plan-dev',
+                '/fixture/fitness-dev/training/6pack',
+                '/fixture/fitness-dev/training/6pack/catalogContent.mjs',
+              ].includes(dir),
           },
   })
   assert(module.exports.content.includes('/fixture/fitness-dev/training/6pack/**/*.{js,jsx,ts,tsx}'))
@@ -79,7 +84,12 @@ test('Tailwind scans own training/6pack in a suffix-free apps layout', () => {
       name === 'path'
         ? path
         : {
-            existsSync: (dir) => ['/fixture/apps/plan', '/fixture/apps/fitness/training/6pack', '/fixture/apps/fitness/training/6pack/catalogContent.mjs'].includes(dir),
+            existsSync: (dir) =>
+              [
+                '/fixture/apps/plan',
+                '/fixture/apps/fitness/training/6pack',
+                '/fixture/apps/fitness/training/6pack/catalogContent.mjs',
+              ].includes(dir),
           },
   })
   assert(module.exports.content.includes('/fixture/apps/fitness/training/6pack/**/*.{js,jsx,ts,tsx}'))
