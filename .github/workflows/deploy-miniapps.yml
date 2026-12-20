@@ -139,8 +139,10 @@ jobs:
           git clone --depth 1 --branch master https://github.com/Vital-OS/relax-dev.git relax-dev
           git -C fitness-dev/apps/kb fetch -q origin main
           git -C fitness-dev/apps/kb checkout -q --detach FETCH_HEAD
-          mkdir -p fitness-dev/fitness/catalog
-          ln -sfn "$GITHUB_WORKSPACE/fitness-dev/apps/kb" fitness-dev/fitness/catalog/kb
+          git -C fitness-dev -c http.https://github.com/.extraheader= submodule update --init --recursive fitness/catalog/kb
+          git -C fitness-dev/fitness/catalog/kb -c http.https://github.com/.extraheader= fetch -q origin main
+          git -C fitness-dev/fitness/catalog/kb checkout -q --detach FETCH_HEAD
+          git -C fitness-dev/fitness/catalog/kb -c http.https://github.com/.extraheader= submodule update --init --recursive
           test -d fitness-dev/fitness/catalog/kb/exercises/6pack
           echo "Plan @ master $(git -C fitness-dev/apps/plan rev-parse --short HEAD)"
           echo "6Pack @ master $(git -C fitness-dev/apps/plan/training/6pack rev-parse --short HEAD)"
