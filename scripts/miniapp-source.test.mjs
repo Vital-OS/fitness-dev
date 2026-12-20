@@ -30,7 +30,7 @@ test('Fitness resolves Skills from plan-*/training/6pack', async () => {
   }
 })
 
-test('Tailwind scans plan training without a legacy 6pack checkout', () => {
+test('Tailwind scans 6pack from its own training/6pack submodule', () => {
   const module = { exports: {} }
   const root = '/fixture/fitness-dev'
   vm.runInNewContext(readFileSync(new URL('../tailwind.config.cjs', import.meta.url), 'utf8'), {
@@ -40,10 +40,10 @@ test('Tailwind scans plan training without a legacy 6pack checkout', () => {
       name === 'path'
         ? path
         : {
-            existsSync: (dir) => ['/fixture/plan-dev', '/fixture/plan-dev/training/6pack'].includes(dir),
+            existsSync: (dir) => ['/fixture/plan-dev', '/fixture/fitness-dev/training/6pack'].includes(dir),
           },
   })
-  assert(module.exports.content.includes('/fixture/plan-dev/training/6pack/**/*.{js,jsx,ts,tsx}'))
+  assert(module.exports.content.includes('/fixture/fitness-dev/training/6pack/**/*.{js,jsx,ts,tsx}'))
   assert(!module.exports.content.some((pattern) => /skills-(dev|app)/.test(pattern)))
 })
 
@@ -69,7 +69,7 @@ test('Fitness resolves Skills from suffix-free apps/plan/training/6pack', async 
   }
 })
 
-test('Tailwind scans suffix-free Plan training without legacy checkouts', () => {
+test('Tailwind scans own training/6pack in a suffix-free apps layout', () => {
   const module = { exports: {} }
   const root = '/fixture/apps/fitness'
   vm.runInNewContext(readFileSync(new URL('../tailwind.config.cjs', import.meta.url), 'utf8'), {
@@ -79,10 +79,10 @@ test('Tailwind scans suffix-free Plan training without legacy checkouts', () => 
       name === 'path'
         ? path
         : {
-            existsSync: (dir) => ['/fixture/apps/plan', '/fixture/apps/plan/training/6pack'].includes(dir),
+            existsSync: (dir) => ['/fixture/apps/plan', '/fixture/apps/fitness/training/6pack'].includes(dir),
           },
   })
-  assert(module.exports.content.includes('/fixture/apps/plan/training/6pack/**/*.{js,jsx,ts,tsx}'))
+  assert(module.exports.content.includes('/fixture/apps/fitness/training/6pack/**/*.{js,jsx,ts,tsx}'))
   assert(!module.exports.content.some((pattern) => /skills-(dev|app)/.test(pattern)))
 })
 
