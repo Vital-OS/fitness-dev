@@ -17,18 +17,11 @@ function siblingGlob(devName, appName) {
 }
 
 /** @type {import('tailwindcss').Config} */
-// Plan: Nachbar-Checkout. 6Pack/Skills: plan-*/training/6pack (SOT).
+// Plan: Nachbar-Checkout. 6Pack/Skills: eigenes Submodul training/6pack (6pack-dev, master).
 function miniAppDir(siblings) {
   if (siblings.includes('6pack-dev')) {
-    for (const name of ['plan', 'plan-app', 'plan-dev']) {
-      const under = path.resolve(__dirname, '..', name, 'training/6pack')
-      if (fs.existsSync(under)) return under
-    }
     const localSixpack = path.resolve(__dirname, 'training/6pack')
     if (fs.existsSync(localSixpack)) return localSixpack
-    // Eingebundener Checkout (apps/plan, wie in vite-miniapp-submodules.mjs)
-    const pinnedSixpack = path.resolve(__dirname, 'apps/plan/training/6pack')
-    if (fs.existsSync(pinnedSixpack)) return pinnedSixpack
   }
   for (const name of siblings) {
     const dir = path.resolve(__dirname, "..", name)
