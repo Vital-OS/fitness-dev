@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-19T22:33:06+00:00",
+  "generated_at": "2026-12-20T09:19:34+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-19T22:32:42Z",
+   "pushed_at": "2026-12-20T09:19:09Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "1fc2065d 2026-12-19T23:32:39+01:00"
+   "master_head": "c95cf9a9 2026-12-20T10:19:06+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "1fc2065d76158029e263bf740dc2169c2aa2d68c"
+   "sha": "c95cf9a9df32ed0d24ca11d3aeef4469ad15f039"
   },
   "commits": [
+   {
+    "sha": "c95cf9a9",
+    "date": "2026-12-20T10:19:06+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "Merge pull request #220 from Vital-OS/claude/tailwind-apps-plan"
+   },
+   {
+    "sha": "184c03ce",
+    "date": "2026-12-20T10:17:12+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(build): tailwind.config findet eingebundenen Checkout apps/plan (Deploy master rot)"
+   },
    {
     "sha": "1fc2065d",
     "date": "2026-12-19T23:32:39+01:00",
@@ -132,28 +144,12 @@
     "date": "2026-12-14T11:38:12+01:00",
     "author": "nimmsel23",
     "subject": "Record client workspace and commit title guidance"
-   },
-   {
-    "sha": "88774fa1",
-    "date": "2026-12-14T11:28:14+01:00",
-    "author": "nimmsel23",
-    "subject": "Record client workspace handoff guidance"
-   },
-   {
-    "sha": "87be41a5",
-    "date": "2026-12-14T07:49:48Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "docs: Session-Handoff — vos-training Klienten-App LIVE (#203)"
    }
   ],
   "activity": [
    {
-    "day": "2026-11-29",
-    "n": 0
-   },
-   {
     "day": "2026-11-30",
-    "n": 4
+    "n": 2
    },
    {
     "day": "2026-12-01",
@@ -230,28 +226,22 @@
    {
     "day": "2026-12-19",
     "n": 10
+   },
+   {
+    "day": "2026-12-20",
+    "n": 2
    }
   ],
   "workflows": [
-   {
-    "name": "Live Deploy (Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "queued",
-    "conclusion": null,
-    "created_at": "2026-12-19T22:32:43Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50548374771",
-    "sha": "1fc2065"
-   },
    {
     "name": "Live Deploy (Fitness master)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-19T22:32:42Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50548374672",
-    "sha": "1fc2065"
+    "created_at": "2026-12-20T09:19:10Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50606747702",
+    "sha": "c95cf9a"
    },
    {
     "name": "Check (Fitness)",
@@ -259,19 +249,59 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-19T22:32:42Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50548374649",
-    "sha": "1fc2065"
+    "created_at": "2026-12-20T09:19:10Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50606747636",
+    "sha": "c95cf9a"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
     "event": "check_run",
     "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-20T09:17:36Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50606597763",
+    "sha": "1fc2065"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "claude/tailwind-apps-plan",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-20T09:17:31Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50606589124",
+    "sha": "184c03c"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "claude/tailwind-apps-plan",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-20T09:17:31Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50606589017",
+    "sha": "184c03c"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-20T08:41:39Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50603192524",
+    "sha": "1fc2065"
+   },
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
     "conclusion": "failure",
-    "created_at": "2026-12-19T22:30:31Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50548140913",
-    "sha": "b3f55a8"
+    "created_at": "2026-12-19T22:32:43Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50548374771",
+    "sha": "1fc2065"
    },
    {
     "name": "Check (Fitness)",
@@ -304,16 +334,6 @@
     "sha": "43d1d8b"
    },
    {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-19T20:11:51Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50534264324",
-    "sha": "b3f55a8"
-   },
-   {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/ci-shell-pins-dispatch-fitness",
     "event": "pull_request_target",
@@ -342,16 +362,6 @@
     "created_at": "2026-12-15T07:53:29Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49492087738",
     "sha": "0abb082"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "codex/ci-shell-pins-dispatch-fitness",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-15T07:45:51Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49490919515",
-    "sha": "3b66eca"
    }
   ],
   "issues": [
@@ -359,7 +369,7 @@
     "number": 218,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-12-17T00:06:19Z",
-    "updated_at": "2026-12-19T10:18:48Z",
+    "updated_at": "2026-12-19T22:33:12Z",
     "labels": [
      "dashboard"
     ],
@@ -549,14 +559,14 @@
   "signals": [
    {
     "level": "red",
-    "key": "ci:Org-Bot (PR anlegen & mergen):master",
-    "text": "„Org-Bot (PR anlegen & mergen)“ auf master ist rot (failure, b3f55a8)",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50548140913"
+    "key": "ci:Live Deploy (Mini-Apps je Tab):master",
+    "text": "„Live Deploy (Mini-Apps je Tab)“ auf master ist rot (failure, 1fc2065)",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50548374771"
    },
    {
     "level": "yellow",
     "key": "pr:211",
-    "text": "PR #211 seit 9 Tagen offen: product: Fitness Centre structure, Pages landing and retrospective journal demo",
+    "text": "PR #211 seit 10 Tagen offen: product: Fitness Centre structure, Pages landing and retrospective journal demo",
     "url": "https://github.com/Vital-OS/fitness-dev/pull/211"
    }
   ],
