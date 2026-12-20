@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-20T20:35:57+00:00",
+  "generated_at": "2026-12-20T20:40:07+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-20T20:35:24Z",
+   "pushed_at": "2026-12-20T20:39:36Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "527c1c39 2026-12-20T21:35:21+01:00"
+   "master_head": "03c62ed3 2026-12-20T21:39:33+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "527c1c39fe43361b24ff2496668fd2d8bceec812"
+   "sha": "03c62ed355860b82db1b01ffec7fd91c61f14b74"
   },
   "commits": [
+   {
+    "sha": "03c62ed3",
+    "date": "2026-12-20T21:39:33+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(fitness): fitness/catalog/kb wieder per Symlink (CI), Tailwind prüft Marker statt leerem Submodul-Ordner"
+   },
    {
     "sha": "527c1c39",
     "date": "2026-12-20T21:35:21+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-15T14:09:27+01:00",
     "author": "nimmsel23",
     "subject": "Merge remote-tracking branch 'origin/master' into codex/fitness-ci-submodule-heads"
-   },
-   {
-    "sha": "10657643",
-    "date": "2026-12-15T13:02:29Z",
-    "author": "vitalos-org-bot[bot]",
-    "subject": "ci: Shell-Pin nach grünem Check auf master anstoßen (#214)"
    }
   ],
   "activity": [
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-20",
-    "n": 6
+    "n": 7
    }
   ],
   "workflows": [
@@ -239,9 +239,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-20T20:35:26Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50676707031",
-    "sha": "527c1c3"
+    "created_at": "2026-12-20T20:39:38Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50677135467",
+    "sha": "03c62ed"
    },
    {
     "name": "Live Deploy (Mini-Apps je Tab)",
@@ -249,9 +249,9 @@
     "event": "push",
     "status": "queued",
     "conclusion": null,
-    "created_at": "2026-12-20T20:35:26Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50676707007",
-    "sha": "527c1c3"
+    "created_at": "2026-12-20T20:39:38Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50677135436",
+    "sha": "03c62ed"
    },
    {
     "name": "Live Deploy (Fitness master)",
@@ -259,9 +259,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-20T20:35:26Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50676706990",
-    "sha": "527c1c3"
+    "created_at": "2026-12-20T20:39:38Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50677135418",
+    "sha": "03c62ed"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -332,16 +332,6 @@
     "created_at": "2026-12-19T22:30:27Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50548134565",
     "sha": "43d1d8b"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/ci-shell-pins-dispatch-fitness",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-15T13:02:37Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/49546258267",
-    "sha": "3b66eca"
    }
   ],
   "issues": [
