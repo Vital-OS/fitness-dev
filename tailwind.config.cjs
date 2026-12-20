@@ -26,10 +26,17 @@ function miniAppDir(siblings) {
     }
     const localSixpack = path.resolve(__dirname, 'training/6pack')
     if (fs.existsSync(localSixpack)) return localSixpack
+    // Eingebundener Checkout (apps/plan, wie in vite-miniapp-submodules.mjs)
+    const pinnedSixpack = path.resolve(__dirname, 'apps/plan/training/6pack')
+    if (fs.existsSync(pinnedSixpack)) return pinnedSixpack
   }
   for (const name of siblings) {
     const dir = path.resolve(__dirname, "..", name)
     if (fs.existsSync(dir)) return dir
+  }
+  if (siblings.includes('plan')) {
+    const pinnedPlan = path.resolve(__dirname, 'apps/plan')
+    if (fs.existsSync(pinnedPlan)) return pinnedPlan
   }
   throw new Error(`Mini-App-Checkout fehlt: ${siblings.map((n) => path.resolve(__dirname, "..", n)).join(" | ")}`)
 }
