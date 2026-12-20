@@ -30,7 +30,8 @@ export function miniAppSubmodulePlugin(root = __dirname) {
       local: resolve(root, 'src/views/SixPack'),
       source: sixpackRoot,
     },
-    sixpackRoot && { local: resolve(root, 'training/6pack'), source: sixpackRoot },
+    // Identisch (eigenes Submodul): keine Umleitung nötig — sie würde ?inline/?raw-Queries verlieren.
+    sixpackRoot && resolve(root, 'training/6pack') !== sixpackRoot && { local: resolve(root, 'training/6pack'), source: sixpackRoot },
     skillsRoot && {
       local: resolve(root, 'src/views/Skills'),
       source: skillsRoot,
