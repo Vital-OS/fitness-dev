@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-20T20:58:06+00:00",
+  "generated_at": "2026-12-20T21:54:36+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-20T20:57:39Z",
+   "pushed_at": "2026-12-20T21:53:55Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,31 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "07b84337 2026-12-20T21:57:36+01:00"
+   "master_head": "90adbf1b 2026-12-20T22:53:53+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "07b843373bc926d93bb6677145b8f4561234a7d9"
+   "sha": "90adbf1bbc51f8e8f7ce6f266da9ff27c7d1af51"
   },
   "commits": [
+   {
+    "sha": "90adbf1b",
+    "date": "2026-12-20T22:53:53+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "Merge pull request #221 from Vital-OS/kb-submodule"
+   },
+   {
+    "sha": "d91395f3",
+    "date": "2026-12-20T22:51:49+01:00",
+    "author": "nimmsel23",
+    "subject": "ci(fitness): training/6pack nicht rekursiv initialisieren (verwaister Gitlink video-control in 6pack-dev)"
+   },
+   {
+    "sha": "bbadcf6d",
+    "date": "2026-12-20T22:49:47+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(fitness): fitness/catalog/kb als echtes Submodul, CI nimmt KB (main) und training/6pack (master) per HEAD statt Symlink"
+   },
    {
     "sha": "07b84337",
     "date": "2026-12-20T21:57:36+01:00",
@@ -126,30 +144,12 @@
     "date": "2026-12-19T19:52:42+01:00",
     "author": "nimmsel23",
     "subject": "fix(search): jeder Katalogeintrag ist eigene Übung — kein Abschneiden, y-Plural, identisches Wortset"
-   },
-   {
-    "sha": "3a72abcf",
-    "date": "2026-12-19T19:46:11+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(search): Apostroph, Teilstring ab 5 Zeichen, pickConfidentHit für Freitext-Logs"
-   },
-   {
-    "sha": "3ecea88f",
-    "date": "2026-12-19T18:44:22+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(search): Übungssuche wortweise mit Stamm, Teiltreffer nur ohne volle Treffer"
-   },
-   {
-    "sha": "b3f55a83",
-    "date": "2026-12-17T01:05:25+01:00",
-    "author": "nimmsel23",
-    "subject": "Merge branch 'codex/fitness-ci-submodule-heads'"
    }
   ],
   "activity": [
    {
     "day": "2026-11-30",
-    "n": 2
+    "n": 0
    },
    {
     "day": "2026-12-01",
@@ -229,19 +229,19 @@
    },
    {
     "day": "2026-12-20",
-    "n": 9
+    "n": 12
    }
   ],
   "workflows": [
    {
-    "name": "Live Deploy (Mini-Apps je Tab)",
+    "name": "Live Deploy (Fitness master)",
     "branch": "master",
     "event": "push",
-    "status": "queued",
+    "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-20T20:57:41Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50678992264",
-    "sha": "07b8433"
+    "created_at": "2026-12-20T21:53:56Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50684981573",
+    "sha": "90adbf1"
    },
    {
     "name": "Check (Fitness)",
@@ -249,19 +249,59 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-20T20:57:41Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50678992211",
+    "created_at": "2026-12-20T21:53:56Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50684981551",
+    "sha": "90adbf1"
+   },
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-20T21:53:56Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50684981518",
+    "sha": "90adbf1"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "check_run",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-20T21:51:58Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50684773472",
     "sha": "07b8433"
    },
    {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-20T20:57:41Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50678992200",
-    "sha": "07b8433"
+    "name": "Preview (Fitness dev)",
+    "branch": "kb-submodule",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-20T21:51:57Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50684771393",
+    "sha": "d91395f"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "kb-submodule",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-20T21:51:57Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50684771323",
+    "sha": "d91395f"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "kb-submodule",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-20T21:51:55Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50684768839",
+    "sha": "d91395f"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -271,16 +311,6 @@
     "conclusion": "success",
     "created_at": "2026-12-20T19:32:43Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50670149767",
-    "sha": "c95cf9a"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-20T19:21:15Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50668923264",
     "sha": "c95cf9a"
    },
    {
