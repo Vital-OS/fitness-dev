@@ -89,7 +89,8 @@ jobs:
         run: |
           set -euo pipefail
           X='http.https://github.com/.extraheader='
-          git -C src/apps/fitness -c "$X" submodule update --init --recursive fitness/catalog/kb training/6pack
+          git -C src/apps/fitness -c "$X" submodule update --init training/6pack
+          git -C src/apps/fitness -c "$X" submodule update --init --recursive fitness/catalog/kb
           git -C src/apps/fitness/fitness/catalog/kb -c "$X" fetch -q origin main
           git -C src/apps/fitness/fitness/catalog/kb checkout -q --detach FETCH_HEAD
           git -C src/apps/fitness/fitness/catalog/kb -c "$X" submodule update --init --recursive
