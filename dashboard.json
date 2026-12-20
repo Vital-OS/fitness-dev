@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-20T20:51:11+00:00",
+  "generated_at": "2026-12-20T20:58:06+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-20T20:50:48Z",
+   "pushed_at": "2026-12-20T20:57:39Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "281ae87a 2026-12-20T21:50:45+01:00"
+   "master_head": "07b84337 2026-12-20T21:57:36+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "281ae87a637266923e53982d041a66291234d9d7"
+   "sha": "07b843373bc926d93bb6677145b8f4561234a7d9"
   },
   "commits": [
+   {
+    "sha": "07b84337",
+    "date": "2026-12-20T21:57:36+01:00",
+    "author": "nimmsel23",
+    "subject": "ci(fitness): training/6pack-Submodul in den Deploy-Workflows auf master auschecken"
+   },
    {
     "sha": "281ae87a",
     "date": "2026-12-20T21:50:45+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-17T01:05:25+01:00",
     "author": "nimmsel23",
     "subject": "Merge branch 'codex/fitness-ci-submodule-heads'"
-   },
-   {
-    "sha": "f265d538",
-    "date": "2026-12-15T14:52:36+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(dev): Vite auf 127.0.0.1:5173 und altes frontend/ entfernen"
    }
   ],
   "activity": [
@@ -229,19 +229,19 @@
    },
    {
     "day": "2026-12-20",
-    "n": 8
+    "n": 9
    }
   ],
   "workflows": [
    {
-    "name": "Live Deploy (Fitness master)",
+    "name": "Live Deploy (Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
+    "status": "queued",
     "conclusion": null,
-    "created_at": "2026-12-20T20:50:50Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50678300165",
-    "sha": "281ae87"
+    "created_at": "2026-12-20T20:57:41Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50678992264",
+    "sha": "07b8433"
    },
    {
     "name": "Check (Fitness)",
@@ -249,19 +249,19 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-20T20:50:50Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50678300127",
-    "sha": "281ae87"
+    "created_at": "2026-12-20T20:57:41Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50678992211",
+    "sha": "07b8433"
    },
    {
-    "name": "Live Deploy (Mini-Apps je Tab)",
+    "name": "Live Deploy (Fitness master)",
     "branch": "master",
     "event": "push",
-    "status": "queued",
+    "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-20T20:50:50Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50678300095",
-    "sha": "281ae87"
+    "created_at": "2026-12-20T20:57:41Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50678992200",
+    "sha": "07b8433"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
