@@ -20,8 +20,9 @@ function siblingGlob(devName, appName) {
 // Plan: Nachbar-Checkout. 6Pack/Skills: eigenes Submodul training/6pack (6pack-dev, master).
 function miniAppDir(siblings) {
   if (siblings.includes('6pack-dev')) {
+    // Marker-Datei statt Ordner: ein nicht initialisiertes Submodul (CI) ist ein leerer Ordner.
     const localSixpack = path.resolve(__dirname, 'training/6pack')
-    if (fs.existsSync(localSixpack)) return localSixpack
+    if (fs.existsSync(path.join(localSixpack, 'catalogContent.mjs'))) return localSixpack
   }
   for (const name of siblings) {
     const dir = path.resolve(__dirname, "..", name)

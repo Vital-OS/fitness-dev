@@ -10,7 +10,3 @@
 	path = training/6pack
 	url = https://github.com/Vital-OS/6pack-dev.git
 	branch = master
-[submodule "fitness/catalog/kb"]
-	path = fitness/catalog/kb
-	url = https://github.com/Vital-OS/fitness.git
-	branch = main
