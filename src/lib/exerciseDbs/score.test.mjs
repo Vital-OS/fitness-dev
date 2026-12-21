@@ -209,3 +209,18 @@ test('donorQueries: ganzer Text zuerst, dann Teilphrasen', () => {
   assert.equal(q[0], 'abwechselnde bizeps curls')
   assert.ok(q.includes('bizeps curls'))
 })
+
+test('Getrennt/zusammen: "Hammer curls" = "Hammercurls", nicht Cross-Body (Pulse 18.12.)', () => {
+  const cands = [
+    { id: 'wger_272', name: 'Hammercurls' },
+    { id: 'yuhonas_hammer_curls', name: 'Dumbbell Cross Body Hammer Curl', display_name: 'Kurzhantel-Kreuzkörper-Hammercurls' },
+    { id: 'wger_275', name: 'Hammercurls am Seil' },
+  ]
+  for (const q of ['Hammer curls', 'Hammer curl', 'hammer-curls']) {
+    const r = pickConfidentHit(q, cands)
+    assert.equal(r.hit.id, 'wger_272', q)
+    assert.equal(r.identical, true, q)
+  }
+  assert.equal(scoreNames('Pull up', ['Pull-Up']), 100)
+  assert.ok(scoreNames('Hammer curls', ['Kurzhantel-Kreuzkörper-Hammercurls']) < 100)
+})

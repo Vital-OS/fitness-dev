@@ -63,6 +63,10 @@ const STOPWORDS = new Set(['an', 'am', 'im', 'in', 'mit', 'der', 'die', 'das', '
 // Zu unspezifisch, um allein einen Teiltreffer zu tragen.
 const GENERIC = new Set(['machine', 'maschine', 'geraet', 'uebung', 'exercise'].map(stem).map(canon))
 
+// Ohne Trennzeichen, nur das Ende gestemmt: "hammer curls" → "hammercurl", "hammercurls" → "hammercurl".
+// (Wörter einzeln zu stemmen ergäbe "hamm"+"curl" ≠ "hammercurl".)
+const squash = (folded) => stem(folded.replace(/[^a-z0-9]/g, ''))
+
 function matchToken(token, hayWords, hayFolded) {
   // 2 = Wortstamm gleich, 1 = Wortanfang / Teil eines Kompositums, 0 = nein
   if (hayWords.includes(token)) return 2
@@ -81,6 +85,9 @@ export function scoreNames(query, names) {
   if (hays.length === 0) return 0
 
   if (hays.some((h) => h === qn)) return 100
+  // Dieselbe Übung, nur getrennt/zusammen geschrieben ("Hammer curls" = "Hammercurls", "Pull up" = "Pull-Up")
+  const qs = squash(qn)
+  if (qs.length >= 5 && hays.some((h) => squash(h) === qs)) return 100
   if (hays.some((h) => h.startsWith(qn))) return 80
 
   const rawTokens = qn.split(' ').filter(Boolean).map(stem).map(canon)
@@ -229,7 +236,9 @@ function wordSet(s) {
 export function sameWords(a, names) {
   const A = wordSet(a)
   if (!A.size) return false
+  const as = squash(fold(a))
   return names.filter(Boolean).some((n) => {
+    if (as.length >= 5 && squash(fold(n)) === as) return true
     const B = wordSet(n)
     return B.size === A.size && [...A].every((w) => B.has(w))
   })
