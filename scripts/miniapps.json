@@ -1,18 +1,6 @@
 {
-  "_note": "SSOT der Solo-Mini-Apps aus fitness-dev (je Tab). Genutzt von vite.config.js (Stubs), scripts/build-miniapp.mjs, stamp-training.mjs und .github/workflows/deploy-miniapps.yml. Neue App: Eintrag hier + .env.<id> (VITE_SOLO_TAB) + Hosting-Target <id> in firebase.json/.firebaserc + Icon in scripts/solo-icons.py. learn/plan/6pack/skills haben eigene Repos bzw. Sites und stehen nicht hier. Apps mit kind:\"static\" (z. B. training = Klienten-App) haben keine Tab/keep/.env — sie bauen ihre eigene Quelle im Feld dir über scripts/build-static-app.mjs.",
+  "_note": "SSOT der Solo-Mini-Apps aus fitness-dev (je Tab). Genutzt von vite.config.js (Stubs), scripts/build-miniapp.mjs, stamp-training.mjs und .github/workflows/deploy-miniapps.yml. Neue App: Eintrag hier + .env.<id> (VITE_SOLO_TAB) + Hosting-Target <id> in firebase.json/.firebaserc + Icon in scripts/solo-icons.py. learn/plan/6pack/skills haben eigene Repos bzw. Sites und stehen nicht hier. vos-training gehört zu training-dev.",
   "apps": [
-    {
-      "id": "training",
-      "kind": "static",
-      "dir": "client-plan",
-      "site": "vos-training",
-      "name": "Mein Training",
-      "short": "Training",
-      "start": "/",
-      "description": "Dein Trainingsplan von deinem Coach — Klienten-App, simpel auf dem Handy",
-      "accent": "#35c2ac",
-      "paths": ["client-plan/"]
-    },
     {
       "id": "logbuch",
       "tab": "session",
