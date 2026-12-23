@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-22T12:05:32+00:00",
+  "generated_at": "2026-12-23T11:50:12+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-21T12:19:01Z",
+   "pushed_at": "2026-12-22T15:27:25Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -148,10 +148,6 @@
   ],
   "activity": [
    {
-    "day": "2026-12-02",
-    "n": 0
-   },
-   {
     "day": "2026-12-03",
     "n": 3
    },
@@ -230,6 +226,10 @@
    {
     "day": "2026-12-22",
     "n": 0
+   },
+   {
+    "day": "2026-12-23",
+    "n": 0
    }
   ],
   "workflows": [
@@ -239,8 +239,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-22T07:58:59Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/51005578544",
+    "created_at": "2026-12-23T08:49:27Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/51290651349",
     "sha": "bb26243"
    },
    {
@@ -249,9 +249,39 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-22T07:54:32Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/51004850998",
+    "created_at": "2026-12-23T08:40:53Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/51289065381",
     "sha": "bb26243"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "codex/isolate-training-deploy",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-22T15:27:47Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/51095865460",
+    "sha": "4b7ea3f"
+   },
+   {
+    "name": "Preview (Fitness dev)",
+    "branch": "codex/isolate-training-deploy",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-22T15:27:47Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/51095865384",
+    "sha": "4b7ea3f"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/isolate-training-deploy",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-22T15:27:47Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/51095865281",
+    "sha": "4b7ea3f"
    },
    {
     "name": "Live Deploy (Fitness master)",
@@ -522,6 +552,18 @@
   ],
   "pulls": [
    {
+    "number": 224,
+    "title": "fix(training): Mein Training aus den Fitness-Deploys herauslösen",
+    "created_at": "2026-12-22T15:27:42Z",
+    "updated_at": "2026-12-22T15:29:37Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fitness-dev/pull/224",
+    "author": "vitalos-org-bot[bot]",
+    "head": "codex/isolate-training-deploy",
+    "base": "master",
+    "draft": true
+   },
+   {
     "number": 211,
     "title": "product: Fitness Centre structure, Pages landing and retrospective journal demo",
     "created_at": "2026-12-10T13:32:01Z",
@@ -559,7 +601,7 @@
    {
     "level": "yellow",
     "key": "pr:211",
-    "text": "PR #211 seit 12 Tagen offen: product: Fitness Centre structure, Pages landing and retrospective journal demo",
+    "text": "PR #211 seit 13 Tagen offen: product: Fitness Centre structure, Pages landing and retrospective journal demo",
     "url": "https://github.com/Vital-OS/fitness-dev/pull/211"
    }
   ],
