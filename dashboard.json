@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-25T11:47:51+00:00",
+  "generated_at": "2026-12-26T11:15:56+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-24T11:56:30Z",
+   "pushed_at": "2026-12-25T11:47:58Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -148,12 +148,8 @@
   ],
   "activity": [
    {
-    "day": "2026-12-05",
-    "n": 13
-   },
-   {
     "day": "2026-12-06",
-    "n": 4
+    "n": 1
    },
    {
     "day": "2026-12-07",
@@ -230,6 +226,10 @@
    {
     "day": "2026-12-25",
     "n": 0
+   },
+   {
+    "day": "2026-12-26",
+    "n": 0
    }
   ],
   "workflows": [
@@ -239,8 +239,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-25T09:03:12Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/51759775220",
+    "created_at": "2026-12-26T08:41:51Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/51923273502",
     "sha": "bb26243"
    },
    {
@@ -249,8 +249,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-25T08:53:26Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/51758537354",
+    "created_at": "2026-12-26T08:31:07Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/51922133576",
     "sha": "bb26243"
    },
    {
@@ -601,7 +601,7 @@
    {
     "level": "yellow",
     "key": "pr:211",
-    "text": "PR #211 seit 15 Tagen offen: product: Fitness Centre structure, Pages landing and retrospective journal demo",
+    "text": "PR #211 seit 16 Tagen offen: product: Fitness Centre structure, Pages landing and retrospective journal demo",
     "url": "https://github.com/Vital-OS/fitness-dev/pull/211"
    }
   ],
