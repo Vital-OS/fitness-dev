@@ -1,4 +1,4 @@
-# Solo-Mini-Apps aus fitness-dev, je Tab eine App (vos-training, vos-logbuch, vos-review, vos-atlas,
+# Solo-Mini-Apps aus fitness-dev, je Tab eine App (vos-logbuch, vos-review, vos-atlas,
 # vos-touren, vos-setup, vos-anamnese, vos-fokus). SSOT ist scripts/miniapps.json: Eintrag je App mit
 # Tab, Hosting-Site und den View-Ordnern, die sie betreffen. Gebaut wird mit
 # `pnpm run build:miniapp <id>` (vite --mode <id>, die anderen Views sind per soloStubPlugin ausgestubbt).
