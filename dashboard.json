@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T18:19:39+00:00",
+  "generated_at": "2026-12-27T18:36:55+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-27T18:19:04Z",
+   "pushed_at": "2026-12-27T18:36:34Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "06bb689a 2026-12-27T19:19:02+01:00"
+   "master_head": "c2ed575e 2026-12-27T19:36:31+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "06bb689a9f68dec1454f797eca6bfa1fab14ef02"
+   "sha": "c2ed575e1f99821278e51d604ab9f04c5d8adc70"
   },
   "commits": [
+   {
+    "sha": "c2ed575e",
+    "date": "2026-12-27T19:36:31+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "Merge pull request #230 from Vital-OS/codex/training-hosting-owner"
+   },
+   {
+    "sha": "40ff1b46",
+    "date": "2026-12-27T19:33:47+01:00",
+    "author": "nimmsel23",
+    "subject": "portal: scripts/portal.mjs auf aktuelle vos-portal-Version (Meta-Quelle scripts/vos-portal.mjs)"
+   },
    {
     "sha": "06bb689a",
     "date": "2026-12-27T19:19:02+01:00",
@@ -62,6 +74,12 @@
     "subject": "feat(sessions): Weiche auf lokale coach-api, wenn Firebase nicht erreichbar ist"
    },
    {
+    "sha": "48663183",
+    "date": "2026-12-22T16:21:07+01:00",
+    "author": "nimmsel23",
+    "subject": "fix(training): Mein Training aus den Fitness-Deploys herauslösen"
+   },
+   {
     "sha": "bb26243c",
     "date": "2026-12-21T13:14:59+01:00",
     "author": "nimmsel23",
@@ -72,6 +90,12 @@
     "date": "2026-12-21T13:10:36+01:00",
     "author": "nimmsel23",
     "subject": "fix(search): 'Hammer curls' = 'Hammercurls' (getrennt/zusammen), nicht Cross-Body"
+   },
+   {
+    "sha": "f408e8ce",
+    "date": "2026-12-20T23:09:28+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: auto-update NEXT.md (pre-compact)"
    },
    {
     "sha": "90adbf1b",
@@ -120,30 +144,6 @@
     "date": "2026-12-20T21:29:01+01:00",
     "author": "nimmsel23",
     "subject": "feat(fitness): Vital-OS/fitness als Submodul fitness/catalog/kb, Resolver ohne Identitäts-Umleitung"
-   },
-   {
-    "sha": "c31d20a1",
-    "date": "2026-12-20T21:24:12+01:00",
-    "author": "nimmsel23",
-    "subject": "chore(fitness): Tailwind scannt 6pack nur noch aus dem eigenen Submodul training/6pack"
-   },
-   {
-    "sha": "afa99bb6",
-    "date": "2026-12-20T21:22:16+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(fitness): 6pack-dev als direktes Submodul training/6pack (master), Resolver bevorzugt es"
-   },
-   {
-    "sha": "c95cf9a9",
-    "date": "2026-12-20T10:19:06+01:00",
-    "author": "Daniel Nimmrichter",
-    "subject": "Merge pull request #220 from Vital-OS/claude/tailwind-apps-plan"
-   },
-   {
-    "sha": "184c03ce",
-    "date": "2026-12-20T10:17:12+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(build): tailwind.config findet eingebundenen Checkout apps/plan (Deploy master rot)"
    }
   ],
   "activity": [
@@ -201,7 +201,7 @@
    },
    {
     "day": "2026-12-20",
-    "n": 12
+    "n": 13
    },
    {
     "day": "2026-12-21",
@@ -209,7 +209,7 @@
    },
    {
     "day": "2026-12-22",
-    "n": 0
+    "n": 1
    },
    {
     "day": "2026-12-23",
@@ -229,7 +229,7 @@
    },
    {
     "day": "2026-12-27",
-    "n": 6
+    "n": 8
    }
   ],
   "workflows": [
@@ -239,19 +239,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T18:19:05Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52151349837",
-    "sha": "06bb689"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-27T18:19:05Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52151349699",
-    "sha": "06bb689"
+    "created_at": "2026-12-27T18:36:35Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52153511334",
+    "sha": "c2ed575"
    },
    {
     "name": "Live Deploy (Mini-Apps je Tab)",
@@ -259,9 +249,19 @@
     "event": "push",
     "status": "queued",
     "conclusion": null,
-    "created_at": "2026-12-27T18:19:05Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52151349689",
-    "sha": "06bb689"
+    "created_at": "2026-12-27T18:36:35Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52153511329",
+    "sha": "c2ed575"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-27T18:36:35Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52153511304",
+    "sha": "c2ed575"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -269,9 +269,39 @@
     "event": "check_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-27T18:00:41Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52149034358",
-    "sha": "adeb1b6"
+    "created_at": "2026-12-27T18:34:08Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52153209226",
+    "sha": "06bb689"
+   },
+   {
+    "name": "Preview (Fitness dev)",
+    "branch": "codex/training-hosting-owner",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T18:34:03Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52153198159",
+    "sha": "40ff1b4"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/training-hosting-owner",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T18:34:03Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52153198091",
+    "sha": "40ff1b4"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "codex/training-hosting-owner",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T18:34:02Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52153198028",
+    "sha": "40ff1b4"
    },
    {
     "name": "Check (Fitness)",
@@ -603,8 +633,7 @@
    "https://vos-logbuch.web.app",
    "https://vos-review.web.app",
    "https://vos-setup.web.app",
-   "https://vos-touren.web.app",
-   "https://vos-training.web.app"
+   "https://vos-touren.web.app"
   ],
   "app_links": {
    "live": "https://learn-vos.web.app",
