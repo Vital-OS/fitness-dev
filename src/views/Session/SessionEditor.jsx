@@ -21,6 +21,7 @@ import ActivityAddon from './ActivityAddon';
 import ActivityAddonHistory from './ActivityAddonHistory.jsx';
 import SessionToast from './SessionToast.jsx';
 import SessionSaveFab from './SessionSaveFab.jsx';
+import { RestTimerProvider } from './RestTimer.jsx';
 import WorkoutSummarySheet from './WorkoutSummarySheet.jsx';
 import SessionSidebar from './SessionSidebar';
 import { normalizeSessionGate, sessionGateTimeToHHMM, buildManualSessionGate, estimateDurationMinutes } from '../../lib/sessionGate.js';
@@ -233,6 +234,7 @@ export default function SessionEditor({
     // den darüber schwebenden Save-FAB (bottom 6rem + Safe-Area, 56px hoch)
     // freihalten, sonst klebt der letzte Block ("Details & Notizen") unter
     // beiden. env() nur per inline-style möglich.
+    <RestTimerProvider>
     <div style={{ paddingBottom: 'calc(10rem + env(safe-area-inset-bottom))' }}>
       {/* Sticky header — DateStrip/SessionSwitcher/hint/ModeSwitcher merged into one calm unit */}
       <SessionHeader
@@ -397,5 +399,6 @@ export default function SessionEditor({
         skillsDesign={skillsDesign}
       />
     </div>
+    </RestTimerProvider>
   );
 }
