@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T18:36:55+00:00",
+  "generated_at": "2026-12-27T23:04:52+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-27T18:36:34Z",
+   "pushed_at": "2026-12-27T23:04:28Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "c2ed575e 2026-12-27T19:36:31+01:00"
+   "master_head": "6e4eb131 2026-12-28T00:04:25+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "c2ed575e1f99821278e51d604ab9f04c5d8adc70"
+   "sha": "6e4eb131447380200f2f0ba512dc9178c96ac752"
   },
   "commits": [
+   {
+    "sha": "6e4eb131",
+    "date": "2026-12-28T00:04:25+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "Merge pull request #231 from Vital-OS/fix/6pack-pin-gitmodules"
+   },
+   {
+    "sha": "a9191683",
+    "date": "2026-12-28T00:02:14+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(6pack): Pin auf 6pack-dev master (f6f3294) — behebt rekursives submodule update (video-control ohne .gitmodules)"
+   },
    {
     "sha": "c2ed575e",
     "date": "2026-12-27T19:36:31+01:00",
@@ -132,18 +144,6 @@
     "date": "2026-12-20T21:39:33+01:00",
     "author": "nimmsel23",
     "subject": "fix(fitness): fitness/catalog/kb wieder per Symlink (CI), Tailwind prüft Marker statt leerem Submodul-Ordner"
-   },
-   {
-    "sha": "527c1c39",
-    "date": "2026-12-20T21:35:21+01:00",
-    "author": "nimmsel23",
-    "subject": "test(fitness): Tailwind-Tests auf eigenes Submodul training/6pack umgestellt"
-   },
-   {
-    "sha": "18123928",
-    "date": "2026-12-20T21:29:01+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(fitness): Vital-OS/fitness als Submodul fitness/catalog/kb, Resolver ohne Identitäts-Umleitung"
    }
   ],
   "activity": [
@@ -239,19 +239,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T18:36:35Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52153511334",
-    "sha": "c2ed575"
-   },
-   {
-    "name": "Live Deploy (Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "queued",
-    "conclusion": null,
-    "created_at": "2026-12-27T18:36:35Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52153511329",
-    "sha": "c2ed575"
+    "created_at": "2026-12-27T23:04:29Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52185407955",
+    "sha": "6e4eb13"
    },
    {
     "name": "Check (Fitness)",
@@ -259,9 +249,9 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T18:36:35Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52153511304",
-    "sha": "c2ed575"
+    "created_at": "2026-12-27T23:04:29Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52185407907",
+    "sha": "6e4eb13"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -269,9 +259,49 @@
     "event": "check_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-27T18:34:08Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52153209226",
-    "sha": "06bb689"
+    "created_at": "2026-12-27T23:02:33Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52185174729",
+    "sha": "c2ed575"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "fix/6pack-pin-gitmodules",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T23:02:28Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52185164656",
+    "sha": "a919168"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "fix/6pack-pin-gitmodules",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T23:02:27Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52185164390",
+    "sha": "a919168"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T21:23:16Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52173556221",
+    "sha": "c2ed575"
+   },
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T18:36:35Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52153511329",
+    "sha": "c2ed575"
    },
    {
     "name": "Preview (Fitness dev)",
@@ -392,46 +422,6 @@
     "created_at": "2026-12-27T17:20:29Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52144156984",
     "sha": "0c90dbd"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T16:54:59Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52140971947",
-    "sha": "bb26243"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "codex/isolate-training-deploy",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-22T15:27:47Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/51095865460",
-    "sha": "4b7ea3f"
-   },
-   {
-    "name": "Preview (Fitness dev)",
-    "branch": "codex/isolate-training-deploy",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-22T15:27:47Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/51095865384",
-    "sha": "4b7ea3f"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/isolate-training-deploy",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-22T15:27:47Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/51095865281",
-    "sha": "4b7ea3f"
    }
   ],
   "issues": [
