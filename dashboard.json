@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T17:38:18+00:00",
+  "generated_at": "2026-12-27T18:19:39+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-27T17:37:56Z",
+   "pushed_at": "2026-12-27T18:19:04Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,25 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "adeb1b69 2026-12-27T18:37:54+01:00"
+   "master_head": "06bb689a 2026-12-27T19:19:02+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "adeb1b69f1d9f996b0dfca742e2b27eebbf809b9"
+   "sha": "06bb689a9f68dec1454f797eca6bfa1fab14ef02"
   },
   "commits": [
+   {
+    "sha": "06bb689a",
+    "date": "2026-12-27T19:19:02+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "Merge pull request #229 from Vital-OS/feat/session-zeit-saetze"
+   },
+   {
+    "sha": "eba019ce",
+    "date": "2026-12-27T19:00:04+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(session): Zeit-Sätze mit Stoppuhr und Pausen-Timer"
+   },
    {
     "sha": "adeb1b69",
     "date": "2026-12-27T18:37:54+01:00",
@@ -132,18 +144,6 @@
     "date": "2026-12-20T10:17:12+01:00",
     "author": "nimmsel23",
     "subject": "fix(build): tailwind.config findet eingebundenen Checkout apps/plan (Deploy master rot)"
-   },
-   {
-    "sha": "1fc2065d",
-    "date": "2026-12-19T23:32:39+01:00",
-    "author": "Daniel Nimmrichter",
-    "subject": "Merge pull request #219 from Vital-OS/worktree-exercise-search-ranking"
-   },
-   {
-    "sha": "43d1d8b2",
-    "date": "2026-12-19T23:30:21+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(build): KB-Auflösung bevorzugt Checkout mit yuhonas-Vendordaten"
    }
   ],
   "activity": [
@@ -229,19 +229,29 @@
    },
    {
     "day": "2026-12-27",
-    "n": 4
+    "n": 6
    }
   ],
   "workflows": [
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-27T18:19:05Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52151349837",
+    "sha": "06bb689"
+   },
    {
     "name": "Check (Fitness)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T17:37:57Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52146309307",
-    "sha": "adeb1b6"
+    "created_at": "2026-12-27T18:19:05Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52151349699",
+    "sha": "06bb689"
    },
    {
     "name": "Live Deploy (Mini-Apps je Tab)",
@@ -249,19 +259,9 @@
     "event": "push",
     "status": "queued",
     "conclusion": null,
-    "created_at": "2026-12-27T17:37:57Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52146309303",
-    "sha": "adeb1b6"
-   },
-   {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-27T17:37:57Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52146309198",
-    "sha": "adeb1b6"
+    "created_at": "2026-12-27T18:19:05Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52151349689",
+    "sha": "06bb689"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -269,9 +269,39 @@
     "event": "check_run",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-27T17:35:43Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52146043356",
-    "sha": "ad76eb4"
+    "created_at": "2026-12-27T18:00:41Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52149034358",
+    "sha": "adeb1b6"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "feat/session-zeit-saetze",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T18:00:34Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52149018513",
+    "sha": "eba019c"
+   },
+   {
+    "name": "Preview (Fitness dev)",
+    "branch": "feat/session-zeit-saetze",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T18:00:34Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52149017931",
+    "sha": "eba019c"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "feat/session-zeit-saetze",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-27T18:00:34Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52149017885",
+    "sha": "eba019c"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -372,69 +402,27 @@
     "created_at": "2026-12-22T15:27:47Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/51095865281",
     "sha": "4b7ea3f"
-   },
-   {
-    "name": "Preview (Fitness dev)",
-    "branch": "claude/suche-getrennt-zusammen",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-21T12:12:51Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50797981016",
-    "sha": "3e84e3b"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "claude/suche-getrennt-zusammen",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-21T12:12:51Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50797980992",
-    "sha": "3e84e3b"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "claude/suche-getrennt-zusammen",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-21T12:12:51Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50797980964",
-    "sha": "3e84e3b"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "claude/tailwind-apps-plan",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-21T12:11:56Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50797820311",
-    "sha": "3e84e3b"
-   },
-   {
-    "name": "Preview (Fitness dev)",
-    "branch": "claude/tailwind-apps-plan",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-21T12:11:56Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50797820022",
-    "sha": "3e84e3b"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "claude/tailwind-apps-plan",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-21T12:11:53Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/50797811804",
-    "sha": "3e84e3b"
    }
   ],
   "issues": [
+   {
+    "number": 228,
+    "title": "Weiche auf lokale coach-api: Habits, Routinen, Workouts (Rest nach Sessions/Journal)",
+    "created_at": "2026-12-27T17:50:59Z",
+    "updated_at": "2026-12-27T17:50:59Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fitness-dev/issues/228",
+    "author": "nimmdaniel"
+   },
+   {
+    "number": 227,
+    "title": "Fitness-Cloud-Functions in eigenes Repo fitness-functions auslagern",
+    "created_at": "2026-12-27T17:48:40Z",
+    "updated_at": "2026-12-27T17:59:12Z",
+    "labels": [],
+    "url": "https://github.com/Vital-OS/fitness-dev/issues/227",
+    "author": "nimmdaniel"
+   },
    {
     "number": 212,
     "title": "Learn: BodyParts3D-Integration im Build und im 3D-Viewer abnehmen",
