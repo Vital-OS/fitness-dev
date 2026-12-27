@@ -1,0 +1,67 @@
+name: Product demo preview (Fitness)
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'demo/**'
+      - 'docs/demo/**'
+      - 'docs/product/**'
+      - 'demo-session.html'
+      - 'vite.demo.config.mjs'
+      - '.github/workflows/product-demo-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: fitness-dev
+          fetch-depth: 0
+      - uses: actions/checkout@v7
+        with:
+          repository: Vital-OS/plan-dev
+          ref: master
+          path: plan-dev
+      - uses: actions/checkout@v7
+        with:
+          repository: Vital-OS/fitness
+          ref: main
+          path: fitness-kb
+          submodules: recursive
+      - name: Link existing KB source
+        run: |
+          mkdir -p fitness-dev/fitness/catalog
+          ln -sfn "$GITHUB_WORKSPACE/fitness-kb" fitness-dev/fitness/catalog/kb
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.3.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: fitness-dev/pnpm-lock.yaml
+      - name: Install existing build dependencies
+        run: |
+          pnpm --dir fitness-dev install --no-frozen-lockfile
+          pnpm --dir plan-dev install --ignore-scripts --no-frozen-lockfile
+          pnpm --dir plan-dev/training/6pack install --ignore-scripts --no-frozen-lockfile
+      - name: Test demo adapter
+        working-directory: fitness-dev
+        run: node --test demo/core.test.mjs
+      - name: Generate KB data
+        working-directory: fitness-dev
+        run: pnpm run build:kb-data
+        env:
+          KB_DATA_SKIP_PLAN: "1"
+      - name: Build actual Session product demo
+        working-directory: fitness-dev
+        run: node demo/build.mjs
+      - uses: actions/upload-artifact@v6
+        with:
+          name: fitness-product-pages-preview
+          path: fitness-dev/dist-product-pages/
+          if-no-files-found: error
