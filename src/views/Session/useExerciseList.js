@@ -213,7 +213,7 @@ export function useExerciseList({ scheduleAutoSave, showToast, saveRef, setDirty
       if (idx !== i) return ex;
       const last = ex.setsArray[ex.setsArray.length - 1] || {};
       // F01a: neuer Satz startet als Arbeitssatz, RIR leer = unbekannt
-      return { ...ex, setsArray: [...ex.setsArray, { reps: last.reps || '', weight: last.weight || '', setType: 'normal', rir: '' }] };
+      return { ...ex, setsArray: [...ex.setsArray, { reps: last.reps || '', weight: last.weight || '', ...(ex.trackingType === 'duration' ? { duration: last.duration || '' } : {}), setType: 'normal', rir: '' }] };
     }));
     scheduleAutoSave();
   }

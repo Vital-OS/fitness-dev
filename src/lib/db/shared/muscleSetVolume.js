@@ -17,7 +17,7 @@ function positiveNumber(value) {
 }
 
 function hasLoad(set) {
-  return !!set && (positiveNumber(set.reps) > 0 || positiveNumber(set.weight) > 0);
+  return !!set && (positiveNumber(set.reps) > 0 || positiveNumber(set.weight) > 0 || positiveNumber(set.duration) > 0);
 }
 
 function setRows(exercise) {

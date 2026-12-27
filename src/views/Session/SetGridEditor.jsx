@@ -10,9 +10,12 @@
  * orchestrator and passed in as props.
  */
 
-import { useEffect, useRef } from 'react';
-import { Plus, ChevronDown, ChevronUp, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Plus, ChevronDown, ChevronUp, X, Play, Square } from 'lucide-react';
 import { SET_TYPE_LABELS, normalizeSetType } from '../../lib/db/shared/setTypes.js';
+import { createStopwatch, formatElapsed, primeAudio } from '../../lib/clock.js';
+import { useNow } from '../../lib/useNow.js';
+import { useRestTimer, REST_SECONDS } from './RestTimer.jsx';
 
 // F01a: Satztyp-Farben — failure = Arbeit bis zum Versagen (accent), warmup/drop dezenter
 const SET_TYPE_STYLE = {
@@ -23,13 +26,46 @@ const SET_TYPE_STYLE = {
 };
 
 const GRID_COLS = 'grid-cols-[24px_1fr_auto_1fr_44px_24px] sm:grid-cols-[28px_1fr_auto_1fr_40px_28px]';
+// Zeit-Übungen (trackingType 'duration'): Satztyp, Sekunden (+ Stoppuhr), RIR, entfernen.
+const GRID_COLS_TIME = 'grid-cols-[24px_1fr_44px_24px] sm:grid-cols-[28px_1fr_40px_28px]';
 
 export default function SetGridEditor({
   i, setsArr, updateEx, removeSet, addSet, cycleSetType,
   expandHint, patternSummary, isDropSet,
   flashSet, tryExpandReps, stepReps, stepWeight, prevSets = null,
-  exerciseName = '',
+  exerciseName = '', trackingType = 'weight_reps',
 }) {
+  const time = trackingType === 'duration';
+  const cols = time ? GRID_COLS_TIME : GRID_COLS;
+  const { startRest } = useRestTimer();
+
+  // Stoppuhr je Zeit-Satz: läuft ab Start, Stopp füllt die Sekunden und startet die Pause.
+  const [sw, setSw] = useState(null); // { idx, handle }
+  useNow(!!sw);
+  useEffect(() => () => sw?.handle.cancel(), [sw]);
+  function startSw(sIdx) {
+    sw?.handle.cancel();
+    primeAudio();
+    setSw({ idx: sIdx, handle: createStopwatch() });
+  }
+  function stopSw() {
+    if (!sw) return;
+    const seconds = sw.handle.stop();
+    updateEx(i, 'duration', String(seconds), sw.idx);
+    setSw(null);
+    startRest(REST_SECONDS.time);
+  }
+
+  // Kraftsätze: Pause starten, sobald Reps und Gewicht eingetragen sind und ein Feld
+  // verlassen wird, dessen Wert sich geändert hat (kein Start beim bloßen Durchtippen).
+  const focusVal = useRef('');
+  const rememberFocus = (e) => { focusVal.current = e.target.value; };
+  function maybeStartRest(e, set) {
+    if (time || e.target.value === focusVal.current) return;
+    const reps = String(set.reps ?? '').trim();
+    const weight = String(set.weight ?? '').trim();
+    if (reps && weight) startRest(REST_SECONDS.reps);
+  }
   // Enter-Navigation zwischen Satz-Feldern (Tabellen-Kalkulation-artig,
   // statt Browser-Default-Tab-Reihenfolge): Reps → Weight derselben Zeile →
   // Reps der nächsten Zeile, bei der letzten Zeile wird zuerst eine neue
@@ -70,14 +106,14 @@ export default function SetGridEditor({
   function handleRemoveSet(sIdx) {
     if (focusWasInGrid()) {
       const nextIdx = Math.min(sIdx, setsArr.length - 2);
-      if (nextIdx >= 0) pendingFocusRef.current = { idx: nextIdx, field: 'reps' };
+      if (nextIdx >= 0) pendingFocusRef.current = { idx: nextIdx, field: time ? 'duration' : 'reps' };
     }
     removeSet(i, sIdx);
   }
 
   function handleAddSet() {
     if (focusWasInGrid()) {
-      pendingFocusRef.current = { idx: setsArr.length, field: 'reps' };
+      pendingFocusRef.current = { idx: setsArr.length, field: time ? 'duration' : 'reps' };
     }
     addSet(i);
   }
@@ -108,10 +144,10 @@ export default function SetGridEditor({
     e.preventDefault();
     const isLastRow = sIdx === setsArr.length - 1;
     if (!isLastRow) {
-      focusField(sIdx + 1, 'reps');
+      focusField(sIdx + 1, time ? 'duration' : 'reps');
       return;
     }
-    pendingFocusRef.current = { idx: sIdx + 1, field: 'reps' };
+    pendingFocusRef.current = { idx: sIdx + 1, field: time ? 'duration' : 'reps' };
     addSet(i);
   }
 
@@ -131,7 +167,7 @@ export default function SetGridEditor({
   return (
     <div className="px-2 sm:px-3 pb-2 sm:pb-3" ref={containerRef}>
       {/* Pattern / Drop-set banner */}
-      {(expandHint || patternSummary || isDropSet) && (
+      {!time && (expandHint || patternSummary || isDropSet) && (
         <div
           className="flex items-center justify-between gap-2 px-3 py-1.5 mb-2 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all"
           style={{
@@ -157,21 +193,23 @@ export default function SetGridEditor({
       )}
 
       {/* Column headers */}
-      <div className={`grid ${GRID_COLS} gap-1 px-1 mb-1.5`}>
+      <div className={`grid ${cols} gap-1 px-1 mb-1.5`}>
         <span />
         <span
           className="text-[9px] font-black uppercase tracking-widest text-center"
           style={{ color: 'var(--dim)', opacity: 0.4 }}
         >
-          Reps
+          {time ? 'Sek.' : 'Reps'}
         </span>
-        <span />
-        <span
-          className="text-[9px] font-black uppercase tracking-widest text-center"
-          style={{ color: 'var(--dim)', opacity: 0.4 }}
-        >
-          kg
-        </span>
+        {!time && <span />}
+        {!time && (
+          <span
+            className="text-[9px] font-black uppercase tracking-widest text-center"
+            style={{ color: 'var(--dim)', opacity: 0.4 }}
+          >
+            kg
+          </span>
+        )}
         <span
           className="text-[9px] font-black uppercase tracking-widest text-center"
           style={{ color: 'var(--dim)', opacity: 0.4 }}
@@ -192,7 +230,7 @@ export default function SetGridEditor({
           return (
             <div
               key={sIdx}
-              className={`grid ${GRID_COLS} items-center gap-1 animate-in slide-in-from-left-1 duration-150`}
+              className={`grid ${cols} items-center gap-1 animate-in slide-in-from-left-1 duration-150`}
             >
               {/* Set label + Satztyp-Chip (Klick zyklisch normal → warmup → drop → failure) */}
               <button
@@ -211,6 +249,43 @@ export default function SetGridEditor({
                 {typeStyle.label || sIdx + 1}
               </button>
 
+              {time ? (
+                /* Dauer in Sekunden + Stoppuhr (Start füllt beim Stopp die Sekunden, danach Pause) */
+                <div className="flex min-w-0 items-center gap-1">
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    data-role="duration"
+                    data-idx={sIdx}
+                    aria-label={setLabel(sIdx, 'Dauer in Sekunden')}
+                    placeholder={prevSet?.duration || '—'}
+                    readOnly={sw?.idx === sIdx}
+                    value={sw?.idx === sIdx ? String(sw.handle.seconds()) : (set.duration || '')}
+                    onChange={e => updateEx(i, 'duration', e.target.value, sIdx)}
+                    onKeyDown={e => {
+                      if (e.key === 'Enter') { e.preventDefault(); focusField(sIdx, 'rir'); }
+                      else handleVerticalNav(e, sIdx, 'duration');
+                    }}
+                    className="min-w-0 w-full flex-1 text-center font-mono font-black py-2.5 px-1.5 rounded-xl text-base sm:text-sm outline-none transition-all focus:ring-2 focus:ring-[var(--accent)]"
+                    style={{ background: 'var(--bg2)', border: '1.5px solid var(--line)', color: 'var(--ink)' }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => (sw?.idx === sIdx ? stopSw() : startSw(sIdx))}
+                    aria-label={`${exLabel}, Satz ${sIdx + 1}: Stoppuhr ${sw?.idx === sIdx ? 'stoppen' : 'starten'}`}
+                    className="touch-hit flex h-11 min-w-[4.75rem] shrink-0 items-center justify-center gap-1 rounded-xl text-xs font-black"
+                    style={{
+                      background: sw?.idx === sIdx ? 'var(--accent)' : 'rgba(var(--accent-rgb,200,255,0),0.08)',
+                      border: '1.5px solid var(--accent)',
+                      color: sw?.idx === sIdx ? '#000' : 'var(--accent)',
+                    }}
+                  >
+                    {sw?.idx === sIdx
+                      ? <><Square size={12} fill="currentColor" /> {formatElapsed(sw.handle.ms())}</>
+                      : <><Play size={12} fill="currentColor" /> Start</>}
+                  </button>
+                </div>
+              ) : (<>
               {/* Reps */}
               <div className="relative min-w-0">
                 <button
@@ -295,6 +370,8 @@ export default function SetGridEditor({
                   placeholder={prevSet?.weight || 'kg'}
                   value={set.weight || ''}
                   onChange={e => updateEx(i, 'weight', e.target.value, sIdx)}
+                  onFocus={rememberFocus}
+                  onBlur={e => maybeStartRest(e, set)}
                   onKeyDown={e => {
                     if (e.key === 'Enter') handleWeightEnter(e, sIdx);
                     else handleVerticalNav(e, sIdx, 'weight');
@@ -327,6 +404,8 @@ export default function SetGridEditor({
                 )}
               </div>
 
+              </>)}
+
               {/* RIR (optional, 0 gültig, leer = unbekannt) */}
               <input
                 type="text"
@@ -337,6 +416,8 @@ export default function SetGridEditor({
                 placeholder={prevSet?.rir ?? '—'}
                 value={set.rir ?? ''}
                 onChange={e => updateEx(i, 'rir', e.target.value, sIdx)}
+                onFocus={rememberFocus}
+                onBlur={e => maybeStartRest(e, set)}
                 onKeyDown={e => {
                   if (e.key === 'Enter') handleRirEnter(e, sIdx);
                   else handleVerticalNav(e, sIdx, 'rir');

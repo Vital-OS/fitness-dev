@@ -168,18 +168,22 @@ export function formatPrevSummary(prev) {
     if (!n || !prev.reps) return '';
     sets = Array.from({ length: n }, () => ({ reps: prev.reps, weight: prev.weight ?? '' }));
   }
-  const work = sets.filter((s) => isWorkSet(s) && (String(s.reps ?? '').trim() || String(s.weight ?? '').trim()));
+  const work = sets.filter((s) => isWorkSet(s) && (String(s.reps ?? '').trim() || String(s.weight ?? '').trim() || String(s.duration ?? '').trim()));
   const warmups = sets.length - work.length;
   if (!work.length) return warmups ? `${warmups} Warmup` : '';
 
+  const isTime = (s) => !String(s.reps ?? '').trim() && !String(s.weight ?? '').trim() && String(s.duration ?? '').trim();
   const fmt = (s) => {
+    if (isTime(s)) return `${String(s.duration).trim()} s`;
     const r = String(s.reps ?? '').trim();
     const w = String(s.weight ?? '').trim();
     return w ? `${r}@${w}` : `${r}×bw`;
   };
-  const allSame = work.every((s) => String(s.reps ?? '') === String(work[0].reps ?? '') && String(s.weight ?? '') === String(work[0].weight ?? ''));
+  const allSame = work.every((s) => String(s.reps ?? '') === String(work[0].reps ?? '') && String(s.weight ?? '') === String(work[0].weight ?? '') && String(s.duration ?? '') === String(work[0].duration ?? ''));
   let summary;
-  if (allSame) {
+  if (allSame && isTime(work[0])) {
+    summary = `${work.length}× ${String(work[0].duration).trim()} s`;
+  } else if (allSame) {
     const r = String(work[0].reps ?? '').trim();
     const w = String(work[0].weight ?? '').trim();
     summary = w ? `${work.length}×${r} @ ${w}kg` : `${work.length}×${r} (bw)`;
@@ -198,13 +202,13 @@ export function prevSetsFromHistory(prev) {
   if (!prev) return null;
   let sets;
   if (Array.isArray(prev.setsArray) && prev.setsArray.length) {
-    sets = prev.setsArray.map(s => ({ reps: String(s?.reps ?? ''), weight: String(s?.weight ?? '') }));
+    sets = prev.setsArray.map(s => ({ reps: String(s?.reps ?? ''), weight: String(s?.weight ?? ''), ...(s?.duration ? { duration: String(s.duration) } : {}) }));
   } else {
     const n = Math.min(parseInt(prev.sets, 10) || 0, 20);
     if (!n || !prev.reps) return null;
     sets = Array.from({ length: n }, () => ({ reps: String(prev.reps), weight: String(prev.weight ?? '') }));
   }
-  sets = sets.filter(s => s.reps.trim() || s.weight.trim());
+  sets = sets.filter(s => s.reps.trim() || s.weight.trim() || String(s.duration ?? '').trim());
   return sets.length ? sets : null;
 }
 
@@ -215,6 +219,9 @@ export function prevSetsFromHistory(prev) {
 export const PROGRESSION_KG = 2.5;
 export function progressSets(sets) {
   return sets.map(s => {
+    // Zeit-Satz ohne Reps/kg: +5 Sekunden als Startwert.
+    const d = parseInt(s.duration, 10);
+    if (!String(s.reps || '').trim() && !String(s.weight || '').trim() && Number.isFinite(d)) return { ...s, duration: String(d + 5) };
     const w = parseFloat(String(s.weight || '').replace(',', '.'));
     if (w > 0) {
       return { ...s, weight: String(Math.round((w + PROGRESSION_KG) * 100) / 100) };

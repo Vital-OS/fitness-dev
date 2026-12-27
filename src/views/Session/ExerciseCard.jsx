@@ -106,8 +106,9 @@ export default function ExerciseCard({
 
   // ── Pattern / Drop-set detection ─────────────────────────────
   const setsArr = ex.setsArray || [];
+  const time = ex.trackingType === 'duration'; // Zeit-Übung: Sekunden statt Reps/kg
   const patternSummary = (() => {
-    if (setsArr.length < 2) return null;
+    if (time || setsArr.length < 2) return null;
     const r0 = setsArr[0]?.reps, w0 = setsArr[0]?.weight;
     if (!r0) return null;
     return setsArr.every(s => s.reps === r0 && (s.weight || '') === (w0 || ''))
@@ -155,7 +156,7 @@ export default function ExerciseCard({
   // als Progressionsvorschlag (`'progress'`, siehe utils.progressSets).
   // Bereits eingetragene Werte werden nur nach Rückfrage überschrieben.
   const prevSets = useMemo(() => prevSetsFromHistory(prev), [prev]);
-  const hasEnteredSets = setsArr.some(s => String(s.reps || '').trim() || String(s.weight || '').trim());
+  const hasEnteredSets = setsArr.some(s => String(s.reps || '').trim() || String(s.weight || '').trim() || String(s.duration || '').trim());
 
   const applyPrev = (mode) => {
     if (!prevSets || !replaceSets) return;
@@ -167,7 +168,7 @@ export default function ExerciseCard({
   // ── Volume summary ────────────────────────────────────────────
   const volumeSummary = (() => {
     if (!setsArr.length) return null;
-    const filled = setsArr.filter(s => s.reps);
+    const filled = setsArr.filter(s => s.reps || s.duration);
     if (!filled.length) return null;
     if (patternSummary) {
       return `${patternSummary.count}×${patternSummary.reps}${patternSummary.weight ? ` @ ${patternSummary.weight}kg` : ''}`;
@@ -247,6 +248,7 @@ export default function ExerciseCard({
         stepWeight={stepWeight}
         prevSets={prevSets}
         exerciseName={ex.name || ''}
+        trackingType={ex.trackingType}
       />
 
       {/* Note footer */}
