@@ -402,6 +402,11 @@ function copyHistory(list) {
 
 export async function getSessionHistory(days = 90) {
   if (!hasAuthSession()) return getLocalSessionHistory(days);
+  const loc = await viaLocal("GET", `/session/history?limit=5000&days=${Number(days) || 90}`);
+  if (loc.used) {
+    return tagListDataOrigin((loc.value?.sessions || [])
+      .map((data) => ({ ...data, exercises: Array.isArray(data.exercises) ? data.exercises : [] })), DATA_ORIGIN_LOCAL);
+  }
   const key = `${getUid()}:${days}`;
   const hit = historyCache.get(key);
   if (hit && Date.now() - hit.at < HISTORY_TTL_MS) return tagListDataOrigin(copyHistory(await hit.promise), DATA_ORIGIN_CLOUD);
