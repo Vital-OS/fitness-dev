@@ -14,10 +14,11 @@ import {
 } from "firebase/firestore";
 import { setDoc, getDoc, getDocs, deleteDoc, setDocTracked, deleteDocTracked } from "./offline.js";
 import { saveSessionRuntimeDraft } from "../../sessionRuntimeStore.js";
+import { viaLocal } from "../../localBridge.js";
 
 import { db } from "../../../firebase.js";
 import { todayISO } from "../shared/utils.js";
-import { withDataOrigin, tagListDataOrigin, withoutDataOrigin, DATA_ORIGIN_CLOUD } from "../shared/origin.js";
+import { withDataOrigin, tagListDataOrigin, withoutDataOrigin, DATA_ORIGIN_CLOUD, DATA_ORIGIN_LOCAL } from "../shared/origin.js";
 import { getUid, hasAuthSession, pingBridge } from "./core.js";
 import { getAllExercises } from "./kb.js";
 import { updateAnalyticsDoc, scheduleWeeklyReportRefreshForDate } from "./analysis.js";
@@ -130,8 +131,26 @@ function normalizeGhostSet(set = {}, index = 0) {
   };
 }
 
+// Weiche: ohne Firebase-Netz gehen Sessions an die lokale Fitness-API (coach-api). Deren Backend spiegelt
+// jede Änderung nach Firestore (session_outbox) — der Client schreibt dann NICHT zusätzlich selbst.
+const idQuery = (id) => (id ? `&id=${encodeURIComponent(id)}` : "");
+
 export async function getSession(date = todayISO(), id = null) {
   if (!hasAuthSession()) return getLocalSession(date, id);
+  const loc = await viaLocal("GET", `/session?date=${date}${idQuery(id)}`);
+  if (loc.used) {
+    const data = loc.value?.session || {};
+    return withDataOrigin({
+      date,
+      block: "",
+      effort: null,
+      mood: "",
+      notes: "",
+      ...data,
+      id: id || null,
+      exercises: Array.isArray(data.exercises) ? data.exercises : [],
+    }, DATA_ORIGIN_LOCAL);
+  }
   const targetId = id ? `${date}__${id}` : date;
   const snap = await getDoc(doc(db, "fitness", getUid(), "sessions", targetId));
   if (!snap.exists()) return withDataOrigin({ date, block: "", exercises: [], effort: null, mood: "", notes: "" }, DATA_ORIGIN_CLOUD);
@@ -151,6 +170,12 @@ export async function getSession(date = todayISO(), id = null) {
 export async function saveSession(date = todayISO(), sessionData, id = null) {
   sessionData = withoutDataOrigin(sessionData);
   if (!hasAuthSession()) return saveLocalSession(date, sessionData, id);
+  const loc = await viaLocal("POST", `/session?date=${date}${idQuery(id)}`, sessionData);
+  if (loc.used) {
+    invalidateHistoryCache();
+    clearMonthlyReportCache();
+    return { ok: true, id: loc.value?.id ?? id, merged: !!loc.value?.merged, queued: false, via: "local" };
+  }
   if (isActivityOnly(sessionData)) {
     const canonicalRef = doc(db, "fitness", getUid(), "sessions", date);
     const canonicalSnap = await getDoc(canonicalRef);
@@ -283,6 +308,12 @@ export async function relocateSession(oldDate, sessionId, session, newDate) {
 
 export async function deleteSession(date = todayISO(), id = null) {
   if (!hasAuthSession()) return deleteLocalSession(date, id);
+  const loc = await viaLocal("DELETE", `/session?date=${date}${idQuery(id)}`);
+  if (loc.used) {
+    invalidateHistoryCache();
+    clearMonthlyReportCache();
+    return { ok: true, queued: false, via: "local" };
+  }
   const targetId = id ? `${date}__${id}` : date;
   const write = await deleteDocTracked(doc(db, "fitness", getUid(), "sessions", targetId), (err) => {
     console.warn("[sessions] serverseitige Ablehnung des Löschens nach lokaler Annahme:", err);
@@ -298,6 +329,12 @@ export async function deleteSession(date = todayISO(), id = null) {
 
 export async function listSessionsForDate(date = todayISO()) {
   if (!hasAuthSession()) return listLocalSessionsForDate(date);
+  const loc = await viaLocal("GET", `/sessions?date=${date}`);
+  if (loc.used) {
+    return tagListDataOrigin((loc.value?.sessions || [])
+      .map((data) => ({ ...data, date: data.date || date, exercises: Array.isArray(data.exercises) ? data.exercises : [] }))
+      .sort((a, b) => String(a.saved_at).localeCompare(String(b.saved_at))), DATA_ORIGIN_LOCAL);
+  }
   const q = query(
     collection(db, "fitness", getUid(), "sessions"),
     where("date", "==", date)
@@ -319,6 +356,11 @@ export async function listSessionsForDate(date = todayISO()) {
 
 export async function getRecentSessions(n = 10) {
   if (!hasAuthSession()) return getLocalRecentSessions(n);
+  const loc = await viaLocal("GET", `/session/history?limit=${Number(n) || 10}`);
+  if (loc.used) {
+    return tagListDataOrigin((loc.value?.sessions || [])
+      .map((data) => ({ ...data, exercises: Array.isArray(data.exercises) ? data.exercises : [] })), DATA_ORIGIN_LOCAL);
+  }
   const q = query(
     collection(db, "fitness", getUid(), "sessions"),
     orderBy("date", "desc"),
