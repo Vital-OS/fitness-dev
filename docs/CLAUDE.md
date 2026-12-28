@@ -114,6 +114,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   reicht, `vitalos` muss dafür nicht angerührt werden.
   Push von `vitalos` passiert aus `~/vitalos/fitness-app` heraus (`git push`),
   nicht aus `~/fitness-dev` — von dort ist `vitalos` ja nicht ausgecheckt.
+- **Falsche wger-/yuhonas-Rohdaten korrigieren** (z. B. Kreuzheben ohne Rückenstrecker): nicht die Rohdaten
+  editieren (Reimport/Upstream überschreibt sie), sondern einen ID-Eintrag in
+  `fitness/catalog/kb/registry/external_corrections.yml` ergänzen. Wirkt im Bulk-Bundle
+  (`scripts/build-exercise-bulk-data.mjs`, `src/lib/db/shared/externalCorrections.js`) und im Python-Quellen-Merge
+  (`fitness/catalog/core/external_corrections.py`). Auffällige Rohdaten direkt dort korrigieren.
 - KB-Daten-SOT: `~/dev/fitness` (auch Coach-Submodul `fitness/catalog/kb`).
   Package-`fitness.*` und Catalog-CLI: `~/dev/coach-dev/fitness` — **nicht**
   mehr in diesem Repo. Details: `../docs/BACKEND-MOVED.md`.

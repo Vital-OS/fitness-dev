@@ -7,6 +7,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as yaml from 'js-yaml'
+import { applyExternalCorrection, buildCorrectionIndex } from '../src/lib/db/shared/externalCorrections.js'
 import { isNonExercise } from '../src/lib/db/shared/nonExercises.js'
 import { resolveFitnessKb } from './resolve-fitness-kb.mjs'
 
@@ -21,6 +22,7 @@ const YUHONAS_JSON = join(KB_DIR, 'vendor/free-exercise-db/dist/exercises.json')
 const OUT_FILE = join(REPO_ROOT, 'src/lib/db/firestore/exerciseBulkData.generated.js')
 
 const NON_EXERCISES_FILE = join(KB_DIR, 'registry/non_exercises.yml')
+const CORRECTIONS_FILE = join(KB_DIR, 'registry/external_corrections.yml')
 const NON_EXERCISES_OUT = join(REPO_ROOT, 'src/lib/db/shared/nonExercises.generated.js')
 
 function loadYaml(path) {
@@ -103,6 +105,10 @@ const nonExerciseBlock = {
     .map((v) => String(v).toLowerCase()),
 }
 
+const corrections = buildCorrectionIndex(
+  existsSync(CORRECTIONS_FILE) ? loadYaml(CORRECTIONS_FILE)?.entries : [],
+)
+
 const exercises = []
 
 const wgerPath = join(EXERCISES_DIR, 'unreviewed_wger.yml')
@@ -111,7 +117,7 @@ if (existsSync(wgerPath)) {
   for (const ex of doc?.exercises || []) {
     if (!ex || (!ex.exercise_id && !ex.id)) continue
     if (isNonExercise(ex, nonExerciseBlock)) continue
-    exercises.push(normalizeBulkExercise(ex))
+    exercises.push(normalizeBulkExercise(applyExternalCorrection(ex, corrections)))
   }
 } else {
   console.warn(`warn: missing ${wgerPath}`)
@@ -130,7 +136,7 @@ for (const item of yuhonasRaw) {
   const ex = fromYuhonasRaw(item)
   if (!ex) continue
   if (isNonExercise(ex, nonExerciseBlock)) continue
-  exercises.push(normalizeBulkExercise(ex))
+  exercises.push(normalizeBulkExercise(applyExternalCorrection(ex, corrections)))
 }
 
 const banner = `// AUTO-GENERATED — nicht manuell editieren.
