@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-28T01:27:27+00:00",
+  "generated_at": "2026-12-28T02:07:31+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-28T01:27:01Z",
+   "pushed_at": "2026-12-28T02:07:07Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "7e1dbbb0 2026-12-28T02:26:59+01:00"
+   "master_head": "6ab43b2f 2026-12-28T02:07:05Z"
   },
   "work": {
    "branch": "master",
-   "sha": "7e1dbbb0aadd4a8175694052104982b3b5acfadf"
+   "sha": "6ab43b2fe6b7b4d7e6b805e400030eded704933e"
   },
   "commits": [
+   {
+    "sha": "6ab43b2f",
+    "date": "2026-12-28T02:07:05Z",
+    "author": "Daniel Nimmrichter",
+    "subject": "fix(fitness): 6pack aus direktem Meta-Sibling auflösen (#232)"
+   },
    {
     "sha": "7e1dbbb0",
     "date": "2026-12-28T02:26:59+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-20T21:57:36+01:00",
     "author": "nimmsel23",
     "subject": "ci(fitness): training/6pack-Submodul in den Deploy-Workflows auf master auschecken"
-   },
-   {
-    "sha": "281ae87a",
-    "date": "2026-12-20T21:50:45+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(fitness): Tailwind-Fallback auf Plan-6pack für CI ohne Submodul, Biome-Format"
    }
   ],
   "activity": [
@@ -229,19 +229,19 @@
    },
    {
     "day": "2026-12-28",
-    "n": 3
+    "n": 4
    }
   ],
   "workflows": [
    {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-28T01:27:03Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52202308672",
-    "sha": "7e1dbbb"
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "vibe/direct-6pack",
+    "event": "pull_request_target",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-28T02:07:11Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52207078562",
+    "sha": "f9bb8a3"
    },
    {
     "name": "Live Deploy (Mini-Apps je Tab)",
@@ -249,9 +249,19 @@
     "event": "push",
     "status": "queued",
     "conclusion": null,
-    "created_at": "2026-12-28T01:27:03Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52202308611",
-    "sha": "7e1dbbb"
+    "created_at": "2026-12-28T02:07:08Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52207071998",
+    "sha": "6ab43b2"
+   },
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-28T02:07:08Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52207071986",
+    "sha": "6ab43b2"
    },
    {
     "name": "Check (Fitness)",
@@ -259,19 +269,39 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-28T01:27:03Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52202308605",
-    "sha": "7e1dbbb"
+    "created_at": "2026-12-28T02:07:08Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52207071904",
+    "sha": "6ab43b2"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-28T02:06:44Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52207022251",
+    "sha": "7e1dbbb"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "vibe/direct-6pack",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-28T02:03:55Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52206671785",
+    "sha": "f9bb8a3"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-28T01:10:42Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52200282885",
-    "sha": "6e4eb13"
+    "created_at": "2026-12-28T01:37:12Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52203507391",
+    "sha": "7e1dbbb"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -292,16 +322,6 @@
     "created_at": "2026-12-27T23:02:27Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52185164390",
     "sha": "a919168"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T21:23:16Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52173556221",
-    "sha": "c2ed575"
    },
    {
     "name": "Preview (Fitness dev)",
@@ -638,7 +658,7 @@
    {
     "level": "yellow",
     "key": "pr:211",
-    "text": "PR #211 seit 17 Tagen offen: product: Fitness Centre structure, Pages landing and retrospective journal demo",
+    "text": "PR #211 seit 18 Tagen offen: product: Fitness Centre structure, Pages landing and retrospective journal demo",
     "url": "https://github.com/Vital-OS/fitness-dev/pull/211"
    }
   ],
