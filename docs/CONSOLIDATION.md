@@ -2,7 +2,7 @@
 
 `learn` gehört zu `fitness-dev`. Die eigenständig installierbare PWA bleibt unter `apps/learn` erhalten; Einstieg: `npm run build:learn`. Die Hosting-Zuordnung ist im Firebase-Manifest dieses Repos hinterlegt. Kein Deploy wurde ausgeführt.
 
-Der Node-Backend-Quellstand liegt in `~/dev/backend/`: Hono-Server am Repo-Root, Cloud Functions unter `functions/fitness` und `functions/journal`, TaskChampion-CORS-Proxy unter `scripts/`. Der bisherige Hono-Startpfad bleibt bis zum gemeinsamen Backend-Release kompatibel. Functions-Quellen und Paket-Manifeste liegen ausschließlich im Backend; die alten Frontend-Ordner behalten nur unbearbeitete Konfigurations-/Lockfile-Reste. Neue Node-/Functions-Änderungen ausschließlich dort. Die Functions-Deployment-Blöcke wurden aus den Frontend-Manifesten entfernt.
+Der Node-Backend-Quellstand liegt in `~/dev/backend/`: Hono-Server am Repo-Root, Cloud Function `functions/journal` (die Fitness-Functions liegen in `Vital-OS/fitness-functions`), TaskChampion-CORS-Proxy unter `scripts/`. Der bisherige Hono-Startpfad bleibt bis zum gemeinsamen Backend-Release kompatibel. Functions-Quellen und Paket-Manifeste liegen ausschließlich im Backend; die alten Frontend-Ordner behalten nur unbearbeitete Konfigurations-/Lockfile-Reste. Neue Node-/Functions-Änderungen ausschließlich dort. Die Functions-Deployment-Blöcke wurden aus den Frontend-Manifesten entfernt.
 
 Python: `fitness.*` = `coach-dev/fitness` (Deploy synct); Sessions-`backend/` =
 `~/dev/backend/fitness/backend` (Coach mount `/fitness-api`). Siehe
