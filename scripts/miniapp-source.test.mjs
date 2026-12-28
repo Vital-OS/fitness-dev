@@ -132,11 +132,7 @@ test('Tailwind scans direct sibling 6pack', () => {
         ? path
         : {
             existsSync: (dir) =>
-              [
-                '/fixture/apps/plan',
-                '/fixture/apps/6pack',
-                '/fixture/apps/6pack/catalogContent.mjs',
-              ].includes(dir),
+              ['/fixture/apps/plan', '/fixture/apps/6pack', '/fixture/apps/6pack/catalogContent.mjs'].includes(dir),
           },
   })
   assert(module.exports.content.includes('/fixture/apps/6pack/**/*.{js,jsx,ts,tsx}'))
