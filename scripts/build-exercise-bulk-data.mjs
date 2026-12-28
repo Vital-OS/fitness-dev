@@ -105,9 +105,7 @@ const nonExerciseBlock = {
     .map((v) => String(v).toLowerCase()),
 }
 
-const corrections = buildCorrectionIndex(
-  existsSync(CORRECTIONS_FILE) ? loadYaml(CORRECTIONS_FILE)?.entries : [],
-)
+const corrections = buildCorrectionIndex(existsSync(CORRECTIONS_FILE) ? loadYaml(CORRECTIONS_FILE)?.entries : [])
 
 const exercises = []
 

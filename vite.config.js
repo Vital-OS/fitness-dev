@@ -5,6 +5,7 @@ import { dirname, isAbsolute, relative, resolve, sep } from 'path'
 import { existsSync, readFileSync } from 'fs'
 import { miniAppSubmodulePlugin } from './vite-miniapp-submodules.mjs'
 import { resolveFitnessKb } from './scripts/resolve-fitness-kb.mjs'
+import { resolveTrainingSixpack } from './scripts/resolve-training-sixpack.mjs'
 
 const BACKEND = 'http://127.0.0.1:9150'
 const FITNESS_KB = resolveFitnessKb(__dirname)
@@ -32,16 +33,8 @@ function siblingDir(devName, appName) {
 // Learn gehört zu Fitness; Relax bleibt ein Nachbar-Checkout.
 function resolveCrossAppAliases() {
   return {
-    // 6Pack: eigenes Submodul training/6pack; Plan-/Legacy-Nachbarn nur Fallback.
-    '@vos-sixpack': (() => {
-      if (existsSync(resolve(__dirname, 'training/6pack/catalogContent.mjs'))) return resolve(__dirname, 'training/6pack')
-      for (const name of ['plan', 'plan-dev', 'plan-app']) {
-        const under = resolve(__dirname, '..', name, 'training/6pack')
-        if (existsSync(under)) return under
-      }
-      if (existsSync(resolve(__dirname, 'training/6pack'))) return resolve(__dirname, 'training/6pack')
-      return siblingDir('6pack-dev', '6pack-app')
-    })(),
+    // 6Pack: direkter sibling in Meta, übrige Resolver-Fallbacks für standalone.
+    '@vos-sixpack': resolveTrainingSixpack(__dirname) ?? siblingDir('6pack-dev', '6pack-app'),
     '@learn': resolve(__dirname, 'src'),
   }
 }

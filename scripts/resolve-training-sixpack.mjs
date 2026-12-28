@@ -1,9 +1,11 @@
-// 6Pack ist ein direktes Submodul von fitness-dev (training/6pack -> Vital-OS/6pack-dev, master).
-// Plan-Nachbarn und Legacy-Checkouts sind nur noch Fallback, falls das Submodul nicht ausgecheckt ist.
+// Meta kann 6Pack als direktes sibling src/apps/6pack auflösen. Die übrigen
+// Nested-/Plan-/Legacy-Pfade bleiben für standalone Fitness-Checkouts Fallback.
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 export function resolveTrainingSixpack(root) {
+  const direct = resolve(root, '..', '6pack')
+  if (existsSync(resolve(direct, 'catalogContent.mjs'))) return direct
   const own = resolve(root, 'training/6pack')
   if (existsSync(resolve(own, 'catalogContent.mjs'))) return own
   for (const name of ['plan', 'plan-app', 'plan-dev']) {
