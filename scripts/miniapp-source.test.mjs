@@ -96,6 +96,52 @@ test('Tailwind scans own training/6pack in a suffix-free apps layout', () => {
   assert(!module.exports.content.some((pattern) => /skills-(dev|app)/.test(pattern)))
 })
 
+test('Fitness prefers direct sibling 6pack over plan fallback', async () => {
+  const workspace = mkdtempSync(join(tmpdir(), 'fitness-direct-6pack-'))
+  try {
+    const root = join(workspace, 'apps/fitness')
+    const direct = join(workspace, 'apps/6pack')
+    const shared = join(workspace, 'apps/plan/training/6pack')
+    mkdirSync(root, { recursive: true })
+    mkdirSync(join(direct, 'skills'), { recursive: true })
+    mkdirSync(join(shared, 'skills'), { recursive: true })
+    writeFileSync(join(direct, 'catalogContent.mjs'), 'export {}')
+    writeFileSync(join(shared, 'catalogContent.mjs'), 'export {}')
+    writeFileSync(join(direct, 'skills/CoreSkills.jsx'), 'direct')
+    writeFileSync(join(shared, 'skills/CoreSkills.jsx'), 'plan')
+    const { resolveTrainingSixpack } = await import('./resolve-training-sixpack.mjs')
+    assert.equal(resolveTrainingSixpack(root), direct)
+    const plugin = miniAppSubmodulePlugin(root)
+    const actual = await plugin.resolveId.call({}, './views/Skills/CoreSkills.jsx', join(root, 'src/App.jsx'))
+    assert.equal(actual, join(direct, 'skills/CoreSkills.jsx'))
+    const alias = plugin.config().resolve.alias.find((item) => item.find.test('@vos-skills/skills.css'))
+    assert.equal(alias.replacement, `${direct}/skills/`)
+  } finally {
+    rmSync(workspace, { recursive: true, force: true })
+  }
+})
+
+test('Tailwind scans direct sibling 6pack', () => {
+  const module = { exports: {} }
+  const root = '/fixture/apps/fitness'
+  vm.runInNewContext(readFileSync(new URL('../tailwind.config.cjs', import.meta.url), 'utf8'), {
+    module,
+    __dirname: root,
+    require: (name) =>
+      name === 'path'
+        ? path
+        : {
+            existsSync: (dir) =>
+              [
+                '/fixture/apps/plan',
+                '/fixture/apps/6pack',
+                '/fixture/apps/6pack/catalogContent.mjs',
+              ].includes(dir),
+          },
+  })
+  assert(module.exports.content.includes('/fixture/apps/6pack/**/*.{js,jsx,ts,tsx}'))
+})
+
 test('Fitness generator preserves every shared workout block, including new weeks', async () => {
   const { existsSync } = await import('node:fs')
   const { spawnSync } = await import('node:child_process')
