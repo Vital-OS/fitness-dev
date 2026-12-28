@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-28T13:40:19+00:00",
+  "generated_at": "2026-12-28T17:41:46+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-28T02:07:36Z",
+   "pushed_at": "2026-12-28T17:41:08Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "6ab43b2f 2026-12-28T02:07:05Z"
+   "master_head": "a4180698 2026-12-28T18:41:03+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "6ab43b2fe6b7b4d7e6b805e400030eded704933e"
+   "sha": "a418069883a804d1a40f360007bcafc33d4ce7bb"
   },
   "commits": [
+   {
+    "sha": "a4180698",
+    "date": "2026-12-28T18:41:03+01:00",
+    "author": "nimmsel23",
+    "subject": "docs: Fitness-Functions nach Vital-OS/fitness-functions verwiesen (#227)"
+   },
    {
     "sha": "6ab43b2f",
     "date": "2026-12-28T02:07:05Z",
@@ -138,18 +144,12 @@
     "date": "2026-12-20T22:49:47+01:00",
     "author": "nimmsel23",
     "subject": "feat(fitness): fitness/catalog/kb als echtes Submodul, CI nimmt KB (main) und training/6pack (master) per HEAD statt Symlink"
-   },
-   {
-    "sha": "07b84337",
-    "date": "2026-12-20T21:57:36+01:00",
-    "author": "nimmsel23",
-    "subject": "ci(fitness): training/6pack-Submodul in den Deploy-Workflows auf master auschecken"
    }
   ],
   "activity": [
    {
     "day": "2026-12-08",
-    "n": 1
+    "n": 0
    },
    {
     "day": "2026-12-09",
@@ -229,10 +229,30 @@
    },
    {
     "day": "2026-12-28",
-    "n": 4
+    "n": 5
    }
   ],
   "workflows": [
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-28T17:41:11Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52349943656",
+    "sha": "a418069"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-28T17:41:11Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52349943265",
+    "sha": "a418069"
+   },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
@@ -271,26 +291,6 @@
     "conclusion": "success",
     "created_at": "2026-12-28T02:07:08Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52207071998",
-    "sha": "6ab43b2"
-   },
-   {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-28T02:07:08Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52207071986",
-    "sha": "6ab43b2"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-28T02:07:08Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52207071904",
     "sha": "6ab43b2"
    },
    {
@@ -458,7 +458,7 @@
     "number": 227,
     "title": "Fitness-Cloud-Functions in eigenes Repo fitness-functions auslagern",
     "created_at": "2026-12-27T17:48:40Z",
-    "updated_at": "2026-12-27T17:59:12Z",
+    "updated_at": "2026-12-28T17:41:19Z",
     "labels": [],
     "url": "https://github.com/Vital-OS/fitness-dev/issues/227",
     "author": "nimmdaniel"
