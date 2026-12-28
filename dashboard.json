@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-27T23:04:52+00:00",
+  "generated_at": "2026-12-28T01:27:27+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-27T23:04:28Z",
+   "pushed_at": "2026-12-28T01:27:01Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "6e4eb131 2026-12-28T00:04:25+01:00"
+   "master_head": "7e1dbbb0 2026-12-28T02:26:59+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "6e4eb131447380200f2f0ba512dc9178c96ac752"
+   "sha": "7e1dbbb0aadd4a8175694052104982b3b5acfadf"
   },
   "commits": [
+   {
+    "sha": "7e1dbbb0",
+    "date": "2026-12-28T02:26:59+01:00",
+    "author": "nimmsel23",
+    "subject": "feat(catalog): Muskel-Korrekturen für wger/yuhonas-Rohdaten im Bulk-Bundle"
+   },
    {
     "sha": "6e4eb131",
     "date": "2026-12-28T00:04:25+01:00",
@@ -138,19 +144,9 @@
     "date": "2026-12-20T21:50:45+01:00",
     "author": "nimmsel23",
     "subject": "fix(fitness): Tailwind-Fallback auf Plan-6pack für CI ohne Submodul, Biome-Format"
-   },
-   {
-    "sha": "03c62ed3",
-    "date": "2026-12-20T21:39:33+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(fitness): fitness/catalog/kb wieder per Symlink (CI), Tailwind prüft Marker statt leerem Submodul-Ordner"
    }
   ],
   "activity": [
-   {
-    "day": "2026-12-07",
-    "n": 0
-   },
    {
     "day": "2026-12-08",
     "n": 1
@@ -230,6 +226,10 @@
    {
     "day": "2026-12-27",
     "n": 8
+   },
+   {
+    "day": "2026-12-28",
+    "n": 3
    }
   ],
   "workflows": [
@@ -239,9 +239,19 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T23:04:29Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52185407955",
-    "sha": "6e4eb13"
+    "created_at": "2026-12-28T01:27:03Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52202308672",
+    "sha": "7e1dbbb"
+   },
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-28T01:27:03Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52202308611",
+    "sha": "7e1dbbb"
    },
    {
     "name": "Check (Fitness)",
@@ -249,19 +259,19 @@
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-27T23:04:29Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52185407907",
-    "sha": "6e4eb13"
+    "created_at": "2026-12-28T01:27:03Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52202308605",
+    "sha": "7e1dbbb"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "check_run",
+    "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-27T23:02:33Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52185174729",
-    "sha": "c2ed575"
+    "created_at": "2026-12-28T01:10:42Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52200282885",
+    "sha": "6e4eb13"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -291,16 +301,6 @@
     "conclusion": "success",
     "created_at": "2026-12-27T21:23:16Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52173556221",
-    "sha": "c2ed575"
-   },
-   {
-    "name": "Live Deploy (Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T18:36:35Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52153511329",
     "sha": "c2ed575"
    },
    {
