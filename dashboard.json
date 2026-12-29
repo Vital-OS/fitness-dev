@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-29T13:03:22+00:00",
+  "generated_at": "2026-12-29T23:55:49+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-28T17:41:52Z",
+   "pushed_at": "2026-12-29T23:55:09Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "a4180698 2026-12-28T18:41:03+01:00"
+   "master_head": "a1077ea3 2026-12-30T00:54:48+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "a418069883a804d1a40f360007bcafc33d4ce7bb"
+   "sha": "a1077ea3edf1fda5266094262b2a954ec139cd9e"
   },
   "commits": [
+   {
+    "sha": "a1077ea3",
+    "date": "2026-12-30T00:54:48+01:00",
+    "author": "nimmsel23",
+    "subject": "chore(6pack): pin streak notifier release"
+   },
    {
     "sha": "a4180698",
     "date": "2026-12-28T18:41:03+01:00",
@@ -138,18 +144,12 @@
     "date": "2026-12-20T22:51:49+01:00",
     "author": "nimmsel23",
     "subject": "ci(fitness): training/6pack nicht rekursiv initialisieren (verwaister Gitlink video-control in 6pack-dev)"
-   },
-   {
-    "sha": "bbadcf6d",
-    "date": "2026-12-20T22:49:47+01:00",
-    "author": "nimmsel23",
-    "subject": "feat(fitness): fitness/catalog/kb als echtes Submodul, CI nimmt KB (main) und training/6pack (master) per HEAD statt Symlink"
    }
   ],
   "activity": [
    {
     "day": "2026-12-09",
-    "n": 1
+    "n": 0
    },
    {
     "day": "2026-12-10",
@@ -234,14 +234,24 @@
   ],
   "workflows": [
    {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "name": "Check (Fitness)",
     "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-29T10:45:14Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52503838018",
-    "sha": "a418069"
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-29T23:55:11Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52640979273",
+    "sha": "a1077ea"
+   },
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-29T23:55:11Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52640979255",
+    "sha": "a1077ea"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -249,28 +259,18 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-29T10:03:03Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52496923570",
+    "created_at": "2026-12-29T23:41:39Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52638948436",
     "sha": "a418069"
    },
    {
-    "name": "Live Deploy (Fitness master)",
+    "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
-    "event": "push",
+    "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-28T17:41:11Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52349943656",
-    "sha": "a418069"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-28T17:41:11Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52349943265",
+    "created_at": "2026-12-29T18:44:09Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52588752470",
     "sha": "a418069"
    },
    {
@@ -655,6 +655,12 @@
  "assessment": {
   "status": "yellow",
   "signals": [
+   {
+    "level": "yellow",
+    "key": "pr:224",
+    "text": "PR #224 seit 7 Tagen offen: fix(training): Mein Training aus den Fitness-Deploys herauslösen",
+    "url": "https://github.com/Vital-OS/fitness-dev/pull/224"
+   },
    {
     "level": "yellow",
     "key": "pr:211",
