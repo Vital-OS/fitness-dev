@@ -2,6 +2,23 @@
 
 Stand: 2026-11-09
 
+## Aktuelle Doku- und Ownership-Karte
+
+Für aktuelle Zuständigkeiten und Deploygrenzen gelten diese Einstiegspunkte;
+ältere Abschnitte weiter unten sind historische Architekturstände:
+
+- [`FIREBASE.md`](FIREBASE.md): Firebase-Web-App, Hosting und Runtime-Wege.
+- [`FIRESTORE.md`](FIRESTORE.md): Collections und Firestore-Rules-Verträge.
+- [`BACKEND-MOVED.md`](BACKEND-MOVED.md): aktuelle Code-Owner für Backend und
+  Functions.
+- [Fitness-Functions-Architektur](https://github.com/Vital-OS/fitness-functions/blob/master/docs/ARCHITECTURE.md),
+  [Firebase](https://github.com/Vital-OS/fitness-functions/blob/master/docs/FIREBASE.md)
+  und [Cloud Functions](https://github.com/Vital-OS/fitness-functions/blob/master/docs/CLOUD-FUNCTIONS.md):
+  Functions-Quellen, Trigger, Tests und Deploy.
+- [`DEPLOY.md`](DEPLOY.md): Standalone-Release und separater Shell-Pin.
+- [`6pack-integration.md`](6pack-integration.md): gemeinsame Fitness-/6Pack-
+  Oberfläche und Build-Integration.
+
 ## Backend-Breakthrough (2026-11-09)
 
 Fitness und Fuel wuchsen aus Python-„Agent“-Modulen (`fitness-agent` /

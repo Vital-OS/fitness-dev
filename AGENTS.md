@@ -12,6 +12,27 @@ Learn gehört jetzt zu diesem Repo (`apps/learn`). Node-Backend-Entwicklung geh�
 
 # Fitness Dev
 
+## Dokumentationsvertrag
+
+- Jede Verhaltensänderung, Erweiterung, Architektur-, Datenvertrags- oder
+  Releaseänderung wird im selben Commit in der zuständigen Doku beschrieben.
+- Einstieg und Ownership-Karte:
+  [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+- Firebase-Client und Hosting:
+  [`docs/FIREBASE.md`](docs/FIREBASE.md); Firestore-Daten und Rules:
+  [`docs/FIRESTORE.md`](docs/FIRESTORE.md).
+- Fitness-Cloud-Functions gehören in
+  [Vital-OS/fitness-functions](https://github.com/Vital-OS/fitness-functions),
+  nicht in `fitness-dev/functions/`. Dort liegen
+  [`Architektur`](https://github.com/Vital-OS/fitness-functions/blob/master/docs/ARCHITECTURE.md),
+  [`Firebase`](https://github.com/Vital-OS/fitness-functions/blob/master/docs/FIREBASE.md)
+  und [`Cloud Functions`](https://github.com/Vital-OS/fitness-functions/blob/master/docs/CLOUD-FUNCTIONS.md).
+- Release, Shell-Pin und Integrationsgrenzen stehen in
+  [`docs/DEPLOY.md`](docs/DEPLOY.md),
+  [`docs/6pack-integration.md`](docs/6pack-integration.md) und
+  [`docs/BACKEND-MOVED.md`](docs/BACKEND-MOVED.md). Dort statt in diesem AGENT
+  ausführliche Zustandsberichte pflegen.
+
 ## Repo- und Branch-Rollen
 
 - `master` ist der einzige Hauptbranch. Agenten arbeiten auf `codex/`, `vibe/`, `claude/`, `research/`, `orch/` und öffnen PRs direkt gegen `master`. Der Org-Bot mergt, sobald die Checks grün sind. Kein `dev` als Zwischenstufe: nicht neu anlegen, einen vorhandenen nicht löschen.
