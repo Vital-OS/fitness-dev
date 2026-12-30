@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-30T00:02:59+00:00",
+  "generated_at": "2026-12-30T12:16:02+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-30T00:02:29Z",
+   "pushed_at": "2026-12-30T00:03:06Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -234,11 +234,31 @@
   ],
   "workflows": [
    {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-30T11:21:04Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52739376417",
+    "sha": "14c04a7"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-30T07:09:10Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52700493139",
+    "sha": "14c04a7"
+   },
+   {
     "name": "Live Deploy (Fitness master)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-30T00:02:31Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52642063255",
     "sha": "14c04a7"
@@ -247,31 +267,11 @@
     "name": "Check (Fitness)",
     "branch": "master",
     "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-30T00:02:31Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52642063246",
     "sha": "14c04a7"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-29T23:41:39Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52638948436",
-    "sha": "a418069"
-   },
-   {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-29T18:44:09Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52588752470",
-    "sha": "a418069"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -421,26 +421,6 @@
     "conclusion": "success",
     "created_at": "2026-12-27T17:20:30Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52144159419",
-    "sha": "0c90dbd"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "feat/local-bridge-sessions",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T17:20:30Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52144159271",
-    "sha": "0c90dbd"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "feat/local-bridge-sessions",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T17:20:29Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52144156984",
     "sha": "0c90dbd"
    }
   ],
@@ -658,13 +638,13 @@
    {
     "level": "yellow",
     "key": "pr:224",
-    "text": "PR #224 seit 7 Tagen offen: fix(training): Mein Training aus den Fitness-Deploys herauslösen",
+    "text": "PR #224 seit 8 Tagen offen: fix(training): Mein Training aus den Fitness-Deploys herauslösen",
     "url": "https://github.com/Vital-OS/fitness-dev/pull/224"
    },
    {
     "level": "yellow",
     "key": "pr:211",
-    "text": "PR #211 seit 19 Tagen offen: product: Fitness Centre structure, Pages landing and retrospective journal demo",
+    "text": "PR #211 seit 20 Tagen offen: product: Fitness Centre structure, Pages landing and retrospective journal demo",
     "url": "https://github.com/Vital-OS/fitness-dev/pull/211"
    }
   ],
