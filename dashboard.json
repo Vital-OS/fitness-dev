@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-31T12:43:26+00:00",
+  "generated_at": "2026-12-31T14:56:00+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-31T12:31:42Z",
+   "pushed_at": "2026-12-31T14:55:37Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "89b539c7 2026-12-30T13:39:24+01:00"
+   "master_head": "9a1ac693 2026-12-31T14:55:35Z"
   },
   "work": {
    "branch": "master",
-   "sha": "89b539c7ae99a3425bb3b5c35ef158df840c5832"
+   "sha": "9a1ac6931f7c31a53a2445ec8111623c9759a069"
   },
   "commits": [
+   {
+    "sha": "9a1ac693",
+    "date": "2026-12-31T14:55:35Z",
+    "author": "Daniel Nimmrichter",
+    "subject": "fix(fitness): Kontakt-AutoFill bei der Übungssuche deaktivieren (#234)"
+   },
    {
     "sha": "89b539c7",
     "date": "2026-12-30T13:39:24+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-21T13:10:36+01:00",
     "author": "nimmsel23",
     "subject": "fix(search): 'Hammer curls' = 'Hammercurls' (getrennt/zusammen), nicht Cross-Body"
-   },
-   {
-    "sha": "f408e8ce",
-    "date": "2026-12-20T23:09:28+01:00",
-    "author": "nimmsel23",
-    "subject": "docs: auto-update NEXT.md (pre-compact)"
    }
   ],
   "activity": [
@@ -229,19 +229,79 @@
    },
    {
     "day": "2026-12-31",
-    "n": 0
+    "n": 1
    }
   ],
   "workflows": [
    {
     "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "check_run",
+    "branch": "codex/ios-exercise-search",
+    "event": "pull_request_target",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-31T12:31:51Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52965145740",
+    "created_at": "2026-12-31T14:55:42Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52985812142",
+    "sha": "594ada7"
+   },
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-31T14:55:39Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52985805008",
+    "sha": "9a1ac69"
+   },
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-31T14:55:39Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52985805004",
+    "sha": "9a1ac69"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-31T14:55:39Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52985805003",
+    "sha": "9a1ac69"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-31T14:55:20Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52985759100",
     "sha": "89b539c"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "codex/ios-exercise-search",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-31T14:12:12Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52979429149",
+    "sha": "594ada7"
+   },
+   {
+    "name": "Preview (Fitness dev)",
+    "branch": "codex/ios-exercise-search",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-31T14:12:12Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52979429087",
+    "sha": "594ada7"
    },
    {
     "name": "Check (Fitness)",
@@ -284,26 +344,6 @@
     "sha": "89b539c"
    },
    {
-    "name": "Check (Fitness)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-30T12:40:01Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52751874980",
-    "sha": "89b539c"
-   },
-   {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-30T12:40:01Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52751874872",
-    "sha": "89b539c"
-   },
-   {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "vibe/direct-6pack",
     "event": "pull_request_target",
@@ -312,16 +352,6 @@
     "created_at": "2026-12-28T02:07:11Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52207078562",
     "sha": "f9bb8a3"
-   },
-   {
-    "name": "Live Deploy (Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-28T02:07:08Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52207071998",
-    "sha": "6ab43b2"
    },
    {
     "name": "Check (Fitness)",
@@ -352,46 +382,6 @@
     "created_at": "2026-12-27T23:02:27Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52185164390",
     "sha": "a919168"
-   },
-   {
-    "name": "Preview (Fitness dev)",
-    "branch": "codex/training-hosting-owner",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T18:34:03Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52153198159",
-    "sha": "40ff1b4"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "codex/training-hosting-owner",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T18:34:03Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52153198091",
-    "sha": "40ff1b4"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "codex/training-hosting-owner",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T18:34:02Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52153198028",
-    "sha": "40ff1b4"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "feat/session-zeit-saetze",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T18:00:34Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52149018513",
-    "sha": "eba019c"
    }
   ],
   "issues": [
