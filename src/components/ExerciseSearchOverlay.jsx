@@ -168,12 +168,15 @@ export default function ExerciseSearchOverlay({ onSelect, onClose, date }) {
             <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-fit-dim group-focus-within:text-fit-accent transition-colors" />
             <input
               ref={inputRef}
-              type="text"
+              type="search"
+              enterKeyHint="search"
+              autoComplete="off"
+              autoCorrect="off"
               value={query}
               onChange={e => setQuery(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="Übung suchen…"
-              className="w-full rounded-2xl border border-fit-line bg-fit-bg2 py-4 pl-12 pr-14 text-lg font-bold tracking-tight text-fit-ink shadow-xl outline-none transition-all focus:border-fit-accent focus:ring-4 focus:ring-fit-accent/10"
+              className="[&::-webkit-search-cancel-button]:hidden w-full rounded-2xl border border-fit-line bg-fit-bg2 py-4 pl-12 pr-14 text-lg font-bold tracking-tight text-fit-ink shadow-xl outline-none transition-all focus:border-fit-accent focus:ring-4 focus:ring-fit-accent/10"
             />
             {loading && (
               <div className="absolute right-14 top-1/2 -translate-y-1/2">
