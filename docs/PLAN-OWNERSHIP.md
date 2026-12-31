@@ -1,7 +1,5 @@
 # Plan-Quelle und Coach-Einbindung
 
-Stand: 2026-12-02.
-
 - `~/plan-dev` besitzt Trainingsplan-/Programmeditor, Planlogik **und** die
   Produkt-Training-Apps unter `training/6pack/` (6Pack + Skills). Änderungen
   daran werden dort implementiert; Fitness pflegt keinen zweiten Editor und
@@ -10,12 +8,17 @@ Stand: 2026-12-02.
   `training/` nach Pin-Bump). Dort werden geprüfte Plan-Commits bewusst
   übernommen; Rollen und Klientenwahl bleiben Coach-Aufgaben. UI-Embedding von
   6Pack/Skills in Coach ist ein eigener Folgeschritt.
-- Fitness ist ein separater Verbraucher. `vite-miniapp-submodules.mjs` sucht
-  benachbarte `plan-app`-/`plan-dev`-Checkouts, mappt `src/views/Plan/…` sowie
-  `@vos-plan/…` und löst 6Pack/Skills über `plan-*/training/6pack` auf. Es gibt
-  keinen verschachtelten Fallback-Pfad und in diesem Checkout weder Plan-Gitlink
-  noch `.gitmodules`. Fehlt der Nachbar (schlanke CI), wird die Mini-App
-  übersprungen; Fitness-Live-Deploy klont die Nachbarn.
+- Fitness bezieht Plan-dev als Git-Submodul unter `apps/plan`. In einem frischen
+  Checkout lädt `git submodule update --init apps/plan` den gespeicherten Stand.
+  Der Editor liegt unter `apps/plan/src/views/Plan`. Vite löst
+  `@vos-plan/` zum Plan-Root auf. Lokale Nachbarn `../plan`, `../plan-app`
+  und `../plan-dev` haben in dieser Reihenfolge Vorrang vor dem Submodul.
+- Für ein Update aus Plan-dev bei sauberem Submodul
+  `git submodule update --init --remote apps/plan` ausführen, mit
+  `git diff --submodule=log -- apps/plan` prüfen und den Gitlink mit
+  `git add apps/plan` in Fitness übernehmen. Änderungen am Editor gehören
+  nach Plan-dev. Der Fitness-Live-Build lädt bei jedem Lauf Plan-master,
+  der gespeicherte Gitlink ändert sich dabei nicht.
 - Ein Coach-Pointer-Bump aktualisiert Fitness, die eigenständige Plan-Website
   und den VitalOS-Shell-Pointer nicht. Für Builds/Übernahmen immer den tatsächlich
   aufgelösten Plan-Checkout und dessen Commit prüfen.
