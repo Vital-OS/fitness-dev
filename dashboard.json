@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-31T16:04:58+00:00",
+  "generated_at": "2026-12-31T16:07:27+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-31T16:04:35Z",
+   "pushed_at": "2026-12-31T16:07:05Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "4a466781 2026-12-31T17:04:29+01:00"
+   "master_head": "5f6a8905 2026-12-31T17:07:01+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "4a466781d868d4719f8b477a2cb1323b0ca05eb0"
+   "sha": "5f6a89054414e63c62aecc2426dba6dbcd43678a"
   },
   "commits": [
+   {
+    "sha": "5f6a8905",
+    "date": "2026-12-31T17:07:01+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "chore(plan): aktuellen Plan-Editor aus plan-dev übernehmen und Git-Update dokumentieren"
+   },
    {
     "sha": "4a466781",
     "date": "2026-12-31T17:04:29+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-22T16:21:07+01:00",
     "author": "nimmsel23",
     "subject": "fix(training): Mein Training aus den Fitness-Deploys herauslösen"
-   },
-   {
-    "sha": "bb26243c",
-    "date": "2026-12-21T13:14:59+01:00",
-    "author": "nimmsel23",
-    "subject": "Merge pull request #223 from Vital-OS/claude/suche-getrennt-zusammen"
    }
   ],
   "activity": [
@@ -229,29 +229,39 @@
    },
    {
     "day": "2026-12-31",
-    "n": 2
+    "n": 3
    }
   ],
   "workflows": [
-   {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-31T16:04:37Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52996075418",
-    "sha": "4a46678"
-   },
    {
     "name": "Check (Fitness)",
     "branch": "master",
     "event": "push",
     "status": "in_progress",
     "conclusion": null,
-    "created_at": "2026-12-31T16:04:37Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52996075403",
-    "sha": "4a46678"
+    "created_at": "2026-12-31T16:07:08Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52996454357",
+    "sha": "5f6a890"
+   },
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-31T16:07:08Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52996454355",
+    "sha": "5f6a890"
+   },
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-31T16:07:08Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52996454350",
+    "sha": "5f6a890"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -262,16 +272,6 @@
     "created_at": "2026-12-31T14:55:42Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52985812142",
     "sha": "594ada7"
-   },
-   {
-    "name": "Live Deploy (Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-31T14:55:39Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52985805004",
-    "sha": "9a1ac69"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
@@ -362,26 +362,6 @@
     "created_at": "2026-12-28T02:03:55Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52206671785",
     "sha": "f9bb8a3"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "fix/6pack-pin-gitmodules",
-    "event": "pull_request_target",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T23:02:28Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52185164656",
-    "sha": "a919168"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "fix/6pack-pin-gitmodules",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-27T23:02:27Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52185164390",
-    "sha": "a919168"
    }
   ],
   "issues": [
