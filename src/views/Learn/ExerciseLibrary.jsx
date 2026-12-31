@@ -1,3 +1,4 @@
+import ExerciseSearchInput from '../../components/ExerciseSearchInput.jsx'
 import { Search, ChevronRight, Activity } from "lucide-react";
 import { useMuscleMap } from "@fitness/lib/muscleMap.js";
 
@@ -14,9 +15,9 @@ export default function ExerciseLibrary({ exercises, selected, setSelected, q, s
     <div className="space-y-5">
       <div className="px-4 py-3 rounded-2xl border bg-fit-card border-fit-line flex items-center gap-3 focus-within:border-fit-accent transition-colors">
         <Search size={16} className="text-fit-dim" />
-        <input
-          value={q} onChange={e => setQ(e.target.value)}
-          placeholder="Übung suchen…"
+        <ExerciseSearchInput
+          value={q}
+          onValueChange={setQ}
           className="w-full bg-transparent border-none outline-none text-sm text-fit-ink font-medium placeholder:opacity-40"
         />
       </div>

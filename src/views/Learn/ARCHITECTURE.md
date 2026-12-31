@@ -7,7 +7,7 @@ Interaktiver Lern-Tab: Übungsbibliothek, Anatomie-Teaching, Body-Map-Explorer, 
 - **`index.jsx`**: Haupt-Container. State-Management, View-Router zwischen den vier Modi, Mobile-Overlay-Logik.
 - **`StrengthMatrix.jsx`**: Stärke-Matrix (1RM-Rechner), eigener Modus `strength`.
 - **`QuizMode.jsx`**: Flashcard-Quiz (eigene Datei).
-- **`ExerciseLibrary.jsx`**: Suchfeld + "Zuletzt Trainiert"-Chips + scrollbare Übungsliste (max 80 Einträge).
+- **`ExerciseLibrary.jsx`**: gemeinsames `ExerciseSearchInput` + "Zuletzt Trainiert"-Chips + scrollbare Übungsliste (max 80 Einträge).
 - **`AnatDetail.jsx`**: Detail-Panel für gewählte Übung — Muskelgruppen, Coaching Notes, Biomechanik. Desktop = sticky Sidebar, Mobile = Full-Screen-Overlay.
 - **`ExplorerHeader.jsx`**: Tab-Switcher zwischen den Modi. Quiz-Button nur sichtbar wenn `hasRecent === true`.
 - **`AnatomyExplorer.jsx`**: Interaktive Body-Map mit 2D/3D-Toggle. 2D = Anterior/Posterior + `BodyMusclesMap` (Muskel-Klick → `AnatomyDetailModal`). 3D = `BodyParts3DMesh` (OrbitControls, kein Mesh-Click → Detail).

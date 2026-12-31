@@ -12,6 +12,25 @@ Learn gehört jetzt zu diesem Repo (`apps/learn`). Node-Backend-Entwicklung geh�
 
 # Fitness Dev
 
+## Frontend bei jeder Quellcodeänderung schrittweise wiederverwendbar machen
+
+1. Vor dem Edit die betroffene Funktion, ihre Aufrufer und ähnliche Lösungen suchen.
+   Im [Frontend-Verzeichnis](src/components/README.md) und in den bestehenden
+   Komponenten, Hooks und Hilfsfunktionen nachsehen. Passendes direkt verwenden.
+2. Im berührten Code bei jeder Änderung einen sinnvollen Schritt umsetzen.
+   Duplikate zusammenführen, eine Abhängigkeit lösen oder eine bestehende
+   Schnittstelle verständlicher machen. Ist der Code bereits gut getrennt,
+   die Grenze erhalten. Keine fachfremden Umbauten oder spekulativen Abstraktionen.
+3. UI erhält Werte und Callbacks über Props. Datenzugriff, Navigation und
+   Analytics bleiben beim Aufrufer oder im zuständigen Hook. Gemeinsame UI
+   unter src/components, Hooks unter src/hooks und reine Logik unter src/lib
+   fachlich benennen. Bestehende Modulgrenzen und statische Imports beachten.
+4. Neue oder geänderte gemeinsame Bausteine im Verzeichnis mit Importpfad,
+   kurzem Beispiel, Abhängigkeiten und echten Einsatzorten dokumentieren.
+   Betroffene Aufrufer prüfen. Im PR kurz festhalten, was wiederverwendet
+   oder verbessert wurde und wie es geprüft wurde. Falls kein sinnvoller
+   Schritt möglich war, den Grund nennen.
+
 ## Dokumentationsvertrag
 
 - Jede Verhaltensänderung, Erweiterung, Architektur-, Datenvertrags- oder

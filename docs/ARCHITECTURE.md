@@ -184,7 +184,8 @@ src/components/
 ├─ dashboard/               — ActivityHeatmap, DashboardWidget, MuscleCoverage, etc.
 ├─ BodyMap.jsx              — react-body-highlighter (Session, Dashboard)
 ├─ MuscleHighlightMap.jsx   — react-muscle-highlighter (Muscles Tab)
-├─ ExerciseSearchOverlay.jsx — Suche lokal + wger + yuhonas
+├─ ExerciseSearchInput.jsx — gemeinsames Suchfeld für Session und Learn (siehe src/components/README.md)
+├─ ExerciseSearchOverlay.jsx — Suche lokal + wger + yuhonas (Suchfeld mit deaktiviertem AutoFill und deaktivierter Autokorrektur)
 ├─ PlanBuilder.jsx          — Trainingsplanung
 ├─ HabitWidget.jsx          — HabitSync-Integration
 └─ ExerciseInsightModal.jsx — Anatomy Teaching Modal (globaler State in App.jsx)
