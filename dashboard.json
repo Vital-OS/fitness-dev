@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-12-31T14:56:00+00:00",
+  "generated_at": "2026-12-31T16:04:58+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-31T14:55:37Z",
+   "pushed_at": "2026-12-31T16:04:35Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "9a1ac693 2026-12-31T14:55:35Z"
+   "master_head": "4a466781 2026-12-31T17:04:29+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "9a1ac6931f7c31a53a2445ec8111623c9759a069"
+   "sha": "4a466781d868d4719f8b477a2cb1323b0ca05eb0"
   },
   "commits": [
+   {
+    "sha": "4a466781",
+    "date": "2026-12-31T17:04:29+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "docs: Agentenänderungen direkt auf master pushen"
+   },
    {
     "sha": "9a1ac693",
     "date": "2026-12-31T14:55:35Z",
@@ -138,12 +144,6 @@
     "date": "2026-12-21T13:14:59+01:00",
     "author": "nimmsel23",
     "subject": "Merge pull request #223 from Vital-OS/claude/suche-getrennt-zusammen"
-   },
-   {
-    "sha": "3e84e3b1",
-    "date": "2026-12-21T13:10:36+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(search): 'Hammer curls' = 'Hammercurls' (getrennt/zusammen), nicht Cross-Body"
    }
   ],
   "activity": [
@@ -229,10 +229,30 @@
    },
    {
     "day": "2026-12-31",
-    "n": 1
+    "n": 2
    }
   ],
   "workflows": [
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-31T16:04:37Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52996075418",
+    "sha": "4a46678"
+   },
+   {
+    "name": "Check (Fitness)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-31T16:04:37Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52996075403",
+    "sha": "4a46678"
+   },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "codex/ios-exercise-search",
@@ -244,33 +264,13 @@
     "sha": "594ada7"
    },
    {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-31T14:55:39Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52985805008",
-    "sha": "9a1ac69"
-   },
-   {
     "name": "Live Deploy (Mini-Apps je Tab)",
     "branch": "master",
     "event": "push",
-    "status": "queued",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "created_at": "2026-12-31T14:55:39Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52985805004",
-    "sha": "9a1ac69"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "master",
-    "event": "push",
-    "status": "in_progress",
-    "conclusion": null,
-    "created_at": "2026-12-31T14:55:39Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52985805003",
     "sha": "9a1ac69"
    },
    {
