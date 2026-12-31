@@ -1,6 +1,6 @@
 ## Zusammenführung seit 2026-11-06
 
-**Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine seit 30.11.2026: Check auf PR und auf Push nach `master` → Org-Bot mergt bei Grün → Deploy. `automerge-pr` und `automerge` liegen unter `.github/workflows.disabled/`.
+**Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine seit 30.11.2026: Check und Deploy bei Push auf `master`. `automerge-pr` und `automerge` liegen unter `.github/workflows.disabled/`.
 
 **Klienten-Gespräch → Workspace (Owner 2026-12-08):** Spricht Daniel über einen
 konkreten Klienten → Substanz in `~/.local/Klienten/<slug>/`, **nicht nur**
@@ -27,7 +27,7 @@ Learn gehört jetzt zu diesem Repo (`apps/learn`). Node-Backend-Entwicklung geh�
    fachlich benennen. Bestehende Modulgrenzen und statische Imports beachten.
 4. Neue oder geänderte gemeinsame Bausteine im Verzeichnis mit Importpfad,
    kurzem Beispiel, Abhängigkeiten und echten Einsatzorten dokumentieren.
-   Betroffene Aufrufer prüfen. Im PR kurz festhalten, was wiederverwendet
+   Betroffene Aufrufer prüfen. Im Abschlussbericht kurz festhalten, was wiederverwendet
    oder verbessert wurde und wie es geprüft wurde. Falls kein sinnvoller
    Schritt möglich war, den Grund nennen.
 
@@ -54,10 +54,10 @@ Learn gehört jetzt zu diesem Repo (`apps/learn`). Node-Backend-Entwicklung geh�
 
 ## Repo- und Branch-Rollen
 
-- `master` ist der einzige Hauptbranch. Agenten arbeiten auf `codex/`, `vibe/`, `claude/`, `research/`, `orch/` und öffnen PRs direkt gegen `master`. Der Org-Bot mergt, sobald die Checks grün sind. Kein `dev` als Zwischenstufe: nicht neu anlegen, einen vorhandenen nicht löschen.
+- Änderungen nach lokalen Prüfungen direkt auf `master` pushen. Keine PRs erstellen. Vorher mit `origin/master` abgleichen, fremde Änderungen erhalten und niemals force-pushen.
 - `vitalos` ist Legacy und kein Pin-Ziel.
 - In `~/vitalos` liegt dasselbe Repo als Submodul `fitness-app`; dessen Gitlink pinnt den Fitness-Commit, den die VitalOS-Shell verwendet.
-- Ein Merge nach `master` aktualisiert den `fitness-app`-Gitlink in `~/vitalos` nicht selbst. Für einen neuen Shell-Quellstand muss dieser Pointer separat aktualisiert werden.
+- Ein Push auf `master` aktualisiert den `fitness-app`-Gitlink in `~/vitalos` nicht selbst. Für einen neuen Shell-Quellstand muss dieser Pointer separat aktualisiert werden.
 
 ## Keine Dynamic Imports (Owner-Regel)
 
@@ -95,31 +95,26 @@ Learn gehört jetzt zu diesem Repo (`apps/learn`). Node-Backend-Entwicklung geh�
 
 ## Fitness-Release
 
-- Prod-Weg: `codex/*` (auch `vibe/`, `claude/`, `research/`, `orch/`) → PR gegen `master` → Org-Bot mergt bei grünen Checks → CI deployt den Push auf `master` (`Live Deploy (Fitness master)`). Kein Promote `dev` → `master`. Details im Block `release-weg` unten.
+- Prod-Weg: Direkt auf `master` pushen. CI übernimmt den Live-Deploy.
 - **Deploy-Doku:** `docs/DEPLOY.md` (Lockfile, Standalone-Zielbild, Shell-Kopplung, Fehlerbild→Ursache). Der dort beschriebene Promote `dev` → `master` gilt seit 30.11.2026 nicht mehr; maßgeblich ist dieser Abschnitt.
 - **Shell-Pin** bleibt ein eigener Schritt: `vos-release` pinnt `origin/master` und bumpt den Meta-Pointer. `fitness-ship` / `vos-ship` (alter Lauf `dev` → `master` → `vitalos`) startet dieses Repo nicht mehr; `scripts/ship-after-push.sh` liegt unter `scripts/disabled/`. `--yes` nur nach ausdrücklicher Freigabe, falls der Shell-Pin von Hand läuft.
 - **Lockfile (Stand 2026-11-01):** `Live Deploy (Fitness master)` baut seit der Umschaltung **standalone**: eigener `pnpm-lock.yaml` plus die `master`-Checkouts der Nachbarn (`plan-dev`, `6pack-dev`, `skills-dev`, `learn-dev`, `relax-dev`), kein Meta-Repo. Der frühere Stolperstein (erster Live-Deploy rot mit `ERR_PNPM_OUTDATED_LOCKFILE` gegen den Root-Lockfile von `~/vitalos`) entfällt für Fitness. Voraussetzung: jedes Nachbar-Repo ist auf `master` mit `pnpm install --frozen-lockfile` standalone installierbar. Der Root-Lockfile von `~/vitalos` bleibt Sache der Shell: `vos-release`/`vos-ship` ziehen ihn bei Dependency-Änderungen nach, Lockfile und Pointer müssen in **einem** Push raus (`deploy-shell.yml` läuft bei jedem Push auf `vitalos master` außer reiner Doku mit `--frozen-lockfile` gegen die gepinnten Submodule). Test einer Workflow-Änderung ohne Deploy: Branch `ci-test/<name>` pushen. Details: `docs/DEPLOY.md`.
 - **Erledigt (2026-11-01):** `@vos/cross-app-aliases` ist aus `fitness-dev` entfernt (nur `@relax`/`@learn` gebraucht, Auflösung über `siblingDir()`); damit kippt der pfadabhängige `link:` im Lockfile nicht mehr zwischen `~/dev/fitness-dev` und `~/vitalos/fitness-app`. Zusätzlich toleriert `vos-release` im `-app`-Worktree eine reine `link:`-Umschreibung in `pnpm-lock.yaml` (Option A, nur wenn ausschließlich `link:`-Zeilen geändert sind).
-- **Hinweis `vos-release-pr`** (SIGPIPE-Fehler bei >30 Commits seit 2026-11-01 behoben). Der alte Konfliktcheck lief gegen `origin/dev`. PRs gehen gegen `master`.
 
 <!-- release-weg:start -->
 ## Release-Weg und Branches (Fitness)
 
-Stand 2026-11-30. Entscheid: `org/DECISIONS/2026-11-30-trunk-based-dev-repos.md` (nimmsel23/vos#187).
-
-**`codex/*` → PR gegen `master` → Org-Bot mergt bei Grün**
+**Lokal prüfen → direkt auf `master` pushen → CI prüfen**
 
 | Branch | Rolle | Lokal |
 |---|---|---|
-| `codex/`, `vibe/`, `claude/`, `research/`, `orch/` | Agenten-Arbeit, PR gegen `master` | ja |
 | `master` | Einziger Hauptbranch. Check auf jedem PR dagegen und auf jedem Push. Live-Deploy nur per CI (`Live Deploy (Fitness master)`, Hosting-Target `client`) | Default |
 | `dev` | Entfällt. Nicht neu anlegen, nicht löschen. In diesem Repo fehlt er | — |
 | `vitalos` | Legacy, kein Pin-Ziel | nicht für Shell nutzen |
 
 - Kein Promote `dev` → `master`. `automerge.yml` und `automerge-pr.yml` liegen unter `.github/workflows.disabled/`.
-- Direkte Pushes auf `master` vermeiden. Hotfix wie jede andere Änderung: Agenten-Branch, PR, Org-Bot bei grünen Checks.
-- Preview: PR-Kanal je PR. Kein fester Kanal `dev`.
-- Shell: `vos-release` pinnt `origin/master` (detached im `*-app`) und bumpt den Meta-Pointer → `deploy-shell.yml`. Ein Merge nach `master` pinnt die Shell nicht selbst. Vorher `vos-overview`.
+- Auch für Hotfixes direkt pushen. Falls Branch-Schutz den Push blockiert, Blockade melden und keinen PR anlegen.
+- Shell: `vos-release` pinnt `origin/master` (detached im `*-app`) und bumpt den Meta-Pointer → `deploy-shell.yml`. Ein Push auf `master` pinnt die Shell nicht selbst. Vorher `vos-overview`.
 - `.gitmodules` im Meta-Repo: `branch = master`. Kein Auto-Vorspulen eines App-Branches `vitalos` mehr.
 - Parallel-Branches/Worktrees nur mit Owner-Ausnahme.
 - Default-Branch des Repos ist `master`; die Workflows auf `master` bestimmen das Live-Verhalten.
