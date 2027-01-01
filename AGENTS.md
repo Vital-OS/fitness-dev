@@ -1,5 +1,22 @@
 ## Zusammenführung seit 2026-11-06
 
+## Gemeinsames Frontend von Fitness, Plan und Coach
+
+- Bei jeder Quellcodeänderung die betroffenen Aufrufer und ähnliche Implementierungen
+  in den drei Projekten prüfen. Im berührten Bereich schrittweise Duplikate abbauen.
+  Gleiche Dateinamen allein belegen keine Austauschbarkeit.
+- Fitness-dev pflegt gemeinsame Fitness-UI wie ExerciseSearchInput, Anatomie und
+  Trainingsprotokoll. Plan-dev pflegt Editor und Planlogik. Coach-dev verantwortet
+  Klientenauswahl, Rechte und Zuweisung. App-spezifische Daten und Aktionen über
+  Props oder Adapter anbinden. Keine gegenseitigen Importzyklen einführen.
+- Gemeinsamen Code an der Quelle ändern und Importpfad, Schnittstelle und Beispiel
+  dort dokumentieren. Tatsächliche Alias-Auflösung prüfen. Erst die Quelle testen
+  und veröffentlichen, dann betroffene Verbraucher gezielt aktualisieren und testen.
+  Keine ganzen Quellbäume kopieren. Im Abschlussbericht die Wiederverwendung oder
+  den Grund für getrennte Implementierungen nennen.
+- Geprüfte Änderungen mit origin/master abgleichen und direkt auf master pushen.
+  Keine neuen PRs anlegen, keine Force-Pushes. Anschließend CI prüfen.
+
 **Simplicity (Owner 2026-11-11):** So simpel wie möglich. Ausnahme nur `vitalos/prod`. CI-Spine seit 30.11.2026: Check und Deploy bei Push auf `master`. `automerge-pr` und `automerge` liegen unter `.github/workflows.disabled/`.
 
 **Klienten-Gespräch → Workspace (Owner 2026-12-08):** Spricht Daniel über einen
