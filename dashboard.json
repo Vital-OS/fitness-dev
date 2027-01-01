@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2027-01-01T13:11:50+00:00",
+  "generated_at": "2027-01-01T18:23:17+00:00",
   "repo": "Vital-OS/fitness-dev",
   "meta": {
    "name": "fitness-dev",
    "description": null,
    "html_url": "https://github.com/Vital-OS/fitness-dev",
-   "pushed_at": "2026-12-31T16:07:34Z",
+   "pushed_at": "2027-01-01T18:22:57Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/fitness-dev/"
@@ -18,13 +18,19 @@
   "branches": {
    "main": "master",
    "has_dev": false,
-   "master_head": "5f6a8905 2026-12-31T17:07:01+01:00"
+   "master_head": "25c6d44c 2027-01-01T19:22:49+01:00"
   },
   "work": {
    "branch": "master",
-   "sha": "5f6a89054414e63c62aecc2426dba6dbcd43678a"
+   "sha": "25c6d44ca1de4203da259abadcf1c2701db012c7"
   },
   "commits": [
+   {
+    "sha": "25c6d44c",
+    "date": "2027-01-01T19:22:49+01:00",
+    "author": "Daniel Nimmrichter",
+    "subject": "chore: Plan aktualisieren und gemeinsame Frontend-Regeln festhalten"
+   },
    {
     "sha": "5f6a8905",
     "date": "2026-12-31T17:07:01+01:00",
@@ -138,12 +144,6 @@
     "date": "2026-12-27T18:20:03+01:00",
     "author": "nimmsel23",
     "subject": "feat(sessions): Weiche auf lokale coach-api, wenn Firebase nicht erreichbar ist"
-   },
-   {
-    "sha": "48663183",
-    "date": "2026-12-22T16:21:07+01:00",
-    "author": "nimmsel23",
-    "subject": "fix(training): Mein Training aus den Fitness-Deploys herauslösen"
    }
   ],
   "activity": [
@@ -229,10 +229,50 @@
    },
    {
     "day": "2027-01-01",
-    "n": 0
+    "n": 1
    }
   ],
   "workflows": [
+   {
+    "name": "Check (Fitness)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2027-01-01T18:22:59Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/53179974127",
+    "sha": "25c6d44"
+   },
+   {
+    "name": "Live Deploy (Mini-Apps je Tab)",
+    "branch": "master",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2027-01-01T18:22:59Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/53179974032",
+    "sha": "25c6d44"
+   },
+   {
+    "name": "Live Deploy (Fitness master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2027-01-01T18:22:59Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/53179974021",
+    "sha": "25c6d44"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2027-01-01T18:14:58Z",
+    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/53178957928",
+    "sha": "5f6a890"
+   },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
     "branch": "master",
@@ -241,46 +281,6 @@
     "conclusion": "success",
     "created_at": "2027-01-01T12:38:17Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/53139562972",
-    "sha": "5f6a890"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2027-01-01T09:49:28Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/53121586347",
-    "sha": "5f6a890"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-31T16:07:08Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52996454357",
-    "sha": "5f6a890"
-   },
-   {
-    "name": "Live Deploy (Fitness master)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-12-31T16:07:08Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52996454355",
-    "sha": "5f6a890"
-   },
-   {
-    "name": "Live Deploy (Mini-Apps je Tab)",
-    "branch": "master",
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-31T16:07:08Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52996454350",
     "sha": "5f6a890"
    },
    {
@@ -352,19 +352,20 @@
     "created_at": "2026-12-28T02:07:11Z",
     "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52207078562",
     "sha": "f9bb8a3"
-   },
-   {
-    "name": "Check (Fitness)",
-    "branch": "vibe/direct-6pack",
-    "event": "pull_request",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-12-28T02:03:55Z",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52206671785",
-    "sha": "f9bb8a3"
    }
   ],
   "issues": [
+   {
+    "number": 235,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2027-01-01T13:11:56Z",
+    "updated_at": "2027-01-01T13:11:56Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/Vital-OS/fitness-dev/issues/235",
+    "author": "github-actions[bot]"
+   },
    {
     "number": 228,
     "title": "Weiche auf lokale coach-api: Habits, Routinen, Workouts (Rest nach Sessions/Journal)",
@@ -588,14 +589,8 @@
   }
  },
  "assessment": {
-  "status": "red",
+  "status": "yellow",
   "signals": [
-   {
-    "level": "red",
-    "key": "ci:Live Deploy (Fitness master):master",
-    "text": "„Live Deploy (Fitness master)“ auf master ist rot (failure, 5f6a890)",
-    "url": "https://github.com/Vital-OS/fitness-dev/actions/runs/52996454355"
-   },
    {
     "level": "yellow",
     "key": "pr:224",
